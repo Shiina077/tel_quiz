@@ -1,0 +1,1768 @@
+const CHAPTERS = [
+  { id: 1, title: "Ch 1: Intro to Telecom", count: 18 },
+  { id: 2, title: "Ch 2: Signals", count: 18 },
+  { id: 3, title: "Ch 3: Digital Comm Systems", count: 16 },
+  { id: 4, title: "Ch 4: Signal Space", count: 16 },
+  { id: 5, title: "Ch 5: Decision Theory", count: 12 },
+  { id: 6, title: "Ch 6: Receiver Architecture", count: 15 },
+  { id: 7, title: "Ch 7: Receiver Performance", count: 10 },
+  { id: 8, title: "Ch 8: Power Spectral Density", count: 11 },
+  { id: 9, title: "Ch 9: Inter-Symbol Interference", count: 14 },
+  { id: 10, title: "Ch 10: Pulse Amplitude Mod", count: 15 },
+  { id: 11, title: "Ch 11: Phase Shift Keying", count: 13 }
+];
+
+const QUESTIONS = [
+  // ================= CHAPTER 1 (18 Qs) =================
+  {
+    ch: 1, n: 1, type: "single",
+    q: "How is the concept of telecommunication understood?",
+    opts: [
+      "The process of conveying and sharing information between individuals to achieve mutual understanding.",
+      "The process of turning data into seamless experiences across every digital scenario of modern life.",
+      "The process of transmitting and exchanging information between two or more distant points via technical means such as radio waves, optical fiber, or the Internet.",
+      "The process of encrypting and decrypting data to enhance physical-layer security."
+    ],
+    ans: [2],
+    exp: "Telecommunication refers to transmitting/exchanging information over a distance using technical media (radio waves, optical fiber, Internet, etc.)."
+  },
+  {
+    ch: 1, n: 2, type: "single",
+    q: "How many main steps does digitization (converting an analog signal to a digital signal) consist of?",
+    opts: [
+      "Two steps: Sampling and Encoding.",
+      "Three steps: Sampling, Quantization, and Encoding.",
+      "Four steps: Collecting, Organizing, Summarizing, and Analyzing.",
+      "One step: Quantization."
+    ],
+    ans: [1],
+    exp: "Standard digitization consists of 3 steps: Sampling → Quantization → Encoding."
+  },
+  {
+    ch: 1, n: 3, type: "single",
+    q: "In the basic architecture of a digital communication system, what is the main purpose of the 'Source Coding' block?",
+    opts: [
+      "Add redundant bits to help detect and correct errors that may occur during transmission over the channel.",
+      "Remove redundancy to minimize the number of bits required to represent the digitized signal.",
+      "Convert a signal from analog form to digital form.",
+      "Separate the signal into in-phase and quadrature components."
+    ],
+    ans: [1],
+    exp: "Source coding compresses data by removing redundancy. Adding redundant bits for error correction is Channel Coding."
+  },
+  {
+    ch: 1, n: 4, type: "single",
+    q: "What is the role of the 'Channel Decoding' block at the receiver?",
+    opts: [
+      "Restore the original data from compressed form back to its full initial form (source decoding).",
+      "Detect and correct errors in the channel-encoded signal using redundant bits.",
+      "Maximize the signal-to-noise ratio at the sampling instant.",
+      "Convert continuous amplitude values of a sampled signal into discrete values."
+    ],
+    ans: [1],
+    exp: "Channel decoding uses the redundant bits added by channel coding to detect and correct transmission errors."
+  },
+  {
+    ch: 1, n: 5, type: "single",
+    q: "Which generation of mobile communication networks was the first to transition from analog to digital signals?",
+    opts: ["1G.", "2G.", "3G.", "4G."],
+    ans: [1],
+    exp: "1G used analog signals; 2G (e.g., GSM) was the first digital mobile network generation."
+  },
+  {
+    ch: 1, n: 6, type: "single",
+    q: "Which of the following is a prominent characteristic of 5G networks?",
+    opts: [
+      "Maximum speed up to 2.4 kbps, supporting only analog voice calls.",
+      "A network generation based on the Global System for Mobile Communications (GSM).",
+      "Data transmission speeds up to 10 Gbps and latency of 1 ms.",
+      "Provides speeds of 100 Mbps – 1 Gbps, opening the era of high-quality online video streaming."
+    ],
+    ans: [2],
+    exp: "5G is characterized by peak speeds up to 10 Gbps (or higher) and ultra-low latency around 1 ms."
+  },
+  {
+    ch: 1, n: 7, type: "single",
+    q: "In satellite communications, which type of satellite operates at an altitude of 200 to 2,000 km with very low latency (under 50 ms)?",
+    opts: [
+      "GEO (Geostationary Earth Orbit).",
+      "MEO (Medium Earth Orbit).",
+      "LEO (Low Earth Orbit).",
+      "GPS (Global Positioning System)."
+    ],
+    ans: [2],
+    exp: "LEO satellites orbit at ~200–2,000 km, giving very low propagation delay (< 50 ms)."
+  },
+  {
+    ch: 1, n: 8, type: "single",
+    q: "A system has bandwidth B = 20 MHz and signal-to-noise ratio SNR = 30 dB. Calculate the channel capacity.",
+    opts: ["199.345 [Mbps]", "99.084 [Mbps]", "99.084 [bps]", "199.345 [bps]"],
+    ans: [0],
+    exp: "SNR = 10^(30/10) = 1000. C = B log₂(1 + SNR) = 20×10⁶ × log₂(1001) ≈ 199.345 Mbps."
+  },
+  {
+    ch: 1, n: 9, type: "single",
+    q: "A channel uses bandwidth B = 10 MHz with signal power P = 100 mW and white noise power spectral density N₀ = 10⁻⁹ W/Hz. Calculate the Shannon channel capacity.",
+    opts: ["132.88 [Mbps]", "34.59 [Mbps]", "132.88 [bps]", "34.59 [bps]"],
+    ans: [1],
+    exp: "Noise power N = N₀B = 10⁻⁹ × 10⁷ = 0.01 W. SNR = P/N = 0.1 / 0.01 = 10. C = 10×10⁶ × log₂(11) ≈ 34.59 Mbps."
+  },
+  {
+    ch: 1, n: 10, type: "single",
+    q: "A student studies a 5G network with target data rate 1.5 Gbps. Assuming SNR = 35 dB, calculate the minimum required bandwidth.",
+    opts: ["130 [Hz]", "291 [MHz]", "130 [MHz]", "291 [Hz]"],
+    ans: [2],
+    exp: "SNR = 10³·⁵ ≈ 3162.28. log₂(1 + SNR) ≈ 11.627. B = 1.5×10⁹ / 11.627 ≈ 129.01 MHz ≈ 130 MHz."
+  },
+  {
+    ch: 1, n: 11, type: "single", flag: "corrected",
+    q: "A discrete signal (discrete-time signal) is a signal with:",
+    opts: [
+      "Continuous time, discrete amplitude.",
+      "Discrete time, continuous amplitude.",
+      "Continuous time, continuous amplitude.",
+      "Discrete time, discrete amplitude."
+    ],
+    ans: [1],
+    exp: "CORRECTION vs PDF: The PDF selected 'Discrete time, discrete amplitude', which defines a DIGITAL signal. A 'discrete signal' (tín hiệu rời rạc) in signal theory strictly has discrete time and continuous amplitude."
+  },
+  {
+    ch: 1, n: 12, type: "multi",
+    q: "Select the reasons why most modern communication systems prefer digital signals over analog signals.",
+    opts: [
+      "Digital signals can be easily processed on computers.",
+      "Digital signals have high noise immunity.",
+      "Digital signals have complete (100%) immunity to noise.",
+      "Digital signals can propagate faster than analog signals."
+    ],
+    ans: [0, 1],
+    exp: "Digital signals are easy to process with computers/DSP and have high (not complete) noise immunity. Both propagate at the same physical medium speed."
+  },
+  {
+    ch: 1, n: 13, type: "single",
+    q: "Among the following satellite types, which has the highest latency?",
+    opts: [
+      "GEO (geostationary earth orbit).",
+      "MEO (medium earth orbit).",
+      "LEO (low earth orbit).",
+      "All three satellite types have equal latency."
+    ],
+    ans: [0],
+    exp: "GEO orbits at ~35,786 km, giving the highest propagation delay (~240–280 ms round-trip)."
+  },
+  {
+    ch: 1, n: 14, type: "single",
+    q: "Which spread spectrum technique is used in Bluetooth communication technology?",
+    opts: [
+      "DSSS (Direct Sequence Spread Spectrum).",
+      "FHSS (Frequency Hopping Spread Spectrum).",
+      "OFDM (Orthogonal Frequency Division Multiplexing).",
+      "CDMA (Code Division Multiple Access)."
+    ],
+    ans: [1],
+    exp: "Classic Bluetooth uses FHSS across 79 channels in the 2.4 GHz ISM band."
+  },
+  {
+    ch: 1, n: 15, type: "single",
+    q: "Which of the following statements about quantization is INCORRECT?",
+    opts: [
+      "Quantization converts a continuous-amplitude signal into a discrete-amplitude signal with a finite number of levels.",
+      "Reducing the quantization step size decreases the average quantization error.",
+      "As the number of quantization bits increases, the signal-to-quantization-noise ratio (SQNR) also increases.",
+      "When the number of quantization levels decreases, representation accuracy increases because quantization noise decreases."
+    ],
+    ans: [3],
+    exp: "Fewer quantization levels means a larger step size, which INCREASES quantization noise and DECREASES accuracy."
+  },
+  {
+    ch: 1, n: 16, type: "multi",
+    q: "Before transmission, a low-pass filter is often used to remove unnecessary high-frequency components. Which of the following statements are INCORRECT?",
+    opts: [
+      "When a sampled signal satisfies the Shannon–Nyquist theorem, a low-pass filter can be used to reconstruct the original signal.",
+      "A low-pass filter removes out-of-band frequencies, avoiding wasted bandwidth without losing required information.",
+      "A low-pass filter can completely eliminate all noise components in the signal.",
+      "A low-pass filter always ensures the filtered signal suffers no distortion."
+    ],
+    ans: [2, 3],
+    exp: "In-band noise still passes through a low-pass filter, and practical filters introduce phase/amplitude distortion."
+  },
+  {
+    ch: 1, n: 17, type: "single",
+    q: "[Extension] Hamming (7, 4) is a block code that adds 3 parity bits to 4 data bits to detect and correct 1-bit errors during transmission. Which block does it belong to?",
+    opts: ["Source coding.", "Channel coding.", "Source decoding.", "Channel decoding."],
+    ans: [1],
+    exp: "Hamming codes add structured redundancy for error detection and correction, which is the role of Channel Coding."
+  },
+  {
+    ch: 1, n: 18, type: "single",
+    q: "Suppose quantization uses n bits for a signal in [x_min, x_max] with B = x_max − x_min. What is the maximum quantization error?",
+    opts: ["B / 2ⁿ", "B / (2n)", "B / n²", "B / 2ⁿ⁺¹"],
+    ans: [3],
+    exp: "Step size Δ = B / 2ⁿ. For uniform rounding quantization, the maximum error is Δ/2 = B / 2ⁿ⁺¹."
+  },
+
+  // ================= CHAPTER 2 (18 Qs) =================
+  {
+    ch: 2, n: 1, type: "single",
+    q: "Which feature accurately describes a continuous-time signal?",
+    opts: [
+      "The signal is defined only at discrete time instants.",
+      "The signal is described only by a binary bit string.",
+      "The signal has a well-defined value at every instant within a continuous time interval.",
+      "The signal amplitude takes values only from a finite set."
+    ],
+    ans: [2],
+    exp: "A continuous-time signal x(t) is defined for every real time instant t in a continuous interval."
+  },
+  {
+    ch: 2, n: 2, type: "single",
+    q: "What is the main difference between an analog signal and a digital signal?",
+    opts: [
+      "An analog signal has a continuous time domain; a digital signal has a discrete time domain.",
+      "An analog signal has continuous amplitude; a digital signal has amplitude taking values from a finite set.",
+      "An analog signal is easier to process by computer.",
+      "A digital signal is unaffected by noise."
+    ],
+    ans: [1],
+    exp: "Analog signals have continuous amplitude values, whereas digital signals take amplitudes from a finite discrete set."
+  },
+  {
+    ch: 2, n: 3, type: "single",
+    q: "Which steps are involved in converting a continuous-time analog signal into a digital signal?",
+    opts: [
+      "Phase synchronization, Low-pass filtering, and Encoding.",
+      "Sampling, Quantization, and Encoding.",
+      "Normalization, Fourier transform, and Sampling.",
+      "Fourier transform and Matched filtering."
+    ],
+    ans: [1],
+    exp: "Analog-to-digital conversion consists of Sampling, Quantization, and Encoding."
+  },
+  {
+    ch: 2, n: 4, type: "single",
+    q: "Which of the following is a prominent advantage of a wired channel compared to a wireless channel?",
+    opts: [
+      "Flexibility, easy deployment, and wide coverage.",
+      "High reliability and ability to transmit data with very large bandwidth (e.g., optical fiber).",
+      "Easily affected by interference from other wave sources and environmental factors.",
+      "Easy to eavesdrop or steal data."
+    ],
+    ans: [1],
+    exp: "Wired channels (especially fiber) offer very high bandwidth, low attenuation/interference, and high reliability."
+  },
+  {
+    ch: 2, n: 5, type: "single",
+    q: "Given x(t) = cos(8πt) + cos(14πt) + cos²(8πt), what is the minimum sampling rate according to the Nyquist theorem?",
+    opts: ["8 Hz.", "7 Hz.", "14 Hz.", "16 Hz."],
+    ans: [3],
+    exp: "Frequencies are 4 Hz, 7 Hz, and (from cos²(8πt) = ½ + ½cos(16πt)) 8 Hz. Thus f_max = 8 Hz → f_s,min = 2 × 8 = 16 Hz."
+  },
+  {
+    ch: 2, n: 6, type: "multi",
+    q: "Which statements are TRUE about power signals?",
+    opts: [
+      "A power signal is a periodic signal.",
+      "The power of a power signal is calculated by P_T = lim_{T→∞} (1/T) ∫_{-T/2}^{T/2} |g(t)|² dt.",
+      "A periodic signal can be a power signal.",
+      "A signal can be both an energy signal and a power signal."
+    ],
+    ans: [1, 2],
+    exp: "Power signals don't have to be periodic (e.g., stationary noise), and energy and power signals are mutually exclusive."
+  },
+  {
+    ch: 2, n: 7, type: "multi",
+    q: "Which of the following signals are power signals?",
+    opts: [
+      "s(t) = 2cos²(2πf₀t)",
+      "s(t) = const (nonzero constant)",
+      "s(t) = e^{j2πf₀t}",
+      "s(t) = P_T(t) (finite-duration rectangular pulse)"
+    ],
+    ans: [0, 1, 2],
+    exp: "2cos²(2πf₀t), nonzero constant, and e^{j2πf₀t} all have finite, positive average power. A finite rectangular pulse P_T(t) is an energy signal."
+  },
+  {
+    ch: 2, n: 8, type: "multi",
+    q: "A digital communication system transmits binary data at bit rate R_b = 8 Mbps. Calculate the bit duration T_b of each bit.",
+    opts: ["0.125 μs", "0.125 s", "125 ns", "125 ps"],
+    ans: [0, 2],
+    exp: "T_b = 1 / R_b = 1 / (8×10⁶) = 0.125 × 10⁻⁶ s = 0.125 μs = 125 ns."
+  },
+  {
+    ch: 2, n: 9, type: "multi",
+    q: "An analog signal has maximum frequency f_max = 16 kHz. If the sampling rate is f_s = 16 kHz, what happens?",
+    opts: [
+      "The output signal is recovered normally.",
+      "No output is obtained at all.",
+      "The original signal cannot be reconstructed.",
+      "Aliasing occurs."
+    ],
+    ans: [2, 3],
+    exp: "Since f_s = 16 kHz < 2f_max = 32 kHz, aliasing occurs and the original signal cannot be recovered."
+  },
+  {
+    ch: 2, n: 10, type: "multi",
+    q: "Determine the energy/power and type of the signal x(t) = A e^{−at}, with A > 0, a > 0, t > 0.",
+    opts: [
+      "A² / a",
+      "A² / (2a)",
+      "It is an energy signal.",
+      "It is a power signal."
+    ],
+    ans: [1, 2],
+    exp: "E = ∫₀^∞ A² e^{−2at} dt = A² / (2a). Since 0 < E < ∞, it is an energy signal."
+  },
+  {
+    ch: 2, n: 11, type: "single",
+    q: "Given x(t) = rect(t) = 1 if −½ ≤ t ≤ ½ and 0 otherwise, what is the amplitude spectrum |X(f)|?",
+    opts: [
+      "|X(f)| = sin(πf) / (πf)",
+      "|X(f)| = sin(πf) / (πf), f ≠ 0; 1, f = 0",
+      "|X(f)| = |sin(πf) / (πf)|, f ≠ 0; 1, f = 0",
+      "|X(f)| = 1"
+    ],
+    ans: [2],
+    exp: "The Fourier transform is sinc(f) = sin(πf)/(πf). The amplitude spectrum is its non-negative magnitude |sin(πf)/(πf)| (and 1 at f = 0)."
+  },
+  {
+    ch: 2, n: 12, type: "multi",
+    q: "Which of the following signals are energy signals?",
+    opts: [
+      "x₁(t) = sin(2πt)",
+      "x₂(t) = sin(2πt) e^{−|t|}",
+      "x₃(t) = e^{−t²}",
+      "x₄(t) = t e^{−|t|}"
+    ],
+    ans: [1, 2, 3],
+    exp: "sin(2πt) is periodic (a power signal, infinite energy). The other three decay rapidly as |t| → ∞ and have finite energy."
+  },
+  {
+    ch: 2, n: 13, type: "single",
+    q: "To store a continuous signal x(t) on a computer, we sample it with period T_s > 0 to get x[n] = x(nT_s). Which statement is correct?",
+    opts: [
+      "If x(t) is periodic, then x[n] is always periodic.",
+      "If the maximum frequency in the spectrum of x(t) is f_max, the minimum sampling frequency to avoid aliasing is 2f_max.",
+      "If x(t) is an energy signal, then x[n] is always an energy signal.",
+      "If x[n] is periodic, then x(t) is always periodic."
+    ],
+    ans: [1],
+    exp: "By Nyquist–Shannon, f_s ≥ 2f_max prevents aliasing. Periodicity of x[n] requires T_s/T₀ to be rational."
+  },
+  {
+    ch: 2, n: 14, type: "single",
+    q: "An energy signal x(t) has energy E. What is the energy of y(t) = x(2t − 3)?",
+    opts: ["E", "E / 2", "E / 4", "2E"],
+    ans: [1],
+    exp: "Time shifting does not change energy, while time compression by factor 2 divides energy by 2 → E_y = E/2."
+  },
+  {
+    ch: 2, n: 15, type: "multi",
+    q: "Given two energy signals x(t) and y(t) satisfying x(t), y(t) > 0 for all t ∈ ℝ. Which of the following are energy signals?",
+    opts: [
+      "x(t) + y(t)",
+      "2x(t) + 3y(t) · e^{−2|t|}",
+      "x(t) · sin(2πt)",
+      "3x(t) + 1"
+    ],
+    ans: [0, 1, 2],
+    exp: "Linear combinations and bounded modulations of energy signals remain energy signals. Adding constant 1 makes the energy integral diverge."
+  },
+  {
+    ch: 2, n: 16, type: "multi",
+    q: "Which of the following statements is correct?",
+    opts: [
+      "A periodic signal is always a power signal.",
+      "A periodic signal is an energy signal.",
+      "If x(t) is a power signal, then x(2t) is also a power signal.",
+      "There exists an energy signal x(t) such that lim_{t→+∞} x(t) = L > 0."
+    ],
+    ans: [2],
+    exp: "Time-scaling preserves average power, so x(2t) is also a power signal. (Note: the identically zero periodic signal has P = 0.)"
+  },
+  {
+    ch: 2, n: 17, type: "single",
+    q: "For x(t) = 3cos(2πt) + 4sin(3πt) − cos(4πt + π/3), what is the minimum required Nyquist sampling frequency?",
+    opts: ["1", "1.5", "4", "2"],
+    ans: [2],
+    exp: "Frequency components are 1 Hz, 1.5 Hz, and 2 Hz. f_max = 2 Hz → f_s,min = 2 × 2 = 4 Hz."
+  },
+  {
+    ch: 2, n: 18, type: "multi",
+    q: "Which of the following signals are periodic?",
+    opts: [
+      "x(t) = 2cos(2t) + 3sin(2t), ∀t ∈ ℝ",
+      "x[n] = 2cos(2n) − sin(2n), ∀n ∈ ℤ",
+      "x(t) = cos²(2πt), ∀t ∈ ℝ",
+      "x[n] = cos³(nπ/2 + π/3), ∀n ∈ ℤ"
+    ],
+    ans: [0, 2, 3],
+    exp: "For discrete-time x[n] = 2cos(2n)−sin(2n), ω₀/(2π) = 1/π is irrational, so it is NOT periodic. The other three are periodic."
+  },
+
+  // ================= CHAPTER 3 (16 Qs) =================
+  {
+    ch: 3, n: 1, type: "single",
+    q: "In a digital communication system, a binary stream has bit rate R_b. How is the duration T_b of each bit determined?",
+    opts: ["T_b = R_b", "T_b = 1 / R_b", "T_b = R_b / 2", "T_b = 2 / R_b"],
+    ans: [1],
+    exp: "Bit duration is the reciprocal of bit rate: T_b = 1 / R_b."
+  },
+  {
+    ch: 3, n: 2, type: "single",
+    q: "A signal constellation M has m signals used to transmit k bits simultaneously. What are the relationships for m and symbol duration T?",
+    opts: ["m = k², T = k", "m = 2ᵏ, T = T_b / k", "m = 2ᵏ, T = kT_b", "m = kT_b, T = 2ᵏ"],
+    ans: [2],
+    exp: "k bits can form m = 2ᵏ distinct symbols, and each symbol spans T = kT_b seconds."
+  },
+  {
+    ch: 3, n: 3, type: "single",
+    q: "In Hamming space, how is the Hamming distance d_H(u, v) between two equal-length binary vectors u and v defined?",
+    opts: [
+      "Sum of squares of differing elements.",
+      "Number of positions where the two strings have the same value.",
+      "Number of positions where the two strings differ.",
+      "Euclidean distance between the two vectors."
+    ],
+    ans: [2],
+    exp: "Hamming distance counts the number of bit positions at which u and v differ."
+  },
+  {
+    ch: 3, n: 4, type: "single",
+    q: "Which metric is commonly used to evaluate digital communication quality by measuring the fraction of corrupted bits?",
+    opts: ["Bit rate R_b", "Channel bandwidth B", "Complexity", "Bit Error Rate (BER)"],
+    ans: [3],
+    exp: "BER is the ratio of received erroneous bits to total transmitted bits."
+  },
+  {
+    ch: 3, n: 5, type: "single",
+    q: "What are the basic characteristics of m-PAM (Pulse Amplitude Modulation) in signal space and frequency domain?",
+    opts: [
+      "2-dimensional bandpass modulation",
+      "1-dimensional bandpass modulation",
+      "1-dimensional baseband modulation",
+      "2-dimensional baseband modulation"
+    ],
+    ans: [2],
+    exp: "m-PAM is a 1-dimensional baseband modulation scheme."
+  },
+  {
+    ch: 3, n: 6, type: "multi",
+    q: "An ideal random binary sequence is characterized by two basic conditions. Which conditions correctly describe it?",
+    opts: [
+      "The bits are statistically independent.",
+      "Pr(u[i] = 0) = Pr(u[i] = 1) = 0.5.",
+      "Pr(u[i] = 1) = 1, Pr(u[i] = 0) = 0.",
+      "The bit sequence must be strictly periodic."
+    ],
+    ans: [0, 1],
+    exp: "An ideal random binary sequence consists of independent, equally likely bits (p = 0.5)."
+  },
+  {
+    ch: 3, n: 7, type: "multi",
+    q: "In a digital communication system, what roles do 'Binary Labeling' (e: H_k ↔ M) and the 'Pulse Shaper' play?",
+    opts: [
+      "Binary labeling uses Gray labeling to reduce bit errors when confusing adjacent symbols.",
+      "Binary labeling is a 1-to-1 mapping between k-bit binary vectors in Hamming space H_k and m signals in constellation M.",
+      "The pulse shaper generates transmission waveforms with suitable bandwidth.",
+      "The pulse shaper encodes binary data into analog waveforms."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "All four statements accurately describe binary/Gray labeling and the pulse shaper in the transmitter architecture."
+  },
+  {
+    ch: 3, n: 8, type: "multi",
+    q: "For two binary vectors u = (10110) and v = (11011), determine d_H(u, v) and its application.",
+    opts: [
+      "Hamming distance d_H(u, v) is the number of positions where the two strings are identical.",
+      "Hamming distance d_H(u, v) is the number of positions where the two strings differ.",
+      "d_H(u, v) = 3",
+      "Hamming distance is used in coding theory to determine error detection and correction capability of codes."
+    ],
+    ans: [1, 2, 3],
+    exp: "u and v differ at positions 2, 3, and 5, so d_H(u, v) = 3."
+  },
+  {
+    ch: 3, n: 9, type: "multi", flag: "typo",
+    q: "Given M = {s₁(t) = V P_T cos(2πf₀t), s₂(t) = V P_T sin(2πf₀t), s₃(t) = −V P_T cos(2πf₀t), s₄(t) = −V P_T cos(2πf₀t + π/2)}. Which Hamming labelings are valid?",
+    opts: [
+      "s₁ ↔ 1, s₂ ↔ 0, s₃ ↔ 10, s₄ ↔ 01",
+      "s₁ ↔ 10, s₂ ↔ 11, s₃ ↔ 01, s₄ ↔ 00",
+      "s₁ ↔ 00, s₂ ↔ 01, s₃ ↔ 10, s₄ ↔ 11",
+      "s₁ ↔ 10, s₂ ↔ 01, s₃ ↔ 10, s₄ ↔ 11"
+    ],
+    ans: [1, 2],
+    exp: "Options 2 and 3 are valid 1-to-1 bijections from 2-bit vectors to the 4 symbols (Option 2 is also Gray-coded). Option 1 mixes 1-bit and 2-bit labels; Option 4 duplicates '10'. (Minor sign typo in PDF: −cos(θ+π/2) = +sin(θ) instead of −sin(θ).)"
+  },
+  {
+    ch: 3, n: 10, type: "multi",
+    q: "What are the roles of Binary Labeling (e: H_k ↔ M) and Gray Labeling in digital communication systems?",
+    opts: [
+      "Binary labeling is the process of converting binary sequence u_T into analog signal s(t).",
+      "Gray labeling ensures all symbols in constellation M have equal energy.",
+      "Binary labeling is a 1-to-1 mapping between k-bit binary vectors and signals in the constellation.",
+      "Gray labeling is commonly used to reduce bit errors when adjacent symbols are confused at the receiver."
+    ],
+    ans: [2, 3],
+    exp: "Binary labeling is a 1-to-1 mapping H_k ↔ M; Gray labeling minimizes bit errors between neighboring symbols."
+  },
+  {
+    ch: 3, n: 11, type: "multi",
+    q: "Consider an ideal random binary sequence u_T = (u_T[0], u_T[1], ...) where u_T[i] ∈ {0, 1} are independent. Which statements are correct?",
+    opts: [
+      "E[u_T[i]] = 1/2, ∀i",
+      "E[u_T[i]²] = 1/4, ∀i",
+      "In the frequency domain, the power/energy spectrum of the sequence is flat across the entire band.",
+      "The probability of a bit at position i does not depend on any bit at position j ≠ i."
+    ],
+    ans: [0, 2, 3],
+    exp: "E[u_T[i]²] = (0² + 1²)/2 = 1/2, NOT 1/4. The other three statements are true."
+  },
+  {
+    ch: 3, n: 12, type: "multi",
+    q: "Consider Hamming space H_k = {(u₀, ..., u_{k−1}) | u_i ∈ ℤ₂}. Which statements are correct?",
+    opts: [
+      "∀u, v ∈ H_k, d_H(u, v) = d_H(v, u)",
+      "∀u, v ∈ H_k, d_H(u, v) = 0 ⇔ u = v",
+      "∀u ∈ H_k, d_H(u, u) = 0",
+      "∀u, v, w ∈ H_k, d_H(u, v) ≤ d_H(u, w) + d_H(w, v)"
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "All four statements are the standard metric axioms satisfied by Hamming distance."
+  },
+  {
+    ch: 3, n: 13, type: "single",
+    q: "In Hamming space H_k = {(u₀, ..., u_{k−1}) | u_i ∈ ℤ₂}, how many unordered pairs of vectors {u, v} satisfy d_H(u, v) = 1?",
+    opts: ["2ᵏ", "k · 2ᵏ⁻¹", "2ᵏ⁻¹", "k"],
+    ans: [1],
+    exp: "Each of the 2ᵏ vectors has k neighbors at Hamming distance 1. Dividing by 2 for unordered pairs gives k · 2ᵏ⁻¹."
+  },
+  {
+    ch: 3, n: 14, type: "single",
+    q: "A system uses M = {+3V P_T cos(2πf₀t), +V P_T cos(2πf₀t), −V P_T cos(2πf₀t), −3V P_T cos(2πf₀t)}. Which modulation method is used?",
+    opts: [
+      "Pulse Amplitude Modulation (PAM)",
+      "Phase Shift Keying (PSK)",
+      "Amplitude Shift Keying (ASK)",
+      "Frequency Shift Keying (FSK)"
+    ],
+    ans: [2],
+    exp: "Varying the amplitude of a carrier wave cos(2πf₀t) across 4 levels corresponds to Amplitude Shift Keying (4-ASK)."
+  },
+  {
+    ch: 3, n: 15, type: "multi",
+    q: "Which of the following statements are correct about 4-ASK modulation?",
+    opts: [
+      "Each symbol represents two binary bits.",
+      "Binary data is represented by 4 amplitude values of the carrier wave.",
+      "Binary data is represented by 4 frequency values of the carrier wave.",
+      "The symbol rate of 4-ASK is double the bit rate."
+    ],
+    ans: [0, 1],
+    exp: "4-ASK carries log₂(4) = 2 bits/symbol using 4 amplitudes. Its symbol rate is HALF the bit rate (R_s = R_b/2)."
+  },
+  {
+    ch: 3, n: 16, type: "single",
+    q: "In which modulation method are the two binary values represented by two different frequencies?",
+    opts: ["2-PSK", "2-ASK", "2-FSK", "PAM"],
+    ans: [2],
+    exp: "2-FSK (Binary Frequency Shift Keying) represents 0 and 1 using two distinct carrier frequencies."
+  },
+
+  // ================= CHAPTER 4 (16 Qs) =================
+  {
+    ch: 4, n: 1, type: "single",
+    q: "Signal space S is spanned by M = {3V P_T cos(2πf₀t), V P_T cos(2πf₀t), −V P_T cos(2πf₀t), −3V P_T cos(2πf₀t)}. What is the dimension of S?",
+    opts: ["4", "2", "1", "3"],
+    ans: [2],
+    exp: "All 4 signals are scalar multiples of the single waveform P_T(t)cos(2πf₀t), so dim(S) = 1."
+  },
+  {
+    ch: 4, n: 2, type: "single",
+    q: "Signal space S has orthonormal basis B = {b₁(t), b₂(t)}. What is the energy of s(t) = b₁(t) + 2b₂(t)?",
+    opts: ["5", "√5", "3", "√3"],
+    ans: [0],
+    exp: "By Parseval's identity in an orthonormal basis, E = 1² + 2² = 5."
+  },
+  {
+    ch: 4, n: 3, type: "single",
+    q: "Signal space S has orthonormal basis B = {b₁(t), b₂(t)}. What is the vector representation of s(t) = 3b₁(t) − 4b₂(t)?",
+    opts: ["s⃗ = (4, 3)", "s⃗ = (−3, 4)", "s⃗ = (3, −4)", "s⃗ = (−4, −3)"],
+    ans: [2],
+    exp: "The coordinates are the coefficients along b₁ and b₂: s⃗ = (3, −4)."
+  },
+  {
+    ch: 4, n: 4, type: "single",
+    q: "M = {V P_T cos(2πf₀t), V P_T sin(2πf₀t), −V P_T cos(2πf₀t), −3V P_T sin(2πf₀t)} with f₀ = 1/T. What is an orthonormal basis of S?",
+    opts: [
+      "{√(2/T) P_T(t) cos(2πf₀t), √(2/T) P_T(t) sin(2πf₀t)}",
+      "{V P_T(t) cos(2πf₀t), V P_T(t) sin(2πf₀t)}",
+      "{P_T(t) cos(2πf₀t), 2P_T(t) sin(2πf₀t)}",
+      "{V P_T(t) cos(2πf₀t), −V P_T(t) cos(2πf₀t)}"
+    ],
+    ans: [0],
+    exp: "Over [0, T] with f₀ = 1/T, ∫₀ᵀ cos²(2πf₀t) dt = ∫₀ᵀ sin²(2πf₀t) dt = T/2. Scaling by √(2/T) gives unit energy."
+  },
+  {
+    ch: 4, n: 5, type: "multi",
+    q: "What can the Gram–Schmidt algorithm be used for?",
+    opts: [
+      "Determine the dimension of a signal space.",
+      "Find an orthonormal basis of a signal space.",
+      "Find the projection of a signal onto orthonormal basis vectors.",
+      "Construct an orthonormal set of signals from an arbitrary set of signals."
+    ],
+    ans: [1, 3],
+    exp: "Gram–Schmidt constructs an orthonormal set/basis from any given set of signals (and implicitly reveals the dimension as a byproduct)."
+  },
+  {
+    ch: 4, n: 6, type: "multi",
+    q: "Signal space S is spanned by {s₁, s₂, s₃, s₄}. After Gram–Schmidt, we obtain orthonormal basis {φ₁, φ₂}. Which statements are correct?",
+    opts: [
+      "S = {α₁φ₁(t) + α₂φ₂(t) | α_i ∈ ℝ}",
+      "S = {α₁²φ₁(t) + α₂²φ₂(t) | α_i ∈ ℝ}",
+      "S = {α₁s₁(t) + α₂s₂(t) | α_i ∈ ℝ}",
+      "S = {α₁s₁(t) + α₂s₂(t) + α₃s₃(t) + α₄s₄(t) | α_i ∈ ℝ}"
+    ],
+    ans: [0, 3],
+    exp: "S is the linear span of either its orthonormal basis {φ₁, φ₂} or its original generating set {s₁, s₂, s₃, s₄}."
+  },
+  {
+    ch: 4, n: 7, type: "multi",
+    q: "Which of the following statements about signal spaces are correct?",
+    opts: [
+      "Every signal in the signal space can be expressed as a linear combination of the basis signals.",
+      "Every orthonormal signal set can be used as an orthonormal basis of the signal space.",
+      "To find the vector representation of a signal, we can project it onto the orthonormal basis signals.",
+      "Every orthonormal signal set is linearly independent."
+    ],
+    ans: [0, 2, 3],
+    exp: "An orthonormal set must also SPAN the space to be a basis (otherwise it could have fewer vectors than dim(S))."
+  },
+  {
+    ch: 4, n: 8, type: "multi",
+    q: "Given an orthonormal basis {φ₁(t), φ₂(t)} of S, which sets can also be used as an orthonormal basis of S?",
+    opts: [
+      "{φ₁(t) − φ₂(t), φ₁(t) + φ₂(t)}",
+      "{φ₁(t) − φ₂(t), φ₁(t) + 2φ₂(t)}",
+      "{(1/√5)(φ₁(t) + 2φ₂(t)), (1/√5)(2φ₁(t) − φ₂(t))}",
+      "{φ₂(t), φ₁(t)}"
+    ],
+    ans: [2, 3],
+    exp: "Option 1 has norm √2 (not unit energy); Option 2 is not orthogonal. Options 3 and 4 are both orthogonal and unit-norm."
+  },
+  {
+    ch: 4, n: 9, type: "multi",
+    q: "Consider a random process {X(t)} = {x₁(t), x₂(t), ...}. When is this process ergodic?",
+    opts: [
+      "All realizations/samples of the random process are mutually independent.",
+      "Its statistical characteristics can be inferred from a single sufficiently long sequence of samples.",
+      "All samples of the random process have the same probability distribution.",
+      "For every realization x_n(t), the time average equals the ensemble average (X̄_n = X̄)."
+    ],
+    ans: [1, 3],
+    exp: "An ergodic process allows time averages from a single sufficiently long realization to equal ensemble averages."
+  },
+  {
+    ch: 4, n: 10, type: "single",
+    q: "What energy property must an orthonormal basis B = {b₁(t), ..., b_d(t)} satisfy?",
+    opts: [
+      "The integral of b_j²(t) over period T equals 0.",
+      "The integral of the product b_i(t) b_j(t) equals 1.",
+      "Each basis signal b_j(t) must have unit energy, i.e., ∫₀ᵀ b_j²(t) dt = 1.",
+      "The total energy of all basis signals equals m."
+    ],
+    ans: [2],
+    exp: "Orthonormality requires unit energy (∫₀ᵀ b_j²(t) dt = 1) for every basis signal."
+  },
+  {
+    ch: 4, n: 11, type: "single",
+    q: "Which algorithm is generally used to construct an orthonormal basis B from a given constellation M?",
+    opts: [
+      "Nyquist–Shannon algorithm",
+      "Viterbi algorithm",
+      "Gram–Schmidt algorithm",
+      "Quantization algorithm"
+    ],
+    ans: [2],
+    exp: "The Gram–Schmidt orthogonalization procedure builds an orthonormal basis from any constellation M."
+  },
+  {
+    ch: 4, n: 12, type: "single",
+    q: "How is Signal Discretization (mapping continuous a(t) to discrete coefficients a_j) performed?",
+    opts: [
+      "Computing the Fourier transform of the signal.",
+      "Multiplying a(t) by a Dirac impulse train.",
+      "Computing the autocorrelation function R_S(τ).",
+      "Projecting a(t) onto the orthonormal basis b_j(t) to find a_j = ∫₀ᵀ a(t) b_j(t) dt."
+    ],
+    ans: [3],
+    exp: "Signal space discretization projects a(t) onto each orthonormal basis function b_j(t)."
+  },
+  {
+    ch: 4, n: 13, type: "single",
+    q: "What is the relationship between the continuous-time signal energy E_a(t) and the Euclidean vector energy E_a?",
+    opts: ["E_a(t) = √E_a", "E_a(t) = E_a", "E_a(t) = 2E_a", "E_a(t) = d·E_a"],
+    ans: [1],
+    exp: "By Parseval's identity in an orthonormal basis, signal energy is preserved: E_a(t) = E_a."
+  },
+  {
+    ch: 4, n: 14, type: "single",
+    q: "If a constellation M has m = 16 signals and each signal carries k bits, how is energy per bit E_b calculated?",
+    opts: ["E_b = E_s / 4", "E_b = E_s", "E_b = E_s / 16", "E_b = k·E_s"],
+    ans: [0],
+    exp: "For m = 16, k = log₂(16) = 4 bits/symbol, so E_b = E_s / 4."
+  },
+  {
+    ch: 4, n: 15, type: "multi",
+    q: "What properties characterize the Additive White Gaussian Noise (AWGN) channel model discussed in Chapter 4?",
+    opts: [
+      "Linear and time-invariant.",
+      "Ideal frequency response H(f) = 1 (no attenuation).",
+      "Additive Gaussian noise n(t), i.e., r(t) = s(t) + n(t).",
+      "Noise n(t) has a non-uniform PSD G_n(f) across frequencies."
+    ],
+    ans: [0, 1, 2],
+    exp: "White noise has a FLAT (constant) power spectral density G_n(f) = N₀/2 across all frequencies."
+  },
+  {
+    ch: 4, n: 16, type: "multi",
+    q: "Which properties are required for signals in an orthonormal basis B = {b₁(t), ..., b_d(t)}?",
+    opts: [
+      "Pairwise orthogonal: ∫₀ᵀ b_j(t) b_i(t) dt = 0 (i ≠ j).",
+      "Unit energy: ∫₀ᵀ b_j²(t) dt = 1.",
+      "The number of basis elements d must always equal the number of signals m in M.",
+      "The basis signals are not necessarily unique when using the Gram–Schmidt algorithm."
+    ],
+    ans: [0, 1, 3],
+    exp: "Generally d ≤ m (equal only when all m signals are linearly independent). Gram–Schmidt output depends on input ordering."
+  },
+
+  // ================= CHAPTER 5 (12 Qs) =================
+  {
+    ch: 5, n: 1, type: "multi",
+    q: "Over an AWGN channel r(t) = s(t) + n(t), n ~ N(0, σ²) with σ² = N₀/2, analyzed in signal space S with orthonormal basis B = {b_j}. Which are TRUE?",
+    opts: [
+      "The received signal r(t) generally does not lie in S (r(t) ∉ S).",
+      "Noise n(t) can be projected onto B to obtain n_S(t) ∈ S, independent of the component e(t) ∉ S.",
+      "The received vector r (after projecting r(t) onto B) contains sufficient statistics to recover s_T.",
+      "The discrete noise components n_j are statistically independent with variance σ² = N₀/2."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "By the theorem of irrelevance, only the projection onto S matters for optimal detection in AWGN; out-of-space noise is independent."
+  },
+  {
+    ch: 5, n: 2, type: "multi",
+    q: "MAP and ML are two fundamental principles in receiver decision theory. Select the TRUE statements.",
+    opts: [
+      "The MAP criterion always yields the same solution as minimizing symbol error probability P_s(s_R ≠ s_T).",
+      "The ML criterion can only be used when the receiver knows the exact prior distribution P_r(X = x).",
+      "MAP and ML are equivalent if all transmitted signals s_i are equally likely.",
+      "The ML criterion finds s_R maximizing the conditional likelihood P_r(r = ρ | s_T = s_i)."
+    ],
+    ans: [0, 2, 3],
+    exp: "Knowing the prior distribution is required for MAP, NOT ML."
+  },
+  {
+    ch: 5, n: 3, type: "multi",
+    q: "For a digital system with constellation M over AWGN, the ML criterion simplifies. Which statements are TRUE?",
+    opts: [
+      "ML is equivalent to choosing s_R with the shortest Euclidean distance to received vector ρ.",
+      "The squared Euclidean distance is d_E²(ρ − s_i) = Σ_{j=1}^d (ρ_j − s_{ij})².",
+      "ML is optimized by s_R = arg min_{s_i ∈ M} d_E²(ρ − s_i).",
+      "Discrete noise components n_j follow Gaussian distribution with μ = 0 and σ² = N₀/2."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "All four statements accurately characterize ML detection in AWGN."
+  },
+  {
+    ch: 5, n: 4, type: "multi",
+    q: "After projecting r(t) onto an orthonormal basis, we get r = s_T + n. Given s_T = s_i, which properties hold for r?",
+    opts: [
+      "Component r_j is Gaussian with mean E[r_j] = s_{ij} and variance σ_j² = N₀/2.",
+      "Two distinct components r_i and r_j (i ≠ j) are statistically independent.",
+      "If d is the signal-space dimension, the joint pdf f_r(ρ | s_T = s_i) is the product of d univariate Gaussian pdfs.",
+      "The joint pdf is proportional to d_E²(ρ − s_i)."
+    ],
+    ans: [0, 1, 2],
+    exp: "The joint pdf is proportional to exp(−d_E²(ρ − s_i) / N₀), NOT directly to d_E²."
+  },
+  {
+    ch: 5, n: 5, type: "multi",
+    q: "Which statements are TRUE about Voronoi regions V(s_i) in minimum-distance decision making?",
+    opts: [
+      "V(s_i) is the set of points ρ ∈ ℝ^d where the receiver decides s_R = s_i.",
+      "V(s_i) is the set of points ρ whose distance to s_i is greater than or equal to the distance to any other s_j.",
+      "Voronoi boundaries consist of points equidistant to two or more neighboring signal points.",
+      "The decision rule can be written as: Given r = ρ, if ρ ∈ V(s_i), decide s_R = s_i."
+    ],
+    ans: [0, 2, 3],
+    exp: "In V(s_i), distance to s_i is LESS than or equal to the distance to any other s_j."
+  },
+  {
+    ch: 5, n: 6, type: "single",
+    q: "M = {(−1, 0), (1, 0), (0, 1), (0, −1)}, N₀ = 0.5, received vector r = (0.5, 0.4). Determine the ML decision.",
+    opts: ["(−1, 0)", "(1, 0)", "(0, 1)", "(0, −1)"],
+    ans: [1],
+    exp: "Squared distances: to (1,0) is 0.25+0.16 = 0.41 (minimum); to (0,1) is 0.25+0.36 = 0.61."
+  },
+  {
+    ch: 5, n: 7, type: "single",
+    q: "Which statement BEST describes the Voronoi boundary and the effect of Gaussian noise in a minimum-distance receiver?",
+    opts: [
+      "The Voronoi boundary shifts with noise level to keep BER minimized.",
+      "The Voronoi boundary is fixed geometrically by the constellation points; as noise increases, the probability of crossing it increases.",
+      "The Voronoi region expands when noise increases, increasing d_min.",
+      "The Voronoi boundary is where posterior probabilities are equal and remains zero as AWGN increases."
+    ],
+    ans: [1],
+    exp: "Voronoi boundaries depend only on the constellation geometry; higher noise pushes more samples across them."
+  },
+  {
+    ch: 5, n: 8, type: "single",
+    q: "For an AWGN channel, what is the sufficient statistic that enables us to determine s(t) from r(t)?",
+    opts: [
+      "The received signal r(t) itself.",
+      "The orthogonal projection of r(t) onto the signal space S.",
+      "Both of the above.",
+      "None of the above."
+    ],
+    ans: [1],
+    exp: "The orthogonal projection of r(t) onto S is the sufficient statistic (by the theorem of irrelevance)."
+  },
+  {
+    ch: 5, n: 9, type: "multi",
+    q: "Consider 2D constellation M = {s₁=(1,0), s₂=(1,1), s₃=(0,1), s₄=(−1,1), s₅=(−1,0), s₆=(−1,−1), s₇=(0,−1), s₈=(1,−1)}. Which are correct?",
+    opts: [
+      "V(s₄) ⊆ {(x, y) ∈ ℝ² : x ≤ −1/2, y ≥ 1/2}",
+      "V(s₂) ⊆ {(x, y) ∈ ℝ² : x ≥ 0, y ≥ 0}",
+      "V(s₄) ⊆ {(x, y) ∈ ℝ² : −1 ≤ x ≤ 0, 0 ≤ y ≤ 1}",
+      "V(s₄) ⊆ {(x, y) ∈ ℝ² : (x+1)² + (y−1)² ≤ 1}"
+    ],
+    ans: [0, 1],
+    exp: "For s₄=(−1,1), bisectors with s₃=(0,1) and s₅=(−1,0) are x = −½ and y = ½. For s₂=(1,1), V(s₂) = {x≥½, y≥½} ⊆ {x≥0, y≥0}."
+  },
+  {
+    ch: 5, n: 10, type: "single",
+    q: "Given M = {s₁=(1,0), s₂=(√2/2, √2/2), s₃=(0,1), s₄=(−√2/2, √2/2), ...} over AWGN with N₀ = 0.5 and received r = (0.2, 0.7). What is the ML decision?",
+    opts: [
+      "s₃ = (0, 1)",
+      "s₂ = (√2/2, √2/2)",
+      "s₄ = (−√2/2, √2/2)",
+      "s₁ = (1, 0)"
+    ],
+    ans: [0],
+    exp: "d²(r, s₃) = 0.2² + 0.3² = 0.13 < d²(r, s₂) ≈ 0.507² + 0.007² ≈ 0.257."
+  },
+  {
+    ch: 5, n: 11, type: "single",
+    q: "Consider 1D constellation M = {s₁ = +α, s₂ = −α}, α > 0. Which statement is correct?",
+    opts: [
+      "V(s₂) ⊆ {x ∈ ℝ : x ≥ 0}",
+      "V(s₂) ⊆ {x ∈ ℝ : x ≤ 0}",
+      "V(s₂) ⊆ {x ∈ ℝ : x ≥ α}",
+      "V(s₂) ⊆ {x ∈ ℝ : x ≤ −α}"
+    ],
+    ans: [1],
+    exp: "The boundary is at x = 0; V(s₂) is the half-line {x ≤ 0}."
+  },
+  {
+    ch: 5, n: 12, type: "multi",
+    q: "Consider Rayleigh fading r(t) = h·s(t) + n(t) where h ∈ (0, 1) is the fading coefficient. Which statements are TRUE?",
+    opts: [
+      "With no noise, the received signal r(t) has smaller amplitude than transmitted s(t).",
+      "With no noise, if s(t) is an energy signal, r(t) is also an energy signal with less energy than s(t).",
+      "If n(t) ~ N(0, N₀/2), ML still minimizes d_E(r, s).",
+      "The SNR of this Rayleigh fading channel is always greater than AWGN with the same noise."
+    ],
+    ans: [0, 1],
+    exp: "Since 0 < h < 1, both amplitude and energy (h²E_s < E_s) decrease, and SNR is lower than AWGN. ML must compare r against h·s (not s)."
+  },
+
+  // ================= CHAPTER 6 (15 Qs) =================
+  {
+    ch: 6, n: 1, type: "single",
+    q: "For r(t) = s(t) + n(t) with AWGN PSD N₀/2, how should a matched filter be designed to maximize SNR at sampling instant T?",
+    opts: [
+      "Impulse response is the time-reversed conjugate of s(t): h(t) = s*(T − t).",
+      "Impulse response equals the transmitted signal: h(t) = s(t).",
+      "Impulse response is the delta function δ(t).",
+      "Impulse response is a constant function."
+    ],
+    ans: [0],
+    exp: "By Cauchy–Schwarz, h(t) = s*(T − t) maximizes SNR at t = T."
+  },
+  {
+    ch: 6, n: 2, type: "multi",
+    q: "Which statements are TRUE about a matched filter?",
+    opts: [
+      "A matched filter is a linear system.",
+      "A matched filter can be used to find orthogonal projections of the received signal onto orthonormal basis signals.",
+      "A matched filter is used to remove all noise from the received signal.",
+      "A matched filter maximizes SNR at the decision sampling instant in AWGN."
+    ],
+    ans: [0, 1, 3],
+    exp: "A matched filter maximizes SNR at t = T; it does not eliminate noise completely."
+  },
+  {
+    ch: 6, n: 3, type: "multi",
+    q: "For an LTI system with impulse response h(t) and input x(t), how is output y(t) determined?",
+    opts: [
+      "∫_{-∞}^{+∞} x(t) h(T − t) dt",
+      "∫_{-∞}^{+∞} x(τ) h(t − τ) dτ",
+      "∫_{-∞}^{+∞} x(t − τ) h(τ) dτ",
+      "∫_{-∞}^{+∞} x(t − τ) h(t + τ) dτ"
+    ],
+    ans: [1, 2],
+    exp: "Convolution is commutative: y(t) = ∫ x(τ)h(t−τ) dτ = ∫ x(t−τ)h(τ) dτ."
+  },
+  {
+    ch: 6, n: 4, type: "multi",
+    q: "Given convolution z(t) = x(t) * y(t) = ∫ x(τ) y(t − τ) dτ, which statements are correct?",
+    opts: [
+      "Commutative: x(t) * y(t) = y(t) * x(t).",
+      "Associative: x(t) * [y(t) * z(t)] = [x(t) * y(t)] * z(t).",
+      "Distributive: x(t) * [y(t) + z(t)] = x(t) * y(t) + x(t) * z(t).",
+      "Identity with delta impulse: x(t) * δ(t) = x(t)."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "All four are fundamental algebraic properties of convolution."
+  },
+  {
+    ch: 6, n: 5, type: "multi",
+    q: "What are the disadvantages of using a matched filter in a receiver architecture?",
+    opts: [
+      "Requires prior knowledge of the transmitted signal waveform.",
+      "May be ineffective in environments with non-white/various types of noise.",
+      "Cannot maximize SNR in an AWGN channel.",
+      "Can be computationally complex and require high processing resources."
+    ],
+    ans: [0, 1, 3],
+    exp: "Matched filters DO maximize SNR in AWGN, so Option 3 is false. The other three are genuine drawbacks."
+  },
+  {
+    ch: 6, n: 6, type: "single",
+    q: "Given input signal s(t) = t for 0 ≤ t < 1, and 0 otherwise. What is the corresponding matched filter impulse response h(t)?",
+    opts: [
+      "h(t) = t for 0 ≤ t < 1; 0 otherwise",
+      "h(t) = 1 − t for 0 ≤ t < 1; 0 otherwise",
+      "h(t) = −t for 0 ≤ t < 1; 0 otherwise",
+      "h(t) = t − 1 for 0 ≤ t < 1; 0 otherwise"
+    ],
+    ans: [1],
+    exp: "h(t) = s(T − t) with T = 1 gives h(t) = 1 − t for 0 ≤ t < 1."
+  },
+  {
+    ch: 6, n: 7, type: "single",
+    q: "For s(t) = A (0 ≤ t < T), 0 otherwise, with AWGN PSD N₀/2, what is the SNR at sampling instant t = T using a matched filter?",
+    opts: ["2A²T / N₀", "A²T / N₀", "A² / (N₀T)", "A²T² / N₀"],
+    ans: [0],
+    exp: "Signal energy E_s = A²T. Maximum output SNR = 2E_s / N₀ = 2A²T / N₀."
+  },
+  {
+    ch: 6, n: 8, type: "multi",
+    q: "A signal-space receiver recovers transmitted signals using orthonormal basis B = {b_j(t)}. Which statements are TRUE?",
+    opts: [
+      "Performs d projections of r(t) onto the d basis vectors to obtain vector r = (r₁, ..., r_d).",
+      "Projecting r(t) onto b_j(t) can be implemented using a multiplier and integrator over [0, T].",
+      "Received vector r is passed to a decision block selecting s_R ∈ M by minimum Euclidean distance (ML).",
+      "The signal-space receiver is widely used and optimal in AWGN."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "All four statements accurately describe the orthonormal-basis signal-space receiver."
+  },
+  {
+    ch: 6, n: 9, type: "single",
+    q: "In a signal-space receiver, what is the optimal decision criterion in AWGN?",
+    opts: [
+      "Choose the signal with the highest energy in M.",
+      "Choose the signal with the smallest correlation with channel noise.",
+      "Choose the signal with the smallest Euclidean distance to the received vector r = (r₁, ..., r_d).",
+      "Choose the signal with the largest peak amplitude after the matched filter."
+    ],
+    ans: [2],
+    exp: "For equally likely signals in AWGN, minimum Euclidean distance is ML-optimal."
+  },
+  {
+    ch: 6, n: 10, type: "multi", flag: "typo",
+    q: "The correlation receiver is mathematically equivalent to the matched filter receiver. Select the TRUE statements.",
+    opts: [
+      "Computes ∫₀ᵀ r(t) s_i(t) dt to measure similarity between r(t) and each template s_i(t).",
+      "Optimal ML formula is s_R = arg max (∫₀ᵀ r(t) s_i(t) dt + E_{s_i}).",
+      "Uses a bank of correlators (note: PDF writes 'd correlators' for M signals) and picks the maximum ML value.",
+      "Optimal for AWGN and requires fewer computing resources than a matched filter."
+    ],
+    ans: [0, 2],
+    exp: "NOTE: Option 2 has the WRONG sign (+E_{s_i} instead of −E_{s_i}/2). In Option 3, strictly a correlation receiver uses m correlators (one per signal), while a basis-projection receiver uses d correlators."
+  },
+  {
+    ch: 6, n: 11, type: "multi",
+    q: "When extending the receiver to process a sequence of symbols over each interval T, which statements are TRUE?",
+    opts: [
+      "In interval n ([nT, (n+1)T]), the receiver uses basis B' shifted by nT relative to the original basis.",
+      "To compute projection ρ_j[n] using a matched filter, sample the output at t = nT.",
+      "Symbol synchronization requires accurately recovering symbol rate R = 1/T and phase.",
+      "Inaccurate sampling due to poor symbol sync distorts ρ_j[n] and causes recovery errors."
+    ],
+    ans: [0, 2, 3],
+    exp: "For interval [nT, (n+1)T], sample the matched filter output at t = (n+1)T, NOT t = nT."
+  },
+  {
+    ch: 6, n: 12, type: "multi",
+    q: "Select the TRUE statements comparing receiver architectures in Chapter 6.",
+    opts: [
+      "Matched filters are optimal only in AWGN; performance degrades significantly in fading or colored noise.",
+      "The correlation receiver is intuitive and requires fewer processing branches than the orthonormal-basis receiver when m is large.",
+      "Matched filters require exact knowledge of pulse shape, phase, and timing of the transmitted signal.",
+      "Mathematically, matched filter and correlation receivers are equivalent and both ML-optimal in AWGN."
+    ],
+    ans: [0, 2, 3],
+    exp: "When m > d is large, a correlation receiver requires MORE branches (m) than an orthonormal-basis receiver (d)."
+  },
+  {
+    ch: 6, n: 13, type: "single",
+    q: "Given orthonormal basis b(t) = (1/√T) P_T(t), if s₁(t) = 5 P_T(t) with no noise, what is projection r₁ (matched filter output at t = T)?",
+    opts: ["r₁ = 1/√5", "r₁ = 5/√10", "r₁ = 5√T", "r₁ = 5"],
+    ans: [2],
+    exp: "r₁ = ∫₀ᵀ 5 P_T(t) · (1/√T) P_T(t) dt = 5T / √T = 5√T."
+  },
+  {
+    ch: 6, n: 14, type: "multi",
+    q: "Given ρ(t) = {A, 0 ≤ t ≤ T; 0, otherwise}, define the matched filter with A = 1.",
+    opts: [
+      "h(t) = ρ(T − t)",
+      "h(t) = ρ(T − t) / √T",
+      "h(t) = ρ(t) / √T",
+      "h(t) = P(t)"
+    ],
+    ans: [0, 3],
+    exp: "With A = 1, h(t) = ρ(T − t), which for the symmetric rectangular pulse on [0, T] equals P(t)."
+  },
+  {
+    ch: 6, n: 15, type: "single",
+    q: "Given ρ(t) = {A, 0 ≤ t ≤ T; 0, otherwise}, determine the matched filter output y(t) = ρ(t) ⊗ h(t).",
+    opts: [
+      "y(t) = {A²t, 0 ≤ t ≤ T; A²T, T < t ≤ 2T; 0, otherwise}",
+      "y(t) = {A²t, 0 ≤ t ≤ T; A²(T − t), T < t ≤ 2T; 0, otherwise}",
+      "y(t) = {A²t, 0 ≤ t ≤ T; A²(2T − t), T < t ≤ 2T; 0, otherwise}",
+      "y(t) = {A²t, 0 ≤ t ≤ T; A²(t − T), T < t ≤ 2T; 0, otherwise}"
+    ],
+    ans: [2],
+    exp: "Convolving two rectangles of height A and width T yields a triangle peaking at A²T at t = T: A²t on [0,T] and A²(2T−t) on (T,2T]."
+  },
+
+  // ================= CHAPTER 7 (10 Qs) =================
+  {
+    ch: 7, n: 1, type: "single",
+    q: "A 4-symbol constellation M = {s₁, s₂, s₃, s₄} transmits u_T = (00011011) and receives u_R = (01011110). What is the symbol error probability?",
+    opts: ["3/4", "3/8", "1/4", "5/8"],
+    ans: [0],
+    exp: "Split into 2-bit symbols: (00→01 err), (01→01 ok), (10→11 err), (11→10 err). 3 errors out of 4 symbols = 3/4."
+  },
+  {
+    ch: 7, n: 2, type: "multi",
+    q: "Given P_b(e)|orthogonal = ½ erfc(√(E_b / 2N₀)) and P_b(e)|antipodal = ½ erfc(√(E_b / N₀)), which statements are TRUE?",
+    opts: [
+      "For a fixed BER, an orthogonal system requires twice the E_b/N₀ of an antipodal system.",
+      "For a fixed E_b/N₀, an antipodal system has a higher BER than an orthogonal system.",
+      "For a fixed E_b/N₀, an antipodal system has a lower BER than an orthogonal system.",
+      "For a fixed BER, an orthogonal system requires half the E_b/N₀ of an antipodal system."
+    ],
+    ans: [0, 2],
+    exp: "Antipodal modulation has a 3 dB (factor of 2) energy advantage over orthogonal modulation."
+  },
+  {
+    ch: 7, n: 3, type: "single",
+    q: "What is the formula for the complementary error function erfc(x)?",
+    opts: [
+      "(1 / √(2πσ²)) e^{−(x−μ)² / (2σ²)}",
+      "(2 / √π) ∫_x^∞ e^{−z²} dz",
+      "(1 / √π) ∫_{−x}^∞ e^{−z²} dz",
+      "(1 / √(πσ²)) e^{−(x−μ)² / (2σ²)}"
+    ],
+    ans: [1],
+    exp: "By definition, erfc(x) = (2/√π) ∫_x^∞ e^{−z²} dz."
+  },
+  {
+    ch: 7, n: 4, type: "multi",
+    q: "Which formulas give the symbol error probability P_s(e) (assuming all s_i are equally likely)?",
+    opts: [
+      "P_s(e) = Σ_{i=1}^m P_s(e | s_T = s_i) P(s_T = s_i)",
+      "P_s(e) = (1/m) Σ_{i=1}^m P_s(e | s_T = s_i)",
+      "P_s(e) = P(s_R ≠ s_T | s_T = s_i)",
+      "P_s(e) = Σ_{j≠i} P(ρ ∈ V(s_j) | s_T = s_i)"
+    ],
+    ans: [0, 1],
+    exp: "A is the law of total probability; B simplifies A when all m symbols have equal prior probability 1/m."
+  },
+  {
+    ch: 7, n: 5, type: "multi",
+    q: "Given M = {s₁(t) = 5 P_T(t), s₂(t) = −5 P_T(t)} with noise n ~ N(0, N₀). Which statements are correct?",
+    opts: [
+      "P_b(e) = ½ erfc(√(25T / (2N₀)))",
+      "P_s(e) = ½ erfc(√(25T / (2N₀)))",
+      "P_b(e) = ½ erfc(√(25 / (2N₀)))",
+      "P_s(e) = ½ erfc(√(25 / (2N₀)))"
+    ],
+    ans: [0, 1],
+    exp: "E_s = 25T, so half-distance is 5√T. With σ² = N₀, P_s(e) = P_b(e) = ½ erfc(5√T / (σ√2)) = ½ erfc(√(25T/(2N₀)))."
+  },
+  {
+    ch: 7, n: 6, type: "single",
+    q: "For random variable X ~ N(μ, σ), which statement is TRUE about its pdf?",
+    opts: [
+      "f_X(x) = (1 / (σ√(2π))) exp(−(x − μ)² / (2σ²)).",
+      "f_X(x) reaches its maximum at x = μ + σ.",
+      "f_X(x) is a quadratic polynomial.",
+      "f_X(x) does not depend on σ."
+    ],
+    ans: [0],
+    exp: "Standard Gaussian pdf peaks at x = μ and depends on both μ and σ."
+  },
+  {
+    ch: 7, n: 7, type: "single",
+    q: "Given erfc(x) = (2/√π) ∫_x^∞ e^{−t²} dt and X ~ N(μ, σ), express P(X > x) using erfc(·).",
+    opts: [
+      "P(X > x) = erfc((x − μ) / (σ√2))",
+      "P(X > x) = 1 − ½ erfc((x − μ) / (σ√2))",
+      "P(X > x) = 1 − erfc((x − μ) / (σ√2))",
+      "P(X > x) = ½ erfc((x − μ) / (σ√2))"
+    ],
+    ans: [3],
+    exp: "P(X > x) = Q((x−μ)/σ) = ½ erfc((x−μ)/(σ√2))."
+  },
+  {
+    ch: 7, n: 8, type: "single",
+    q: "1D 4-PAM constellation M = {−3α, −α, α, 3α}, α > 0, AWGN with σ² = N₀/2. What is P_s(e) under ML?",
+    opts: [
+      "P_s(e) = 2 erfc(2α / √N₀)",
+      "P_s(e) = (3/4) erfc(2α / √N₀)",
+      "P_s(e) = (3/4) erfc(α / √N₀)",
+      "P_s(e) = 3 erfc(2α / √N₀)"
+    ],
+    ans: [2],
+    exp: "For m-PAM, P_s(e) = ((m−1)/m) erfc(α/√N₀). With m = 4 → (3/4) erfc(α/√N₀)."
+  },
+  {
+    ch: 7, n: 9, type: "single",
+    q: "1D 16-PAM constellation M = {(2k−1−16)α, k=1..16}, σ² = N₀/2. What is P_s(e) in terms of E_b/N₀?",
+    opts: [
+      "P_s(e) = (15/8) erfc(√(2E_b / (5N₀)))",
+      "P_s(e) = (15/16) erfc(√(4E_b / (85N₀)))",
+      "P_s(e) = (15/16) erfc(√(E_b / (85N₀)))",
+      "P_s(e) = (15/8) erfc(√(4E_b / (5N₀)))"
+    ],
+    ans: [1],
+    exp: "E_s = (m²−1)α²/3 = 85α². Since k = 4, E_b = (85/4)α² → α² = (4/85)E_b. P_s = (15/16) erfc(√(4E_b/(85N₀)))."
+  },
+  {
+    ch: 7, n: 10, type: "single",
+    q: "2D constellation M = {(α,0), (0,α), (−α,0), (0,−α)}, σ² = N₀/2 per axis. What is P_s(e) as E_b/N₀ → +∞?",
+    opts: [
+      "P_s(e) = erfc(√(E_b / N₀))",
+      "P_s(e) = (3/4) erfc(√(E_b / N₀))",
+      "P_s(e) = (3/2) erfc(√(E_b / N₀))",
+      "P_s(e) = 2 erfc(√(E_b / N₀))"
+    ],
+    ans: [0],
+    exp: "E_s = α², E_b = α²/2, d_min = α√2, A_min = 2. Union bound: P_s ≈ 2 × ½ erfc(d_min/(2√N₀)) = erfc(√(E_b/N₀))."
+  },
+
+  // ================= CHAPTER 8 (11 Qs) =================
+  {
+    ch: 8, n: 1, type: "single",
+    q: "For s(t) = e^{−|t|}, what is its amplitude spectrum |S(f)|?",
+    opts: [
+      "|S(f)| = 1 / (π(1 + 4π²f²))",
+      "|S(f)| = 2 / (1 + 4π²f²)",
+      "|S(f)| = 1 / (1 + 4π²f²)",
+      "|S(f)| = 2π / (1 + 4π²f²)"
+    ],
+    ans: [1],
+    exp: "The Fourier transform of e^{−a|t|} is 2a / (a² + (2πf)²). With a = 1: 2 / (1 + 4π²f²)."
+  },
+  {
+    ch: 8, n: 2, type: "single", flag: "typo",
+    q: "For s(t) = A cos(2πf₀t) e^{−j2πf₁t}, what is its Fourier transform S(f)?",
+    opts: [
+      "S(f) = (A/2)[δ(f + f₁ − f₀) + δ(f + f₁ + f₀)]",
+      "S(f) = A[δ(f − f₁ − f₀) + δ(f − f₁ + f₀)]",
+      "S(f) = (A/2)[δ(f − f₁ − f₀) + δ(f − f₁ + f₀)]",
+      "S(f) = A[δ(f + f₁ − f₀) + δ(f + f₁ + f₀)]"
+    ],
+    ans: [0],
+    exp: "CORRECTION vs PDF: Multiplying by e^{−j2πf₁t} shifts the spectrum LEFT (f → f + f₁), giving S(f) = (A/2)[δ(f + f₁ − f₀) + δ(f + f₁ + f₀)] (Option A). The PDF selected C, which corresponds to e^{+j2πf₁t}."
+  },
+  {
+    ch: 8, n: 3, type: "single",
+    q: "For s(t) = A cos(2πf₀t), 0 ≤ t ≤ T, what is its power spectral density S_s(f)?",
+    opts: [
+      "S_s(f) = (A²T / 4) [sinc²(T(f − f₀)) + sinc²(T(f + f₀))]",
+      "S_s(f) = (A²T / 2) [sinc²(T(f − f₀)) + sinc²(T(f + f₀))]",
+      "S_s(f) = (A² / (4T)) [sinc²(T(f − f₀)) + sinc²(T(f + f₀))]",
+      "S_s(f) = (A² / (2T)) [sinc²(T(f − f₀)) + sinc²(T(f + f₀))]"
+    ],
+    ans: [0],
+    exp: "S_s(f) = |S(f)|² / T = (A²T/4)[sinc²(T(f−f₀)) + sinc²(T(f+f₀))]."
+  },
+  {
+    ch: 8, n: 4, type: "multi",
+    q: "For the Power Spectral Density (PSD) of a wide-sense stationary random signal, which statements are TRUE?",
+    opts: [
+      "PSD is obtained by taking the Fourier transform of the autocorrelation function.",
+      "PSD of white noise is equal at all frequencies.",
+      "PSD can be used to calculate the total energy of the signal.",
+      "PSD can be used to calculate the average power of the signal."
+    ],
+    ans: [0, 1, 3],
+    exp: "By Wiener–Khinchin, PSD is the FT of autocorrelation and integrates to average POWER (not total energy, which is infinite for WSS signals)."
+  },
+  {
+    ch: 8, n: 5, type: "multi",
+    q: "1D 16-PAM constellation M = {(2k−1−16)α, k=1..16}. Which are valid Gray labelings?",
+    opts: [
+      "s₁→0000, s₂→0001, s₃→0010, ..., s₁₆→1111",
+      "s₁→0000, s₂→1000, s₃→1100, s₄→0100, s₅→0110, s₆→1110, s₇→1010, s₈→0010, s₉→0011, s₁₀→1011, s₁₁→1111, s₁₂→0111, s₁₃→0101, s₁₄→1101, s₁₅→1001, s₁₆→0001",
+      "s₁→0000, s₂→0011, s₃→0110, ..., s₁₆→0111",
+      "s₁→0000, s₂→0001, s₃→0011, s₄→0010, s₅→0110, s₆→0111, s₇→0101, s₈→0100, s₉→1100, s₁₀→1101, s₁₁→1111, s₁₂→1110, s₁₃→1010, s₁₄→1011, s₁₅→1001, s₁₆→1000"
+    ],
+    ans: [1, 3],
+    exp: "In both B (bit-reversed Gray code) and D (standard binary reflected Gray code), every adjacent pair differs by exactly 1 bit."
+  },
+  {
+    ch: 8, n: 6, type: "single",
+    q: "2D 8-point constellation M = {(α,α),(α,0),(α,−α),(0,−α),(−α,−α),(−α,0),(−α,α),(0,α)}, σ² = N₀/2 per axis. P_s(e) as E_b/N₀ → +∞?",
+    opts: [
+      "P_s(e) = ½ erfc(√(E_b / (2N₀)))",
+      "P_s(e) = 2 erfc(√(E_b / (2N₀)))",
+      "P_s(e) = erfc(√(E_b / (2N₀)))",
+      "P_s(e) = erfc(√(E_b / N₀))"
+    ],
+    ans: [2],
+    exp: "E_s = (4·2α² + 4·α²)/8 = 1.5α². With k = 3, E_b = α²/2 → α² = 2E_b. Each point has A_min = 2 neighbors at d_min = α. So P_s ≈ erfc(√(E_b/(2N₀)))."
+  },
+  {
+    ch: 8, n: 7, type: "single",
+    q: "In AWGN, which statement is TRUE comparing BER performance of binary antipodal vs. orthogonal constellations?",
+    opts: [
+      "Orthogonal signals outperform antipodal signals at all E_b/N₀.",
+      "Antipodal signals perform better, gaining about 3 dB in E_b/N₀ over orthogonal signals for the same BER.",
+      "Both have identical theoretical performance.",
+      "Orthogonal signals require less than half the received power of antipodal signals for the same error rate."
+    ],
+    ans: [1],
+    exp: "Antipodal modulation provides a 3 dB E_b/N₀ advantage over orthogonal modulation."
+  },
+  {
+    ch: 8, n: 8, type: "single",
+    q: "For s(t) = Σ a[n] p(t − nT) where a[n] are i.i.d. zero-mean symbols with variance σ_a² and P(f) = F{p(t)}, what is the PSD G_s(f)?",
+    opts: [
+      "G_s(f) = (σ_a² / T) |P(f)|²",
+      "G_s(f) = σ_a² T |P(f)|²",
+      "G_s(f) = (σ_a² / T) P(f)",
+      "G_s(f) = σ_a² T P(f)"
+    ],
+    ans: [0],
+    exp: "For zero-mean i.i.d. symbols, the PSD is G_s(f) = (σ_a²/T) |P(f)|²."
+  },
+  {
+    ch: 8, n: 9, type: "single",
+    q: "What is the primary purpose of Gray labeling in modulation schemes?",
+    opts: [
+      "Ensure adjacent symbols (minimum Euclidean distance) differ by only 1 bit, minimizing BER when a symbol is confused with a neighbor.",
+      "Increase Euclidean distance between constellation points.",
+      "Flatten the power spectrum in the frequency domain.",
+      "Simplify matched filter structure at the receiver."
+    ],
+    ans: [0],
+    exp: "Gray labeling minimizes the Hamming distance (to 1 bit) between nearest-neighbor symbols."
+  },
+  {
+    ch: 8, n: 10, type: "multi",
+    q: "4-point constellation s₁=(A,A), s₂=(−A,A), s₃=(−A,−A), s₄=(A,−A) with Gray labeling s₁↔00, s₂↔01, s₃↔11, s₄↔10. Which are TRUE as E_b/N₀ → ∞?",
+    opts: [
+      "d_min = 2A",
+      "A_min = 2",
+      "w_min = 2",
+      "P_b(e) = ½ erfc(A / √N₀)"
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "d_min = 2A, each symbol has A_min = 2 nearest neighbors with total Hamming distance w_min = 1+1 = 2, and P_b(e) ≈ ½ erfc(A/√N₀)."
+  },
+  {
+    ch: 8, n: 11, type: "single",
+    q: "In the system above (Q10), if we swap the labels of s₃ and s₄ (so s₃↔10, s₄↔11), what is the new BER?",
+    opts: [
+      "(3/4) erfc(A / √N₀)",
+      "(1/2) erfc(A / √N₀)",
+      "(5/8) erfc(A / √N₀)",
+      "(7/8) erfc(A / √N₀)"
+    ],
+    ans: [0],
+    exp: "Each symbol now has one neighbor differing by 1 bit and one differing by 2 bits (sum = 3). Thus P_b(e) ≈ (3/4) erfc(A/√N₀)."
+  },
+
+  // ================= CHAPTER 9 (14 Qs) =================
+  {
+    ch: 9, n: 1, type: "single",
+    q: "What does ISI stand for?",
+    opts: [
+      "Inter Signaling Interference.",
+      "Inter Symbol Interference.",
+      "Inter Signal Interference.",
+      "Inter System Interference."
+    ],
+    ans: [1],
+    exp: "ISI stands for Inter-Symbol Interference."
+  },
+  {
+    ch: 9, n: 2, type: "single",
+    q: "Which of the following can cause Inter-Symbol Interference (ISI)?",
+    opts: [
+      "Filtering matched to the channel.",
+      "Too high frequency.",
+      "Data transmission rate being too fast.",
+      "Transmitted signal amplitude being too large."
+    ],
+    ans: [2],
+    exp: "Transmitting symbols too fast through a bandlimited channel causes pulses to spread and overlap (ISI)."
+  },
+  {
+    ch: 9, n: 3, type: "single",
+    q: "Which is the impulse response h(t) of a Root Raised Cosine (RRC) filter with roll-off factor α?",
+    opts: [
+      "h(t) = (4α / (π√T)) · [cos((1+α)πt/T) + (T/(4αt)) sin((1−α)πt/T)] / [1 − (4αt/T)²]",
+      "h(t) = [sin(πt/T) / (πt/T)] · [cos(απt/T) / (1 − (2αt/T)²)]",
+      "h(t) = [sin((1−α)πt/T) + 2α(t/T)cos((1+α)πt/T)] / [(πt/T)(1 − (2αt/T)²)]",
+      "h(t) = sin((1+α)πt/T) / (πt/T)"
+    ],
+    ans: [0],
+    exp: "Option A is the Root Raised Cosine (RRC) impulse response. (Option B is the standard Raised Cosine filter.)"
+  },
+  {
+    ch: 9, n: 4, type: "single",
+    q: "What is the Nyquist criterion in the time domain?",
+    opts: [
+      "The signal spectrum must be strictly bandlimited to avoid aliasing.",
+      "After filtering, the impulse response must equal 0 at all symbol sampling instants except at the center instant.",
+      "The sampling period must exceed twice the highest signal frequency.",
+      "The filter magnitude response must be completely flat in the passband."
+    ],
+    ans: [1],
+    exp: "For zero ISI, the overall pulse h(kT) must be 1 for k = 0 and 0 for all k ≠ 0."
+  },
+  {
+    ch: 9, n: 5, type: "single",
+    q: "What is the time-domain impulse response of an ideal low-pass filter?",
+    opts: [
+      "h(t) = e^{−j2πf₀t}",
+      "h(t) = sin(πt) / (πt)",
+      "h(t) = 2f₀ for t = 0; h(t) = sin(2πf₀t) / (πt) for t ≠ 0",
+      "h(t) = 1 for t = 0; h(t) = 0 for t ≠ 0"
+    ],
+    ans: [2],
+    exp: "The inverse Fourier transform of rect(f / (2f₀)) is 2f₀ sinc(2f₀t) = sin(2πf₀t)/(πt) (and 2f₀ at t = 0)."
+  },
+  {
+    ch: 9, n: 6, type: "multi",
+    q: "Why can an ideal low-pass filter NOT be realized in practice?",
+    opts: [
+      "It has an infinite-duration impulse response in time, making it physically unrealizable (non-causal).",
+      "It is a causal system, so it can be realized in practice.",
+      "Its bandwidth is too narrow for practical signals.",
+      "It requires an absolute frequency cutoff (infinite slope), impossible with real components."
+    ],
+    ans: [0, 3],
+    exp: "Ideal LPFs are non-causal with infinite impulse duration and require an infinitely steep brick-wall cutoff."
+  },
+  {
+    ch: 9, n: 7, type: "single",
+    q: "How is the −3 dB cutoff frequency of a low-pass filter defined?",
+    opts: [
+      "The frequency where the filter response equals 0.",
+      "The highest frequency of the input signal.",
+      "The frequency where output signal power equals 0.",
+      "The frequency where the magnitude response drops to 1/√2 of its maximum passband value."
+    ],
+    ans: [3],
+    exp: "−3 dB corresponds to half power, which is 1/√2 ≈ 0.707 in amplitude."
+  },
+  {
+    ch: 9, n: 8, type: "single",
+    q: "Which statement is TRUE about the application of a Root Raised Cosine (RRC) filter?",
+    opts: [
+      "Removes all high-frequency components from the received signal.",
+      "Reduces Inter-Symbol Interference (ISI) in the received signal.",
+      "Boosts low-frequency components of the desired signal.",
+      "Minimizes all frequency noise in the received signal."
+    ],
+    ans: [1],
+    exp: "RRC pulse shaping (matched at TX and RX to form RC) suppresses ISI."
+  },
+  {
+    ch: 9, n: 9, type: "single",
+    q: "For x(t) = p(t) * h(t) with matched filter h(t) = p(T − t), what is the minimum max frequency (Nyquist bandwidth) for zero ISI?",
+    opts: ["1 / (4T)", "1 / (3T)", "Less than 1 / (2T)", "1 / (2T)"],
+    ans: [3],
+    exp: "The minimum baseband bandwidth required for zero ISI is the Nyquist bandwidth 1/(2T)."
+  },
+  {
+    ch: 9, n: 10, type: "single",
+    q: "To achieve zero ISI, what condition must the overall frequency response X(f) satisfy under the Nyquist criterion?",
+    opts: [
+      "The sum of shifted copies of X(f) spaced by 1/T must equal a constant (specifically T).",
+      "X(f) must be an ideal rectangle of width 1/T.",
+      "X(f) must be 0 for all f > 1/(2T).",
+      "The sum of time-domain samples must equal 1."
+    ],
+    ans: [0],
+    exp: "Nyquist frequency-domain criterion: Σ_n X(f − n/T) = T (constant)."
+  },
+  {
+    ch: 9, n: 11, type: "single",
+    q: "A Raised Cosine filter has symbol rate R = 1/T = 2 MHz and roll-off factor α = 0.25. What is its absolute baseband bandwidth?",
+    opts: ["1 MHz", "1.25 MHz", "2 MHz", "2.25 MHz"],
+    ans: [1],
+    exp: "B = (1 + α) / (2T) = (1 + 0.25) × (2 MHz) / 2 = 1.25 MHz."
+  },
+  {
+    ch: 9, n: 12, type: "single",
+    q: "Why do practical systems split a Root Raised Cosine (RRC) filter evenly between TX and RX instead of using one Raised Cosine filter?",
+    opts: [
+      "To reduce computational complexity at the receiver.",
+      "To make carrier recovery easier at the receiver.",
+      "So the overall response satisfies the Nyquist zero-ISI criterion while acting as a matched filter maximizing SNR at the receiver.",
+      "To completely eliminate colored noise from the channel."
+    ],
+    ans: [2],
+    exp: "TX RRC × RX RRC = RC (zero ISI), and RX RRC is matched to TX RRC (maximum SNR in AWGN)."
+  },
+  {
+    ch: 9, n: 13, type: "multi", flag: "typo",
+    q: "Which of the following conclusions are TRUE?",
+    opts: [
+      "The Raised Cosine filter (PDF writes 'RRC') satisfies the Nyquist criterion for all roll-off factors α ∈ [0, 1].",
+      "The signal y(t) = s(t) ⊗ h(t) (with matched filter h(t) and s(t) = 1, 0 ≤ t < T) satisfies the time-domain Nyquist criterion.",
+      "The signal x(t) = A e^{j(2πf₀t + θ)} has power A².",
+      "The signal x(t) = A e^{j(2πf₀t + θ)} has energy A²."
+    ],
+    ans: [0, 1, 2],
+    exp: "NOTE: Technically the Raised Cosine (RC) filter satisfies Nyquist, not a single RRC. A rectangular pulse convolved with its matched filter gives a triangle zero at all non-peak multiples of T. Complex exponential has power A² (infinite energy)."
+  },
+  {
+    ch: 9, n: 14, type: "single",
+    q: "What is the bandwidth of an ideal low-pass Nyquist filter?",
+    opts: ["(1 + α) / (2T)", "(1 + α) / T", "1 / T", "1 / (2T)"],
+    ans: [3],
+    exp: "An ideal low-pass Nyquist filter has α = 0, giving baseband bandwidth 1/(2T)."
+  },
+
+  // ================= CHAPTER 10 (15 Qs) =================
+  {
+    ch: 10, n: 1, type: "single",
+    q: "What is the dimension of the signal space for m-PAM modulation?",
+    opts: ["1", "2", "3", "4"],
+    ans: [0],
+    exp: "m-PAM is a 1-dimensional modulation scheme."
+  },
+  {
+    ch: 10, n: 2, type: "single",
+    q: "What is Time jitter?",
+    opts: [
+      "Variation of signal amplitude over time.",
+      "Random fluctuation of sampling instants or signal transition instants relative to their ideal timing positions.",
+      "Linear phase distortion of the system.",
+      "Signal power attenuation through the channel."
+    ],
+    ans: [1],
+    exp: "Time jitter refers to random timing deviations around ideal sampling or transition instants."
+  },
+  {
+    ch: 10, n: 3, type: "single",
+    q: "What is Linear modulation?",
+    opts: [
+      "A modulation technique where the transmitted signal is a linear sum of data-bearing pulses with amplitude or phase varying linearly with the symbol sequence.",
+      "A technique where the carrier frequency varies with the data.",
+      "A technique where the transmitted signal amplitude is always constant.",
+      "A technique applicable only to analog signals."
+    ],
+    ans: [0],
+    exp: "Linear modulation constructs s(t) as a linear superposition of shifted pulses weighted by the symbols."
+  },
+  {
+    ch: 10, n: 4, type: "multi",
+    q: "Which of the following modulation schemes belong to Linear modulation?",
+    opts: ["PAM", "ASK", "PSK", "FSK"],
+    ans: [0, 1, 2],
+    exp: "PAM, ASK, and PSK are linear modulations. FSK is a non-linear modulation."
+  },
+  {
+    ch: 10, n: 5, type: "single",
+    q: "What is Baseband modulation?",
+    opts: [
+      "A technique where the carrier frequency is shifted to a high-frequency band for transmission.",
+      "A technique that changes only the carrier phase.",
+      "A technique where the signal is transmitted directly in a low-frequency band around 0 Hz without a high-frequency carrier.",
+      "A technique applicable only to analog signals."
+    ],
+    ans: [2],
+    exp: "Baseband transmission sends signals directly around 0 Hz without upconverting to a carrier."
+  },
+  {
+    ch: 10, n: 6, type: "single",
+    q: "What information can an Eye-diagram provide?",
+    opts: [
+      "The modulation method used.",
+      "Timing variations between signals.",
+      "Signal-to-noise ratio (SNR).",
+      "All of the above."
+    ],
+    ans: [3],
+    exp: "An eye diagram reveals modulation levels, timing jitter, ISI, noise margin, and SNR."
+  },
+  {
+    ch: 10, n: 7, type: "single",
+    q: "In an Eye-diagram, what does a wide-open eye indicate?",
+    opts: [
+      "Average signal amplitude is larger than nominal.",
+      "Small ISI, wide sampling region, and low sensitivity to noise.",
+      "Sampling instant is heavily offset from optimal.",
+      "Phase noise dominates the system."
+    ],
+    ans: [1],
+    exp: "A wide-open eye indicates minimal ISI, generous timing margin, and high noise immunity."
+  },
+  {
+    ch: 10, n: 8, type: "multi",
+    q: "Why is m-ASK rarely used in practice?",
+    opts: [
+      "Poor immunity to amplitude noise and channel fading.",
+      "Requires much larger bandwidth than other modulation schemes.",
+      "Cannot be implemented in digital communication systems.",
+      "Lower spectral efficiency compared to m-PAM and modern m-QAM."
+    ],
+    ans: [0, 3],
+    exp: "m-ASK is very susceptible to amplitude noise/fading and is less spectrally efficient than modern schemes like m-QAM."
+  },
+  {
+    ch: 10, n: 9, type: "multi",
+    q: "What are the basic characteristics of an Eye-diagram?",
+    opts: [
+      "Peak distortion, reflecting the maximum amplitude distortion of the signal.",
+      "Noise margin, indicating noise immunity at the sampling instant.",
+      "Distortion of zero crossings, reflecting timing error and jitter.",
+      "Vertical and horizontal eye opening, related to ISI and timing offsets."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "All four are standard key metrics read directly from an eye diagram."
+  },
+  {
+    ch: 10, n: 10, type: "single",
+    q: "A baseband channel has bandwidth B, using 4-PAM and RRC TX/RX filters with roll-off α. What are max bit rate R_b and spectral efficiency η?",
+    opts: [
+      "R_b = 2B/(1+α), η = 2/(1+α) (bit/s/Hz)",
+      "R_b = 4B/(1+α), η = 4/(1+α) (bit/s/Hz)",
+      "R_b = 2B(1+α), η = 2(1+α) (bit/s/Hz)",
+      "R_b = B/(1+α), η = 1/(1+α) (bit/s/Hz)"
+    ],
+    ans: [1],
+    exp: "R_s = 2B/(1+α). For 4-PAM, k = 2 bits/symbol, so R_b = 2R_s = 4B/(1+α) and η = R_b/B = 4/(1+α)."
+  },
+  {
+    ch: 10, n: 11, type: "single",
+    q: "In a receiver eye diagram, what does the vertical opening of the 'eye' reflect?",
+    opts: [
+      "System sensitivity to timing jitter.",
+      "Transition rate and system bandwidth.",
+      "Noise immunity (directly related to SNR); a wider eye means less noise sensitivity.",
+      "Signal distortion at zero crossings."
+    ],
+    ans: [2],
+    exp: "Vertical eye opening directly measures the noise margin / SNR immunity."
+  },
+  {
+    ch: 10, n: 12, type: "single",
+    q: "When increasing modulation order m in m-PAM (e.g., 2-PAM → 4-PAM → 8-PAM) over the same baseband channel, what happens?",
+    opts: [
+      "Both spectral efficiency and reliability increase.",
+      "Spectral efficiency decreases, reliability increases.",
+      "Spectral efficiency increases, but reliability decreases (higher error probability at the same E_b/N₀).",
+      "Spectral efficiency decreases, reliability is unchanged."
+    ],
+    ans: [2],
+    exp: "Increasing m packs more bits per symbol (higher η) but shrinks spacing between levels (higher error rate for fixed E_b/N₀)."
+  },
+  {
+    ch: 10, n: 13, type: "single",
+    q: "For m-PAM (m = 2ᵏ) with RRC roll-off α, what is the spectral efficiency η?",
+    opts: ["η = 2k", "η = k / (1 + α)", "η = 2k / (1 + α)", "η = k / (2(1 + α))"],
+    ans: [2],
+    exp: "Baseband R_s = 2B/(1+α) and R_b = k R_s → η = R_b/B = 2k/(1+α)."
+  },
+  {
+    ch: 10, n: 14, type: "multi",
+    q: "Given three PAM signals on [0,4]: s₁ = +½ on [0,2), −½ on [2,4); s₂ = +½ on [0,4); s₃ = +½ on [0,1]∪[2,3], −½ on [1,2]∪[3,4]. Which are TRUE?",
+    opts: [
+      "Signal s₁ has energy E_{s₁} = 1.",
+      "Signals s₁, s₂, s₃ are mutually orthogonal.",
+      "Signal s₃ has energy E_{s₃} = 1.",
+      "Signal s₂ has energy E_{s₂} = 1."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "Each signal has energy 4×(½)² = 1, and all pairwise inner products equal 0 (mutually orthonormal)."
+  },
+  {
+    ch: 10, n: 15, type: "multi",
+    q: "For 4-PAM constellation M = {−3α, −α, α, 3α}, which conclusions are TRUE?",
+    opts: [
+      "A valid Gray labeling is 00↔−3α, 01↔−α, 11↔α, 10↔3α.",
+      "Symbol error probability is P_s(e) = (3/4) erfc(α / √N₀).",
+      "Bit error probability with the labeling in A is P_b(e) ≈ (3/8) erfc(α / √N₀).",
+      "A valid Gray labeling is 00↔−3α, 10↔−α, 11↔α, 01↔3α."
+    ],
+    ans: [0, 1, 2, 3],
+    exp: "Both A and D are valid Gray codes (adjacent symbols differ by 1 bit). P_s = (3/4)erfc(α/√N₀) and P_b ≈ P_s/2 = (3/8)erfc(α/√N₀)."
+  },
+
+  // ================= CHAPTER 11 (13 Qs) =================
+  {
+    ch: 11, n: 1, type: "multi", flag: "corrected",
+    q: "Which of the following constellations can be generated by m-PSK modulation?",
+    opts: [
+      "{s_k = A e^{j(π/7 + 2πk/8)}, k = 0, 1, ..., 7}",
+      "{s_k = A e^{j(π/5 + 2πk/16)}, k = 0, 1, ..., 15}",
+      "{s_k = A_k e^{j(π/6)}, k = 0, 1, ..., 7}",
+      "{s_{k₁,k₂} = (2k₁ − 1) + j(2k₂ − 1), k₁, k₂ ∈ {0, 1}}"
+    ],
+    ans: [0, 1, 3],
+    exp: "CORRECTION vs PDF: The PDF missed option D! The 4 points {1+j, 1−j, −1+j, −1−j} all lie on a circle of radius √2 equally spaced by π/2, which IS 4-PSK (QPSK, identical to 4-QAM)."
+  },
+  {
+    ch: 11, n: 2, type: "single",
+    q: "How many bits per symbol does BPSK modulate?",
+    opts: ["2 bits/symbol.", "1 bit/symbol.", "8 bits/symbol.", "4 bits/symbol."],
+    ans: [1],
+    exp: "Binary PSK (m = 2) carries log₂(2) = 1 bit per symbol."
+  },
+  {
+    ch: 11, n: 3, type: "single",
+    q: "What are modulation methods used for?",
+    opts: [
+      "Transmitting different signals separately.",
+      "Ensuring information can be transmitted over long distances.",
+      "Enabling feasible antenna sizes.",
+      "Reducing bandwidth."
+    ],
+    ans: [1],
+    exp: "Modulation shifts signals to suitable carrier frequencies for long-distance transmission (note: it also enables practical antenna sizes in general)."
+  },
+  {
+    ch: 11, n: 4, type: "single",
+    q: "What type of modulation is m-PSK?",
+    opts: [
+      "High-pass modulation.",
+      "Bandpass (passband) modulation.",
+      "Low-pass modulation.",
+      "Band-stop modulation."
+    ],
+    ans: [1],
+    exp: "m-PSK modulates a high-frequency carrier's phase, making it a bandpass (passband) modulation."
+  },
+  {
+    ch: 11, n: 5, type: "single",
+    q: "Which statement is correct about a basis of a signal space in telecommunications?",
+    opts: [
+      "A signal space can be fully determined by a subset of the basis signals.",
+      "The basis signals are orthogonal and every signal in the space can be represented as a linear combination of them.",
+      "Basis signals may be non-orthogonal as long as they have unit energy.",
+      "None of the above."
+    ],
+    ans: [1],
+    exp: "An orthogonal basis consists of orthogonal signals that span the entire signal space."
+  },
+  {
+    ch: 11, n: 6, type: "multi", flag: "corrected",
+    q: "Which statements are correct about an orthonormal basis of a vector space?",
+    opts: [
+      "The same set of linearly independent vectors, ordered differently, produces a different orthonormal basis (via Gram–Schmidt).",
+      "The same set of linearly independent vectors, ordered differently, produces the same orthonormal basis.",
+      "For any basis of a finite-dimensional vector space, there exists an inner product under which it is orthonormal.",
+      "For any basis of a finite-dimensional vector space, there always exists a linear transformation mapping it to an orthonormal basis."
+    ],
+    ans: [0, 2, 3],
+    exp: "CORRECTION vs PDF: The PDF selected B ('same orthonormal basis'). Gram–Schmidt depends on input order, so reordering vectors generally produces a DIFFERENT orthonormal basis (A)."
+  },
+  {
+    ch: 11, n: 7, type: "single",
+    q: "In m-PSK modulation, when m increases (at fixed E_b/N₀), what happens to the error probability?",
+    opts: ["Increases.", "Decreases.", "Unchanged.", "Undetermined."],
+    ans: [0],
+    exp: "Higher m places constellation points closer together on the circle, increasing error probability."
+  },
+  {
+    ch: 11, n: 8, type: "single",
+    q: "For 4-PSK modulation, what is the symbol error probability as E_b/N₀ → +∞?",
+    opts: [
+      "P_s(e) ≈ (1/4) erfc(√(E_b / (2N₀)))",
+      "P_s(e) ≈ (1/4) erfc(√(2E_b / N₀))",
+      "P_s(e) ≈ (1/2) erfc(√(E_b / N₀))",
+      "P_s(e) ≈ erfc(√(E_b / N₀))"
+    ],
+    ans: [3],
+    exp: "For 4-PSK (QPSK), P_s(e) ≈ erfc(√(E_b/N₀)) at high SNR."
+  },
+  {
+    ch: 11, n: 9, type: "single",
+    q: "Which accurately describes the m-PSK constellation in a 2D signal space?",
+    opts: [
+      "Points lie on a straight line symmetric about the origin.",
+      "Points lie on concentric squares with different amplitudes.",
+      "Points are equally spaced on a circle (same amplitude, different phases).",
+      "Points share the same phase with different amplitudes."
+    ],
+    ans: [2],
+    exp: "m-PSK points have constant radius (amplitude) and equally spaced phase angles 2πk/m."
+  },
+  {
+    ch: 11, n: 10, type: "single",
+    q: "When increasing m in m-PSK (e.g., 4-PSK → 8-PSK → 16-PSK) while keeping bit energy E_b constant, what happens?",
+    opts: [
+      "Spectral efficiency decreases, error rate decreases.",
+      "Spectral efficiency increases, but BER increases (worse performance).",
+      "Spectral efficiency increases and BER decreases.",
+      "No change in efficiency or error probability."
+    ],
+    ans: [1],
+    exp: "Higher m gives more bits/symbol (better spectral efficiency) at the cost of higher BER for fixed E_b."
+  },
+  {
+    ch: 11, n: 11, type: "single",
+    q: "Under ideal conditions (Nyquist filter, α = 0), what is the spectral efficiency η of 4-PSK?",
+    opts: ["1 bps/Hz", "2 bps/Hz", "4 bps/Hz", "0.5 bps/Hz"],
+    ans: [1],
+    exp: "For passband m-PSK with α = 0, η = log₂(m) = log₂(4) = 2 bps/Hz."
+  },
+  {
+    ch: 11, n: 12, type: "multi", flag: "typo",
+    q: "For M = {s₁(t) = 10 cos(2πf₀t), s₂(t) = 10 cos(2πf₀t − π)}, select the TRUE statements.",
+    opts: [
+      "Orthonormal basis is b(t) = (10 / √(50T)) cos(2πf₀t).",
+      "Energy of s₁ is E_{s₁} = 100T.",
+      "Energy of s₂ is E_{s₂} = 50T.",
+      "P_s(e) = ½ erfc(√(50T / (2N₀))) when noise n ~ N(0, 2N₀)."
+    ],
+    ans: [0, 2, 3],
+    exp: "E_s = ∫₀ᵀ 100cos²(2πf₀t) dt = 50T, so b(t) = s₁(t)/√(50T). NOTE: In D, literally using σ² = 2N₀ gives 4N₀ in the denominator (2σ² = 4N₀); the PDF key intended D as true (likely typo for N(0, N₀))."
+  },
+  {
+    ch: 11, n: 13, type: "multi", flag: "typo",
+    q: "4-PSK with s₁=α₁b₁+β₁b₂, s₂=−α₁b₁+β₁b₂, s₃=−α₁b₁−β₁b₂, s₄=α₁b₁−β₁b₂ and independent noise n_{b₁}, n_{b₂} ~ N(0, N₀/2). Which are TRUE?",
+    opts: [
+      "Symbol energy is E_s = α₁² + β₁².",
+      "Symbol energy is E_s = (α₁² + β₁²) / 2.",
+      "Symbol error probability is P_s(e) = ½ erfc(√(α₁² / N₀)) + ½ erfc(√(β₁² / N₀)).",
+      "P_s(e) = ½ erfc(√(α₁² / N₀)) − ¼ erfc(√(α₁² / N₀)) erfc(√(β₁² / N₀))."
+    ],
+    ans: [0, 2],
+    exp: "E_s = α₁² + β₁². NOTE: Option C is the high-SNR union bound; the exact formula is ½erfc(√(α₁²/N₀)) + ½erfc(√(β₁²/N₀)) − ¼erfc(√(α₁²/N₀))erfc(√(β₁²/N₀)). Option D omits the second ½erfc term."
+  }
+];
