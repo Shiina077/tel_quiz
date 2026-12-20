@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Telecommunications Engineering Quiz (Ch 1–11)</title>
+  <title>Final Review Semester 2026.1</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -49,8 +49,31 @@
     .badge-corrected { background: var(--bad-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
     .badge-typo { background: var(--warn-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
 
+    .subject-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 18px auto 0;
+    }
+    .subject-btn {
+      flex: 1 1 260px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel); color: var(--text); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 12px 16px; cursor: pointer;
+      font-size: 0.96rem; font-weight: 600; transition: all 0.15s ease; text-align: left;
+    }
+    .subject-btn:hover { border-color: var(--accent); background: var(--panel-2); }
+    .subject-btn.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.25) 0%, rgba(56, 189, 248, 0.12) 100%);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .subject-meta { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .subject-count {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--accent);
+      padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    }
+    .subject-btn.active .subject-count { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+
     .controls {
-      margin: 20px auto 16px;
+      margin: 14px auto 16px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -173,8 +196,8 @@
   <header>
     <div class="container">
       <div>
-        <h1>Telecommunications Engineering Quiz</h1>
-        <div class="subtitle">All 158 unique questions from Chapters 1–11 (translated &amp; verified from Daotao.ai PDF)</div>
+        <h1>Final Review Semester 2026.1</h1>
+        <div class="subtitle" id="headerSubtitle">Telecommunications Engineering &amp; Computer Networks — Verified English Question Banks</div>
       </div>
       <div>
         <span class="badge badge-info">100% Offline</span>
@@ -183,6 +206,7 @@
   </header>
 
   <main class="container">
+    <section class="subject-bar" id="subjectBar" aria-label="Subject switcher"></section>
     <section class="controls">
       <div class="filter-row" id="chapterPills"></div>
       <div class="toolbar">
@@ -215,14 +239,35 @@
   </main>
 
   <footer>
-    Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Chapter 4 duplicate pages (21–25) removed.
+    Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Deduplicated &amp; answer-verified for Semester 2026.1.
   </footer>
 
   <script src="questions.js"></script>
+  <script src="cn_questions.js"></script>
   <script>
-    const LETTERS = ["A", "B", "C", "D", "E"];
+    const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
+    const SUBJECTS = [
+      {
+        id: "telecom",
+        name: "Telecommunications Engineering",
+        meta: "Chapters 1–11 · Daotao.ai PDF",
+        unit: "Ch",
+        chapters: CHAPTERS,
+        questions: QUESTIONS
+      },
+      {
+        id: "cn",
+        name: "Computer Networks (IT3080/E)",
+        meta: "5 Past Exams & MOOC · Verified & Deduplicated",
+        unit: "Part",
+        chapters: CN_CHAPTERS,
+        questions: CN_QUESTIONS
+      }
+    ];
+
     let state = {
-      filter: "all",       // "all" | "flagged" | 1..11
+      subject: "telecom",
+      filter: "all",       // "all" | "flagged" | ch id
       mode: "practice",    // "practice" | "exam"
       shuffleQ: false,
       shuffleOpt: false,
@@ -233,14 +278,57 @@
       finished: false
     };
 
+    const elSubjectBar = document.getElementById("subjectBar");
+    const elSubtitle = document.getElementById("headerSubtitle");
     const elPills = document.getElementById("chapterPills");
     const elCard = document.getElementById("quizCard");
     const elSummary = document.getElementById("summaryCard");
     const elNav = document.getElementById("navGrid");
 
+    function activeSubject() {
+      return SUBJECTS.find(s => s.id === state.subject) || SUBJECTS[0];
+    }
+
+    function activeQuestions() {
+      return activeSubject().questions;
+    }
+
+    function activeChapters() {
+      return activeSubject().chapters;
+    }
+
     function keyOf(item) {
-      const q = QUESTIONS[item.qIdx];
-      return `${q.ch}-${q.n}`;
+      const q = activeQuestions()[item.qIdx];
+      return `${state.subject}-${q.ch}-${q.n}`;
+    }
+
+    function buildSubjectBar() {
+      elSubjectBar.innerHTML = "";
+      SUBJECTS.forEach(subj => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `subject-btn ${state.subject === subj.id ? "active" : ""}`;
+        b.innerHTML = `
+          <div>
+            <div>${subj.name}</div>
+            <div class="subject-meta">${subj.meta}</div>
+          </div>
+          <span class="subject-count">${subj.questions.length} Qs</span>
+        `;
+        b.onclick = () => {
+          if (state.subject === subj.id) return;
+          state.subject = subj.id;
+          state.filter = "all";
+          buildSubjectBar();
+          buildPills();
+          buildDeck();
+          render();
+        };
+        elSubjectBar.appendChild(b);
+      });
+      const cur = activeSubject();
+      const flagged = cur.questions.filter(q => q.flag).length;
+      elSubtitle.textContent = `${cur.name} — ${cur.questions.length} unique verified questions (${flagged} flagged corrections/notes)`;
     }
 
     function arraysEqual(a, b) {
@@ -260,11 +348,13 @@
     }
 
     function buildPills() {
-      const flaggedCount = QUESTIONS.filter(q => q.flag).length;
+      const qs = activeQuestions();
+      const chs = activeChapters();
+      const flaggedCount = qs.filter(q => q.flag).length;
       const items = [
-        { id: "all", label: `All (${QUESTIONS.length})` },
+        { id: "all", label: `All (${qs.length})` },
         { id: "flagged", label: `★ Corrections & Notes (${flaggedCount})`, cls: "flag-pill" },
-        ...CHAPTERS.map(c => ({ id: c.id, label: `${c.title} (${c.count})` }))
+        ...chs.map(c => ({ id: c.id, label: `${c.title} (${c.count})` }))
       ];
       elPills.innerHTML = "";
       items.forEach(it => {
@@ -282,11 +372,12 @@
     }
 
     function buildDeck(customIndices = null) {
+      const qs = activeQuestions();
       let idxs;
       if (customIndices) {
         idxs = customIndices;
       } else {
-        idxs = QUESTIONS.map((q, i) => ({ q, i }))
+        idxs = qs.map((q, i) => ({ q, i }))
           .filter(({ q }) => {
             if (state.filter === "all") return true;
             if (state.filter === "flagged") return Boolean(q.flag);
@@ -296,7 +387,7 @@
       }
       if (state.shuffleQ) idxs = shuffle(idxs);
       state.deck = idxs.map(qIdx => {
-        const base = QUESTIONS[qIdx].opts.map((_, i) => i);
+        const base = qs[qIdx].opts.map((_, i) => i);
         return { qIdx, optOrder: state.shuffleOpt ? shuffle(base) : base };
       });
       state.cur = 0;
@@ -313,9 +404,10 @@
     function updateStats() {
       const total = state.deck.length;
       let answered = 0, ok = 0, bad = 0;
+      const qs = activeQuestions();
       state.deck.forEach(item => {
         const k = keyOf(item);
-        const q = QUESTIONS[item.qIdx];
+        const q = qs[item.qIdx];
         const hasPick = state.picks[k] && state.picks[k].size > 0;
         if (hasPick) answered++;
         if (state.checked[k]) {
@@ -331,10 +423,12 @@
     }
 
     function renderNav() {
+      const qs = activeQuestions();
+      const unit = activeSubject().unit;
       elNav.innerHTML = "";
       state.deck.forEach((item, i) => {
         const k = keyOf(item);
-        const q = QUESTIONS[item.qIdx];
+        const q = qs[item.qIdx];
         const b = document.createElement("button");
         b.className = "nav-dot";
         if (i === state.cur && !state.finished) b.classList.add("current");
@@ -344,7 +438,7 @@
           b.classList.add("answered");
         }
         b.textContent = i + 1;
-        b.title = `Ch ${q.ch} Q${q.n}`;
+        b.title = `${unit} ${q.ch} Q${q.n}`;
         b.onclick = () => { state.finished = false; state.cur = i; render(); };
         elNav.appendChild(b);
       });
@@ -356,7 +450,8 @@
         return;
       }
       const item = state.deck[state.cur];
-      const q = QUESTIONS[item.qIdx];
+      const q = activeQuestions()[item.qIdx];
+      const unit = activeSubject().unit;
       const k = keyOf(item);
       if (!state.picks[k]) state.picks[k] = new Set();
       const picked = state.picks[k];
@@ -405,7 +500,7 @@
       elCard.innerHTML = `
         <div class="q-meta">
           <span class="q-num">Question ${state.cur + 1} of ${state.deck.length}</span>
-          <span class="badge badge-info">Ch ${q.ch} · Q${q.n}</span>
+          <span class="badge badge-info">${unit} ${q.ch} · Q${q.n}</span>
           <span class="badge ${isSingle ? "badge-info" : "badge-multi"}">${isSingle ? "Single Choice" : "Multiple Select"}</span>
           ${flagBadge}
         </div>
@@ -459,8 +554,11 @@
       let ok = 0;
       const missedIdxs = [];
       const byCh = {};
+      const qs = activeQuestions();
+      const chs = activeChapters();
+      const unit = activeSubject().unit;
       state.deck.forEach(item => {
-        const q = QUESTIONS[item.qIdx];
+        const q = qs[item.qIdx];
         const k = keyOf(item);
         state.checked[k] = true;
         if (!byCh[q.ch]) byCh[q.ch] = { ok: 0, total: 0 };
@@ -475,9 +573,9 @@
       const total = state.deck.length;
       const pct = total ? Math.round(ok * 100 / total) : 0;
       const chRows = Object.keys(byCh).sort((a, b) => Number(a) - Number(b)).map(ch => {
-        const c = CHAPTERS.find(x => x.id === Number(ch));
+        const c = chs.find(x => x.id === Number(ch));
         const d = byCh[ch];
-        return `<div class="ch-row"><span>${c ? c.title : "Ch " + ch}</span><b>${d.ok} / ${d.total}</b></div>`;
+        return `<div class="ch-row"><span>${c ? c.title : unit + " " + ch}</span><b>${d.ok} / ${d.total}</b></div>`;
       }).join("");
 
       elSummary.innerHTML = `
@@ -539,6 +637,7 @@
       }
     });
 
+    buildSubjectBar();
     buildPills();
     buildDeck();
     render();
