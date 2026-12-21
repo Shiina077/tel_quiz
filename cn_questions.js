@@ -115,7 +115,7 @@ const CN_QUESTIONS = [
       "1100 ms"
     ],
     ans: [2],
-    exp: "Corrected vs PDF (1010 ms): 10 packets. Each packet takes T_tx = (1000 × 8) / 10^6 = 8 ms, plus RTT = 100 ms → 10 × (100 + 8) = 1080 ms."
+    exp: "Corrected vs PDF (1010 ms): 10 packets. Each packet takes $\\displaystyle T_{\\text{tx}} = \\frac{1000 \\times 8}{10^6} = 8\\text{ ms}$, plus $\\text{RTT} = 100\\text{ ms}$ → $10 \\times (100 + 8) = 1080\\text{ ms}$."
   },
   {
     ch: 1, n: 10, type: "single",
@@ -153,8 +153,8 @@ const CN_QUESTIONS = [
     q: "Ignoring packet loss and overhead, how does the maximum throughput of a sliding-window protocol with window size N compare to Stop-and-Wait?",
     opts: [
       "About N times higher",
-      "About 1/N times as high",
-      "About N^2 times higher",
+      "About $1/N$ times as high",
+      "About $N^2$ times higher",
       "Identical"
     ],
     ans: [0],
@@ -391,9 +391,9 @@ const CN_QUESTIONS = [
   {
     ch: 1, n: 35, type: "single",
     q: "Which Bit Error Rate (BER) indicates a better (cleaner) transmission channel?",
-    opts: ["10^-6 is better than 5 × 10^-6", "5 × 10^-6 is better than 10^-6", "Both are identical", "BER does not measure error quality"],
+    opts: ["$10^{-6}$ is better than $5 \\times 10^{-6}$", "$5 \\times 10^{-6}$ is better than $10^{-6}$", "Both are identical", "BER does not measure error quality"],
     ans: [0],
-    exp: "Lower BER means fewer bit errors per bit transmitted; 10^-6 (1 in 1,000,000) is 5× better than 5×10^-6."
+    exp: "Lower BER means fewer bit errors per bit transmitted; $10^{-6}$ (1 in 1,000,000) is $5\\times$ better than $5 \\times 10^{-6}$."
   },
   {
     ch: 1, n: 36, type: "single",
@@ -450,14 +450,14 @@ const CN_QUESTIONS = [
     q: "What is the minimum (most restrictive valid) subnet mask needed to accommodate 122 hosts in one subnet?",
     opts: ["254.0.0.0", "255.255.255.0 (/24)", "255.255.255.128 (/25)", "255.255.255.192 (/26)"],
     ans: [2],
-    exp: "Corrected vs PDF (254.0.0.0): 2^7 - 2 = 126 usable hosts ≥ 122, so we need 7 host bits → /25 → 255.255.255.128."
+    exp: "Corrected vs PDF (254.0.0.0): $2^7 - 2 = 126$ usable hosts $\\geq 122$, so we need 7 host bits → /25 → 255.255.255.128."
   },
   {
     ch: 1, n: 42, type: "single", flag: "typo",
     q: "An IPv4 packet has 5,246 bytes of payload, IP header = 20 bytes, and traverses a link with MTU = 1,192 bytes. What is the payload size of the last fragment (exam calculation)?",
     opts: ["558 bytes", "574 bytes", "1172 bytes", "1192 bytes"],
     ans: [0],
-    exp: "Exam note: max data = 1192 - 20 = 1172 B. Exam expects 5246 - 4×1172 = 558 B. Strictly enforcing RFC 791 8-byte alignment gives 1168 B per non-final fragment → last payload = 5246 - 4×1168 = 574 B."
+    exp: "Exam note: max data $= 1192 - 20 = 1172\\text{ B}$. Exam expects $5246 - 4 \\times 1172 = 558\\text{ B}$. Strictly enforcing RFC 791 8-byte alignment gives $1168\\text{ B}$ per non-final fragment → last payload $= 5246 - 4 \\times 1168 = 574\\text{ B}$."
   },
   {
     ch: 1, n: 43, type: "single",
@@ -471,7 +471,7 @@ const CN_QUESTIONS = [
     q: "How many subnets are created when subnetting 172.19.0.0/16 with mask 255.255.192.0 (/18)?",
     opts: ["2", "4", "8", "16"],
     ans: [1],
-    exp: "Borrowed bits = 18 - 16 = 2 bits → 2^2 = 4 subnets."
+    exp: "Borrowed bits $= 18 - 16 = 2$ bits → $2^2 = 4$ subnets."
   },
   {
     ch: 1, n: 45, type: "single",
@@ -752,28 +752,28 @@ const CN_QUESTIONS = [
       "4 fragments, offset = 88"
     ],
     ans: [1],
-    exp: "Payload = 2800 B. Max data/frag = 700 - 20 = 680 B (divisible by 8). 4 × 680 = 2720 B, leaving 80 B for a 5th fragment! 2nd fragment offset = 680 / 8 = 85."
+    exp: "Payload $= 2800\\text{ B}$. Max data/frag $= 700 - 20 = 680\\text{ B}$ (divisible by 8). $4 \\times 680 = 2720\\text{ B}$, leaving $80\\text{ B}$ for a 5th fragment! 2nd fragment offset $= 680 / 8 = 85$."
   },
   {
     ch: 2, n: 27, type: "single",
-    q: "An 8 MB file (decimal: 8 × 10^6 bytes) is sent across 3 consecutive links of 20 Mbps, 1 Mbps, and 10 Mbps. What is the bottleneck transmission time?",
+    q: "An 8 MB file (decimal: $8 \\times 10^6$ bytes) is sent across 3 consecutive links of 20 Mbps, 1 Mbps, and 10 Mbps. What is the bottleneck transmission time?",
     opts: ["3.2 s", "6.4 s", "32 s", "64 s"],
     ans: [3],
-    exp: "Bottleneck = 1 Mbps. Bits = 8 × 10^6 × 8 = 64 × 10^6 bits. Time = 64 Mb / 1 Mbps = 64 s."
+    exp: "Bottleneck $= 1\\text{ Mbps}$. Bits $= 8 \\times 10^6 \\times 8 = 64 \\times 10^6\\text{ bits}$. Time $= 64\\text{ Mb} / 1\\text{ Mbps} = 64\\text{ s}$."
   },
   {
     ch: 2, n: 28, type: "single",
-    q: "A 1,500-byte packet is transmitted over a 25 Mbps link of length 290 km (propagation speed = 2 × 10^5 km/s). What is the total (transmission + propagation) delay?",
-    opts: ["480 μs", "1450 μs", "1930 μs", "2100 μs"],
+    q: "A 1,500-byte packet is transmitted over a 25 Mbps link of length 290 km (propagation speed $= 2 \\times 10^5\\text{ km/s}$). What is the total (transmission + propagation) delay?",
+    opts: ["$480\\,\\mu\\text{s}$", "$1450\\,\\mu\\text{s}$", "$1930\\,\\mu\\text{s}$", "$2100\\,\\mu\\text{s}$"],
     ans: [2],
-    exp: "T_tx = (1500 × 8) / (25 × 10^6) = 480 μs. T_prop = 290 / 200000 = 1450 μs. Total = 1930 μs."
+    exp: "$\\displaystyle T_{\\text{tx}} = \\frac{1500 \\times 8}{25 \\times 10^6} = 480\\,\\mu\\text{s}$. $\\displaystyle T_{\\text{prop}} = \\frac{290}{200{,}000} = 1450\\,\\mu\\text{s}$. Total $= 1930\\,\\mu\\text{s}$."
   },
   {
     ch: 2, n: 29, type: "single",
-    q: "A 1,200-byte packet is sent over a 25 Mbps link of length 220 km (speed = 2 × 10^5 km/s). What is the total (transmission + propagation) delay?",
-    opts: ["384 μs", "1100 μs", "1484 μs", "1800 μs"],
+    q: "A 1,200-byte packet is sent over a 25 Mbps link of length 220 km (speed $= 2 \\times 10^5\\text{ km/s}$). What is the total (transmission + propagation) delay?",
+    opts: ["$384\\,\\mu\\text{s}$", "$1100\\,\\mu\\text{s}$", "$1484\\,\\mu\\text{s}$", "$1800\\,\\mu\\text{s}$"],
     ans: [2],
-    exp: "T_tx = (1200 × 8) / 25e6 = 384 μs. T_prop = 220 / 2e5 = 1100 μs. Total = 1484 μs."
+    exp: "$\\displaystyle T_{\\text{tx}} = \\frac{1200 \\times 8}{25 \\times 10^6} = 384\\,\\mu\\text{s}$. $\\displaystyle T_{\\text{prop}} = \\frac{220}{2 \\times 10^5} = 1100\\,\\mu\\text{s}$. Total $= 1484\\,\\mu\\text{s}$."
   },
   {
     ch: 2, n: 30, type: "single",
@@ -785,14 +785,14 @@ const CN_QUESTIONS = [
       "32 subnets, 2,048 usable hosts each"
     ],
     ans: [0],
-    exp: "Subnets = 2^5 = 32. Remaining host bits = 16 - 5 = 11 → usable hosts = 2^11 - 2 = 2,046."
+    exp: "Subnets $= 2^5 = 32$. Remaining host bits $= 16 - 5 = 11$ → usable hosts $= 2^{11} - 2 = 2{,}046$."
   },
   {
     ch: 2, n: 31, type: "single",
     q: "Compute the CRC remainder for data D = 1010011010001 with generator G = 10011.",
     opts: ["0100", "1010", "0011", "1100"],
     ans: [0],
-    exp: "Appending 4 zeros and dividing D·2^4 by G=10011 modulo-2 yields remainder 0100."
+    exp: "Appending 4 zeros and dividing $D \\cdot 2^4$ by $G = 10011$ modulo-2 yields remainder 0100."
   },
 
   // ================= PART 3: MIDTERM EXAM KEY B (IT) =================
@@ -801,7 +801,7 @@ const CN_QUESTIONS = [
     q: "A 20 MB file (decimal) traverses three links of 4 Mbps, 1 Mbps, and 2 Mbps. Ignoring propagation delay, how long does it take to transmit?",
     opts: ["40 s", "80 s", "120 s", "160 s"],
     ans: [3],
-    exp: "Bottleneck = 1 Mbps. 20 × 8 = 160 Mb → 160 / 1 = 160 s."
+    exp: "Bottleneck $= 1\\text{ Mbps}$. $20 \\times 8 = 160\\text{ Mb}$ → $160 / 1 = 160\\text{ s}$."
   },
   {
     ch: 3, n: 2, type: "single",
@@ -874,7 +874,7 @@ const CN_QUESTIONS = [
     q: "Which data-rate unit represents the fastest transmission speed?",
     opts: ["bps", "Kbps", "Mbps", "Gbps"],
     ans: [3],
-    exp: "Gbps (10^9 bits/s) is the largest unit listed."
+    exp: "Gbps ($10^9\\text{ bits/s}$) is the largest unit listed."
   },
   {
     ch: 3, n: 10, type: "single",
@@ -1018,14 +1018,14 @@ const CN_QUESTIONS = [
     q: "Stop-and-Wait sends 15,000 bytes in 1,500-byte packets over a 15 Mbps link with RTT = 100 ms. What is the exact total transmission time?",
     opts: ["1000 ms", "1005 ms (closest PDF key)", "1008 ms (exact)", "1080 ms"],
     ans: [2],
-    exp: "Exam note: 10 packets. T_tx = (1500 × 8) / 15e6 = 0.8 ms per packet. Total = 10 × (100 + 0.8) = 1008 ms (closest PDF option was 1005 ms)."
+    exp: "Exam note: 10 packets. $\\displaystyle T_{\\text{tx}} = \\frac{1500 \\times 8}{15 \\times 10^6} = 0.8\\text{ ms}$ per packet. Total $= 10 \\times (100 + 0.8) = 1008\\text{ ms}$ (closest PDF option was 1005 ms)."
   },
   {
     ch: 3, n: 27, type: "single", flag: "typo",
     q: "A 4,926-byte IPv4 payload (20-byte header) crosses a link with MTU = 880 bytes. How many fragments are produced with strict 8-byte alignment?",
     opts: ["5 fragments", "6 fragments", "7 fragments", "8 fragments"],
     ans: [1],
-    exp: "Max data = 880 - 20 = 860 B; largest multiple of 8 ≤ 860 is 856 B. ceil(4926 / 856) = 6 fragments; last payload = 4926 - 5×856 = 646 B. (Without 8-byte alignment: 4926 - 5×860 = 626 B.)"
+    exp: "Max data $= 880 - 20 = 860\\text{ B}$; largest multiple of 8 $\\leq 860$ is $856\\text{ B}$. $\\lceil 4926 / 856 \\rceil = 6$ fragments; last payload $= 4926 - 5 \\times 856 = 646\\text{ B}$. (Without 8-byte alignment: $4926 - 5 \\times 860 = 626\\text{ B}$.)"
   },
   {
     ch: 3, n: 28, type: "single",
@@ -1060,21 +1060,21 @@ const CN_QUESTIONS = [
     q: "What is the maximum number of usable host IP addresses in 200.23.0.0/22?",
     opts: ["254", "510", "1,022", "1,024"],
     ans: [2],
-    exp: "Host bits = 32 - 22 = 10 → usable hosts = 2^10 - 2 = 1,022."
+    exp: "Host bits $= 32 - 22 = 10$ → usable hosts $= 2^{10} - 2 = 1{,}022$."
   },
   {
     ch: 3, n: 33, type: "single",
     q: "How many /24 subnets can be carved out of 200.23.0.0/22?",
     opts: ["2", "3", "4", "8"],
     ans: [2],
-    exp: "24 - 22 = 2 subnet bits → 2^2 = 4 subnets."
+    exp: "$24 - 22 = 2$ subnet bits → $2^2 = 4$ subnets."
   },
   {
     ch: 3, n: 34, type: "single",
     q: "If 200.23.0.0/22 is subdivided into equal subnets that each support at least 32 PCs, how many subnets can be created?",
     opts: ["16", "8", "4", "32"],
     ans: [0],
-    exp: "32 usable hosts requires 6 host bits (/26, giving 62 hosts). Subnet bits = 26 - 22 = 4 → 2^4 = 16 subnets."
+    exp: "32 usable hosts requires 6 host bits (/26, giving 62 hosts). Subnet bits $= 26 - 22 = 4$ → $2^4 = 16$ subnets."
   },
   {
     ch: 3, n: 35, type: "single",
@@ -1226,9 +1226,9 @@ const CN_QUESTIONS = [
   {
     ch: 4, n: 15, type: "single",
     q: "How many Class B networks exist in classful IPv4 addressing?",
-    opts: ["2^7", "2^14", "2^16", "2^21"],
+    opts: ["$2^7$", "$2^{14}$", "$2^{16}$", "$2^{21}$"],
     ans: [1],
-    exp: "Class B starts with binary prefix '10' followed by 14 network bits → 2^14 = 16,384 networks."
+    exp: "Class B starts with binary prefix '10' followed by 14 network bits → $2^{14} = 16{,}384$ networks."
   },
   {
     ch: 4, n: 16, type: "single",
@@ -1242,7 +1242,7 @@ const CN_QUESTIONS = [
     q: "How many usable host IP addresses are available in a /25 subnet?",
     opts: ["62", "126", "128", "254"],
     ans: [1],
-    exp: "32 - 25 = 7 host bits → 2^7 - 2 = 126 usable hosts."
+    exp: "$32 - 25 = 7$ host bits → $2^7 - 2 = 126$ usable hosts."
   },
   {
     ch: 4, n: 18, type: "single",
@@ -1322,14 +1322,14 @@ const CN_QUESTIONS = [
     q: "What is the minimum (most specific) subnet mask required for 51 hosts in one subnet?",
     opts: ["255.255.255.128 (/25)", "255.255.255.192 (/26)", "255.255.255.224 (/27)", "255.255.255.0 (/24)"],
     ans: [1],
-    exp: "2^6 - 2 = 62 usable hosts ≥ 51 → 6 host bits → /26 → 255.255.255.192."
+    exp: "$2^6 - 2 = 62$ usable hosts $\\geq 51$ → 6 host bits → /26 → 255.255.255.192."
   },
   {
     ch: 5, n: 7, type: "single",
     q: "A TCP connection has cwnd = 14,000 B, ssthresh = 11,200 B, rwnd = 65,535 B, and MSS = 1,400 B. After one full RTT of ACKs with no loss, what is the new cwnd?",
     opts: ["14,000 B", "15,400 B", "28,000 B", "11,200 B"],
     ans: [1],
-    exp: "Since cwnd ≥ ssthresh, TCP is in Congestion Avoidance (linear growth: +1 MSS per RTT) → 14,000 + 1,400 = 15,400 B."
+    exp: "Since $\\text{cwnd} \\geq \\text{ssthresh}$, TCP is in Congestion Avoidance (linear growth: +1 MSS per RTT) → $14{,}000 + 1{,}400 = 15{,}400\\text{ B}$."
   },
   {
     ch: 5, n: 8, type: "single",
@@ -1412,10 +1412,10 @@ const CN_QUESTIONS = [
   },
   {
     ch: 5, n: 15, type: "single",
-    q: "With a pulse rate of 2^20 pulses/second using NRZ-L encoding, what is the data rate?",
+    q: "With a pulse rate of $2^{20}$ pulses/second using NRZ-L encoding, what is the data rate?",
     opts: ["0.5 Mbps", "1 Mbps", "2 Mbps", "4 Mbps"],
     ans: [1],
-    exp: "NRZ-L carries 1 bit/pulse → 2^20 bits/s ≈ 1 Mbps (binary)."
+    exp: "NRZ-L carries 1 bit/pulse → $2^{20}\\text{ bits/s} \\approx 1\\text{ Mbps}$ (binary)."
   },
   {
     ch: 5, n: 16, type: "single",
@@ -1441,7 +1441,7 @@ const CN_QUESTIONS = [
     q: "An IPv4 payload of 5,354 bytes (20-byte header) crosses a link with MTU = 1,224 bytes. What is the last fragment payload size (exam calculation)?",
     opts: ["538 bytes", "554 bytes", "1200 bytes", "1204 bytes"],
     ans: [0],
-    exp: "Exam note: max data = 1224 - 20 = 1204 B → 5354 - 4×1204 = 538 B. With strict 8-byte alignment (1200 B/frag), last payload = 5354 - 4×1200 = 554 B."
+    exp: "Exam note: max data $= 1224 - 20 = 1204\\text{ B}$ → $5354 - 4 \\times 1204 = 538\\text{ B}$. With strict 8-byte alignment ($1200\\text{ B/frag}$), last payload $= 5354 - 4 \\times 1200 = 554\\text{ B}$."
   },
   {
     ch: 5, n: 19, type: "multi",
@@ -1559,7 +1559,7 @@ const CN_QUESTIONS = [
     q: "How many subnets are created when 172.31.0.0/16 is subnetted with mask 255.255.128.0 (/17)?",
     opts: ["2", "4", "8", "16"],
     ans: [0],
-    exp: "Borrowed bits = 17 - 16 = 1 → 2^1 = 2 subnets."
+    exp: "Borrowed bits $= 17 - 16 = 1$ → $2^1 = 2$ subnets."
   },
   {
     ch: 5, n: 33, type: "single",
