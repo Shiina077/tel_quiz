@@ -9,7 +9,8 @@ const CHAPTERS = [
   { id: 8, title: "Ch 8: Power Spectral Density", count: 11 },
   { id: 9, title: "Ch 9: Inter-Symbol Interference", count: 14 },
   { id: 10, title: "Ch 10: Pulse Amplitude Mod", count: 15 },
-  { id: 11, title: "Ch 11: Phase Shift Keying", count: 13 }
+  { id: 11, title: "Ch 11: Phase Shift Keying", count: 13 },
+  { id: 12, title: "Ch 12: ICE Google Form", count: 89 }
 ];
 
 const QUESTIONS = [
@@ -1764,5 +1765,977 @@ const QUESTIONS = [
     ],
     ans: [0, 2],
     exp: "E_s = α₁² + β₁². NOTE: Option C is the high-SNR union bound; the exact formula is ½erfc(√(α₁²/N₀)) + ½erfc(√(β₁²/N₀)) − ¼erfc(√(α₁²/N₀))erfc(√(β₁²/N₀)). Option D omits the second ½erfc term."
+  },
+
+  // ================= CHAPTER 12: ICE GOOGLE FORM (89 unique verified Qs) =================
+  {
+    ch: 12, n: 1, type: "single",
+    q: "According to the Nyquist–Shannon sampling theorem, the aliasing phenomenon occurs if:",
+    opts: [
+      "The sampling rate is less than twice the system bandwidth.",
+      "The aliasing effect is supported by another theorem, not the Nyquist–Shannon theorem.",
+      "The sampling rate is at least twice the system bandwidth.",
+      "The signal is sparsely sampled."
+    ],
+    ans: [0],
+    exp: "Aliasing occurs when f_s < 2B (below the Nyquist rate), causing spectral replicas to overlap."
+  },
+  {
+    ch: 12, n: 2, type: "single",
+    q: "If the signal frequency is m times the bit-stream transmission rate R, how many bits are transmitted in one signal period?",
+    opts: [
+      "(1/m) R (bits)",
+      "1/(mR) (bits)",
+      "mR (bits)",
+      "(1/m) (bits)"
+    ],
+    ans: [3],
+    exp: "f = mR ⇒ period T = 1/(mR). Bits transmitted per period = R × T = R/(mR) = 1/m bits."
+  },
+  {
+    ch: 12, n: 3, type: "single", flag: "typo",
+    q: "[Form Q68] Which waveform(s) show flat-top sampling / sample-and-hold pulses? (1) Continuous analog y(t); (2) Staircase zero-order hold; (3) Natural sampling pulse train (curved tops); (4) Flat-top sampling pulse train (horizontal tops).",
+    opts: [
+      "(2)",
+      "(4)",
+      "(2) and (4)"
+    ],
+    ans: [1],
+    exp: "Form note: The original question stem was cut off in the Google Form image. Waveform (4) is standard flat-top PAM sampling, while (2) is staircase sample-and-hold (zero-order hold)."
+  },
+  {
+    ch: 12, n: 4, type: "single",
+    q: "Given two independent Gaussian random variables X₁ ~ N(μ₁, σ₁²) and X₂ ~ N(μ₂, σ₂²), what is the distribution of X = X₁ + X₂?",
+    opts: [
+      "Gaussian with variance σ² = max(σ₁², σ₂²)",
+      "Gaussian with variance σ² = σ₁² + σ₂²",
+      "Not Gaussian with variance σ² = min(σ₁², σ₂²)",
+      "Gaussian with variance σ² = min(σ₁², σ₂²)"
+    ],
+    ans: [1],
+    exp: "The sum of independent Gaussian random variables is Gaussian, and its variance equals the sum of the individual variances: σ² = σ₁² + σ₂²."
+  },
+  {
+    ch: 12, n: 5, type: "single",
+    q: "The number of bits transmitted in one second is called:",
+    opts: [
+      "Coding rate",
+      "Modulation rate",
+      "Data transmission rate",
+      "None of the above"
+    ],
+    ans: [2],
+    exp: "Data transmission rate (bit rate, bps) measures bits transmitted per second."
+  },
+  {
+    ch: 12, n: 6, type: "single",
+    q: "What is an ergodic process?",
+    opts: [
+      "All of the above",
+      "Time properties and statistical properties are similar",
+      "Time properties can be studied from statistical properties",
+      "Statistical properties can be studied from time properties"
+    ],
+    ans: [0],
+    exp: "For an ergodic random process, time averages equal ensemble (statistical) averages, so each can be inferred from the other."
+  },
+  {
+    ch: 12, n: 7, type: "single",
+    q: "Based on the BER vs. E_b/N₀ (dB) graph comparing BPSK/QPSK, 8-PSK, and 16-PSK, which statement is TRUE?",
+    opts: [
+      "16-PSK has the worst BER performance.",
+      "BPSK and QPSK have the same (and best) BER performance.",
+      "QPSK has a data transmission rate twice that of BPSK (for the same symbol rate/bandwidth).",
+      "All of the above"
+    ],
+    ans: [3],
+    exp: "BPSK and QPSK share the same BER vs. E_b/N₀ curve (QPSK sends 2 bits/symbol), while higher-order m-PSK (8-PSK, 16-PSK) degrades progressively."
+  },
+  {
+    ch: 12, n: 8, type: "single",
+    q: "Two binary values are represented by two different carrier frequencies in:",
+    opts: ["PSK", "ASK", "FSK", "None of the above"],
+    ans: [2],
+    exp: "Frequency Shift Keying (FSK) encodes binary 0 and 1 using distinct carrier frequencies."
+  },
+  {
+    ch: 12, n: 9, type: "single",
+    q: "An eye diagram provides information about:",
+    opts: [
+      "Signal-to-noise ratio (SNR)",
+      "Information modulation method",
+      "All of the above",
+      "Clock jitter (timing variation between signals)"
+    ],
+    ans: [3],
+    exp: "Corrected/best answer: Eye diagrams directly reveal noise margin, ISI, optimal sampling instant, and clock jitter — they do NOT identify the modulation method uniquely."
+  },
+  {
+    ch: 12, n: 10, type: "single", flag: "typo",
+    q: "Examples of filters that satisfy the Nyquist criterion for zero ISI:",
+    opts: [
+      "Both raised cosine and root raised cosine filters",
+      "Raised cosine filter",
+      "Root raised cosine filter",
+      "Cosine filter"
+    ],
+    ans: [1],
+    exp: "Note: Strictly, the Raised Cosine (RC) filter satisfies the Nyquist zero-ISI criterion. A single Root Raised Cosine (RRC) filter does NOT — only a matched TX+RX pair of RRC filters produces an overall RC response."
+  },
+  {
+    ch: 12, n: 11, type: "single",
+    q: "What modulation shows constant carrier amplitude with high frequency during Logic 1 and low frequency during Logic 0?",
+    opts: ["FSK", "PSK", "ASK", "RZ"],
+    ans: [0],
+    exp: "Switching carrier frequency between high (1) and low (0) at constant amplitude is Binary FSK."
+  },
+  {
+    ch: 12, n: 12, type: "single",
+    q: "Which expression is the Nyquist criterion for zero ISI in the frequency domain?",
+    opts: [
+      "∑_n X(f − n/T) = T",
+      "∑_n X(f − 2n/T) = T",
+      "∑_n X(f − n/T) = 0.5T",
+      "∑_n X(f − n/(2T)) = T"
+    ],
+    ans: [0],
+    exp: "The folded spectrum summed over shifts of 1/T must equal the constant T for zero ISI at symbol instants kT."
+  },
+  {
+    ch: 12, n: 13, type: "single",
+    q: "For a digital communication system with bit rate M kbps and 8-PSK modulation, the minimum (Nyquist) passband bandwidth is:",
+    opts: ["2M kHz", "M/3 kHz", "M/2 kHz", "M kHz"],
+    ans: [1],
+    exp: "8-PSK carries log₂(8) = 3 bits/symbol ⇒ symbol rate R_s = M/3 kbaud ⇒ minimum passband bandwidth B = R_s = M/3 kHz."
+  },
+  {
+    ch: 12, n: 14, type: "single",
+    q: "What conditions must be satisfied for a good digital communication system?",
+    opts: [
+      "All of the above",
+      "High reliability",
+      "Low transmission power",
+      "High transmission rate"
+    ],
+    ans: [0],
+    exp: "A good digital communication system balances high data rate, low BER (high reliability), and low transmit power."
+  },
+  {
+    ch: 12, n: 15, type: "single",
+    q: "What causes the received signal to differ from the transmitted signal (choose the best answer)?",
+    opts: [
+      "The appearance of artificial interference phenomena",
+      "The appearance of natural interference phenomena",
+      "The appearance of noise",
+      "The appearance of noise and interference sources"
+    ],
+    ans: [3],
+    exp: "Both random noise (e.g., thermal noise) and interference (natural and artificial) distort the received signal."
+  },
+  {
+    ch: 12, n: 16, type: "single",
+    q: "What is the purpose of an eye diagram?",
+    opts: [
+      "None of the above",
+      "To determine the optimal sampling instant at the output of the matched filter",
+      "To determine the sampling rate at the output of the matched filter",
+      "To determine the signal transmission time"
+    ],
+    ans: [1],
+    exp: "The maximum vertical eye opening shows the optimal sampling instant with best noise margin and minimal ISI."
+  },
+  {
+    ch: 12, n: 17, type: "single",
+    q: "What is 2-PSK (BPSK)?",
+    opts: [
+      "Binary data is represented by 2 changing values of the phase angle of a cosine signal",
+      "Binary data is represented by 2 changing values of the phase angle",
+      "Binary data is represented by 2 changing values of the frequency",
+      "None of the above"
+    ],
+    ans: [0],
+    exp: "BPSK encodes binary 0/1 using two phase values (0 and π) of a sinusoidal/cosine carrier."
+  },
+  {
+    ch: 12, n: 18, type: "single",
+    q: "Compute the average power of the periodic sawtooth signal g(t) = t for −1 < t < 1 (period T = 2).",
+    opts: ["1/6", "1/3", "1/√3", "1"],
+    ans: [1],
+    exp: "P = (1/T) ∫₋₁¹ t² dt = (1/2) [t³/3]₋₁¹ = (1/2)(2/3) = 1/3."
+  },
+  {
+    ch: 12, n: 19, type: "single",
+    q: "What does AWGN stand for?",
+    opts: [
+      "Add White Gauss Noise",
+      "Additive White Gauss Noise",
+      "Additive White Gaussian Noise",
+      "Additional White Gaussian Noise"
+    ],
+    ans: [2],
+    exp: "AWGN = Additive White Gaussian Noise."
+  },
+  {
+    ch: 12, n: 20, type: "single",
+    q: "If the continuous received signal follows a normal (Gaussian) distribution, its discrete projection onto a basis vector follows a:",
+    opts: [
+      "Uniform distribution",
+      "Exponential distribution",
+      "Normal (Gaussian) distribution",
+      "None of the above"
+    ],
+    ans: [2],
+    exp: "A linear projection (inner product/integral) of a Gaussian process yields a Gaussian random variable."
+  },
+  {
+    ch: 12, n: 21, type: "single",
+    q: "A Root Raised Cosine (RRC) filter pair (TX + RX) can:",
+    opts: [
+      "Reduce/eliminate inter-symbol interference in the received signal",
+      "Increase the low-frequency component of the desired signal",
+      "Minimize all frequency noise from the received signal",
+      "None of the above"
+    ],
+    ans: [0],
+    exp: "Paired TX and RX RRC filters form a Raised Cosine filter that satisfies Nyquist's zero-ISI criterion while acting as a matched filter."
+  },
+  {
+    ch: 12, n: 22, type: "single",
+    q: "What is the Gram–Schmidt algorithm used for?",
+    opts: [
+      "To construct an orthogonal basis for the signal constellation",
+      "To construct an orthonormal basis for the signal constellation",
+      "To construct linear combination representations of signals in the constellation",
+      "None of the above"
+    ],
+    ans: [1],
+    exp: "Gram–Schmidt orthogonalizes AND normalizes a set of signals into a minimum-dimension orthonormal basis (unit energy)."
+  },
+  {
+    ch: 12, n: 23, type: "single",
+    q: "ASK is rarely used in modems because:",
+    opts: [
+      "It is very sensitive to noise",
+      "It only cares about amplitude",
+      "It only switches between ON and OFF states",
+      "None of the above"
+    ],
+    ans: [0],
+    exp: "Noise and fading add directly to signal amplitude, making ASK highly susceptible to errors."
+  },
+  {
+    ch: 12, n: 24, type: "single",
+    q: "For a given error probability, binary orthogonal 2-FSK requires how many TIMES more power/E_b than 2-PSK?",
+    opts: ["1 time", "0 times", "2 times", "3 times"],
+    ans: [2],
+    exp: "2-FSK is 3 dB inferior to 2-PSK (antipodal); 3 dB in linear power ratio is 10^(3/10) ≈ 2 times."
+  },
+  {
+    ch: 12, n: 25, type: "single",
+    q: "To minimize thermal noise, the operating temperature of a receiver should ideally be:",
+    opts: [
+      "Does not affect receiving capability",
+      "Low",
+      "High",
+      "None of the above"
+    ],
+    ans: [1],
+    exp: "Thermal noise power N = kTB is proportional to absolute temperature T, so lower temperature reduces noise."
+  },
+  {
+    ch: 12, n: 26, type: "single",
+    q: "What properties are assumed for noise in this course?",
+    opts: [
+      "White, additive, Gaussian, and ergodic",
+      "White, additive, Gaussian",
+      "White, additive, Gaussian, and artificial",
+      "White, additive"
+    ],
+    ans: [0],
+    exp: "In the course model, channel noise is modeled as additive, white, Gaussian, and ergodic (stationary WGN is ergodic in mean/autocorrelation)."
+  },
+  {
+    ch: 12, n: 27, type: "single",
+    q: "ASK is a result of combining shift keying with:",
+    opts: [
+      "Analog modulation",
+      "Amplitude modulation",
+      "Digital modulation",
+      "None of the above"
+    ],
+    ans: [1],
+    exp: "Amplitude Shift Keying (ASK) is the digital form of amplitude modulation."
+  },
+  {
+    ch: 12, n: 28, type: "single",
+    q: "What is the procedure for determining the received bits at the receiver?",
+    opts: [
+      "Use Voronoi and Maximum Likelihood, combined with inverse mapping",
+      "Project the received signal onto the orthonormal basis, determine the 'closest' constellation vector, and apply inverse mapping to recover the bits",
+      "None of the above",
+      "Use the Maximum Likelihood criterion"
+    ],
+    ans: [1],
+    exp: "The optimal AWGN receiver projects r(t) onto the orthonormal basis, picks the nearest signal point (minimum Euclidean distance / ML), and applies inverse binary labeling."
+  },
+  {
+    ch: 12, n: 29, type: "single",
+    q: "For a digital communication system with bit rate M kbps, 16-PAM modulation, and an RRC filter with roll-off factor α, the baseband system bandwidth is:",
+    opts: [
+      "M(1 + α)/8 kHz",
+      "M(1 + α)/2 kHz",
+      "M(1 + α) kHz",
+      "2M(1 + α)/3 kHz"
+    ],
+    ans: [0],
+    exp: "16-PAM has k = 4 bits/symbol ⇒ R_s = M/4 kbaud. Baseband RRC bandwidth B = R_s(1+α)/2 = M(1+α)/8 kHz."
+  },
+  {
+    ch: 12, n: 30, type: "single",
+    q: "Which statement is TRUE about a typical energy signal g(t)?",
+    opts: [
+      "An energy signal is always a discontinuous function",
+      "An energy signal has amplitude approaching 0 as t → ±∞",
+      "An energy signal has unbounded amplitude as t → ∞",
+      "None of the above"
+    ],
+    ans: [1],
+    exp: "For ∫₋∞^∞ |g(t)|² dt < ∞ to converge, well-behaved energy signals decay toward 0 as |t| → ∞."
+  },
+  {
+    ch: 12, n: 31, type: "single",
+    q: "What is the bandwidth of a signal?",
+    opts: [
+      "The frequency range licensed by the frequency authority for the transmission channel",
+      "The data transmission rate of the information source",
+      "The frequency range where most of the signal's energy is concentrated",
+      "The maximum transmission rate of the channel"
+    ],
+    ans: [2],
+    exp: "Signal bandwidth is the span of frequencies containing the significant/majority portion of the signal's energy or power."
+  },
+  {
+    ch: 12, n: 32, type: "single",
+    q: "Time jitter is:",
+    opts: [
+      "Deviation in the position/timing of pulses",
+      "Frequency variation",
+      "Amplitude variation",
+      "All of the above"
+    ],
+    ans: [0],
+    exp: "Time jitter is random deviation in pulse/symbol timing (zero-crossings) from ideal periodic instants."
+  },
+  {
+    ch: 12, n: 33, type: "single",
+    q: "BPSK modulates how many bits per symbol?",
+    opts: ["1 bit/symbol", "4 bits/symbol", "2 bits/symbol", "None of the above"],
+    ans: [0],
+    exp: "BPSK has 2 constellation points ⇒ log₂(2) = 1 bit/symbol."
+  },
+  {
+    ch: 12, n: 34, type: "single",
+    q: "Which statement is TRUE about Linear modulation?",
+    opts: [
+      "Both: shifts signal spectrum to carrier frequency, and centers baseband bandwidth around f₀ and −f₀",
+      "Only: the bandwidth of the baseband signal is centered around f₀ and −f₀",
+      "Only: shifts the signal spectrum to the corresponding carrier frequency",
+      "None of the above"
+    ],
+    ans: [0],
+    exp: "Linear passband modulation translates the baseband spectrum to be centered symmetrically around +f₀ and −f₀."
+  },
+  {
+    ch: 12, n: 35, type: "single",
+    q: "Which statements are TRUE about a matched filter?",
+    opts: [
+      "It measures the correlation between the received signal and its impulse response",
+      "Its characteristics are matched to the input pulse shape",
+      "Its impulse response depends on the shape of the transmitted signal",
+      "All of the above"
+    ],
+    ans: [3],
+    exp: "h(t) = s(T − t) matches the signal shape and maximizes output SNR by computing the correlation with s(t) at t = T."
+  },
+  {
+    ch: 12, n: 36, type: "single",
+    q: "For a given error probability, 2-FSK performs worse than 2-PSK by:",
+    opts: ["1 dB", "3 dB", "2 dB", "0 dB"],
+    ans: [1],
+    exp: "Orthogonal binary FSK requires 3 dB higher E_b/N₀ than antipodal BPSK for the same BER."
+  },
+  {
+    ch: 12, n: 37, type: "single",
+    q: "The cardinality (size m) of a signal constellation tells us:",
+    opts: [
+      "The number of bits per symbol in a one-to-one mapping using Hamming space (k = log₂m)",
+      "The length of the binary bit sequence and the Hamming space",
+      "The modulation scheme",
+      "All of the above"
+    ],
+    ans: [0],
+    exp: "With m constellation signals, each symbol carries k = log₂(m) bits; cardinality alone does not uniquely specify the modulation scheme."
+  },
+  {
+    ch: 12, n: 38, type: "single",
+    q: "Which of the following is considered a digital message (as stored/represented digitally)?",
+    opts: [
+      "Music file (digital audio file)",
+      "Analog video tape recording",
+      "Reading of a room thermometer",
+      "Analog audio recording"
+    ],
+    ans: [0],
+    exp: "A digital music file consists of discrete binary digits; continuous thermometer readings and analog recordings are analog."
+  },
+  {
+    ch: 12, n: 39, type: "single",
+    q: "For a sampling rate f_s = 2,000 samples/s, what is the Nyquist sampling period T_s?",
+    opts: ["0.4 ms", "0.2 ms", "0.5 ms", "0.3 ms"],
+    ans: [2],
+    exp: "T_s = 1 / f_s = 1 / 2000 = 0.0005 s = 0.5 ms."
+  },
+  {
+    ch: 12, n: 40, type: "single",
+    q: "What does BER stand for?",
+    opts: [
+      "Bit Error Rate",
+      "Bit Evaluation Rate",
+      "Bit Error Relay",
+      "Bit Efficient Rate"
+    ],
+    ans: [0],
+    exp: "BER = Bit Error Rate (probability or fraction of received bits decoded in error)."
+  },
+  {
+    ch: 12, n: 41, type: "single",
+    q: "The phenomenon in which the tail of one symbol overlaps into an adjacent symbol interval is called:",
+    opts: [
+      "Inter-wave interference",
+      "Inter-symbol interference",
+      "Inter-carrier interference",
+      "Inter-bit interference"
+    ],
+    ans: [1],
+    exp: "Pulse tails spilling into neighboring symbol periods cause Inter-Symbol Interference (ISI)."
+  },
+  {
+    ch: 12, n: 42, type: "single",
+    q: "In m-PSK modulation, the error probability increases as m increases because:",
+    opts: [
+      "The maximum likelihood detector does not work well",
+      "Thermal noise increases",
+      "For finite energy, the Voronoi decision regions shrink (symbols get closer)",
+      "None of the above"
+    ],
+    ans: [2],
+    exp: "More points packed on the same constant-energy circle reduce minimum Euclidean distance and shrink Voronoi regions."
+  },
+  {
+    ch: 12, n: 43, type: "single",
+    q: "How many basis vectors does the orthonormal basis of 8-PSK have?",
+    opts: ["4", "3", "2", "1"],
+    ans: [2],
+    exp: "All m-PSK constellations with m ≥ 3 lie on a circle in a 2D signal space (cos and sin carriers), so N = 2 basis vectors."
+  },
+  {
+    ch: 12, n: 44, type: "single",
+    q: "The symbol rate (baud rate) indicates:",
+    opts: [
+      "Maximum symbol reception rate",
+      "Symbol transmission rate (symbols per second)",
+      "Maximum bandwidth allocated to the system",
+      "Maximum allowable ISI value"
+    ],
+    ans: [1],
+    exp: "Symbol rate R_s = 1/T measures how many symbols are transmitted per second."
+  },
+  {
+    ch: 12, n: 45, type: "single",
+    q: "The process of mapping continuous-amplitude analog samples into discrete finite levels is called:",
+    opts: ["Discretization", "Quantization", "Digitization", "Modulation"],
+    ans: [1],
+    exp: "Sampling discretizes time; Quantization maps continuous sample amplitudes to a finite set of discrete levels."
+  },
+  {
+    ch: 12, n: 46, type: "single",
+    q: "Why do we represent signals using an orthonormal basis?",
+    opts: [
+      "To transmit the bit stream more efficiently",
+      "To convert determining transmitted bits into finding the corresponding vector in coordinate space",
+      "To convert determining transmitted bits into drawing signal waveforms",
+      "To easily receive the bit stream"
+    ],
+    ans: [1],
+    exp: "Orthonormal bases turn waveform detection into simple Euclidean geometry (nearest vector) while preserving energies and inner products."
+  },
+  {
+    ch: 12, n: 47, type: "single",
+    q: "Compared to an ideal low-pass filter, a raised-cosine / root-raised-cosine system:",
+    opts: [
+      "Increases the system bandwidth by a factor of (1 + α)",
+      "Decreases the system bandwidth by a factor of (1 + α)",
+      "Keeps the system bandwidth unchanged",
+      "Decreases the system bandwidth by a factor of α"
+    ],
+    ans: [0],
+    exp: "Excess bandwidth ratio α expands minimum Nyquist bandwidth by a factor of (1 + α)."
+  },
+  {
+    ch: 12, n: 48, type: "single",
+    q: "In the communication model u_T → s(t) → r(t) = s(t) + n(t), which statement is correct?",
+    opts: [
+      "Recovering s(t) from r(t) is a lossless (error-free) process",
+      "Recovering u_T from s(t) is a lossy process",
+      "Recovering s(t) from r(t) is a lossy (error-prone) process",
+      "None of the above"
+    ],
+    ans: [2],
+    exp: "Because random noise n(t) contaminates r(t), estimating s(t) from r(t) is inherently imperfect (error-prone)."
+  },
+  {
+    ch: 12, n: 49, type: "single",
+    q: "Given independent X₁ ~ N(0, σ₁²) and X₂ ~ N(0, σ₂²), what is the distribution of X = X₁ · X₂?",
+    opts: [
+      "Not a Gaussian distribution with variance σ² = σ₁² · σ₂²",
+      "Gaussian distribution with variance σ² = σ₁² · σ₂²",
+      "Gaussian distribution with variance σ² = σ₁² + σ₂²",
+      "Not a Gaussian distribution with variance σ² = σ₁² + σ₂²"
+    ],
+    ans: [0],
+    exp: "The product of two independent zero-mean Gaussians is NOT Gaussian, and Var(X₁X₂) = E[X₁²]E[X₂²] = σ₁²σ₂²."
+  },
+  {
+    ch: 12, n: 50, type: "single",
+    q: "Which statement about BPSK is TRUE?",
+    opts: [
+      "It may include both phase shift keying and frequency shift keying",
+      "It is a typical pulse amplitude modulation",
+      "It is a typical phase shift keying",
+      "None of the above"
+    ],
+    ans: [2],
+    exp: "BPSK (Binary Phase Shift Keying) is the foundational phase-shift keying modulation."
+  },
+  {
+    ch: 12, n: 51, type: "single",
+    q: "What is the 'white' property of AWGN?",
+    opts: [
+      "None of the above",
+      "Noise PSD is uniform at high frequencies and varies at low frequencies",
+      "Noise PSD is constant (uniform) across all frequencies",
+      "Noise PSD is uniform at low frequencies and varies at high frequencies"
+    ],
+    ans: [2],
+    exp: "Like white light containing equal power at all wavelengths, white noise has flat PSD = N₀/2 across all frequencies."
+  },
+  {
+    ch: 12, n: 52, type: "single",
+    q: "SNR refers to:",
+    opts: [
+      "Serial-to-notch ratio",
+      "Signal-to-noise ratio",
+      "Serial-to-noise ratio"
+    ],
+    ans: [1],
+    exp: "SNR = Signal-to-Noise Ratio (P_signal / P_noise)."
+  },
+  {
+    ch: 12, n: 53, type: "single", flag: "typo",
+    q: "For a digital communication system with bit rate M kbps and 8-PAM modulation, the system bandwidth option in the form is:",
+    opts: ["2M kHz", "M/2 kHz", "M/3 kHz", "M kHz"],
+    ans: [2],
+    exp: "Exam note: 8-PAM has 3 bits/symbol ⇒ R_s = M/3 kbaud. The form expects M/3 kHz (strict baseband ideal Nyquist bandwidth is R_s/2 = M/6 kHz; M/3 kHz equals the symbol rate / double-sided passband width)."
+  },
+  {
+    ch: 12, n: 54, type: "single",
+    q: "Baseband signal modulation has a carrier (oscillator) frequency of:",
+    opts: ["f₀ = 0 Hz", "f₀ ≠ 0 Hz", "f₀ = 10 Hz", "f₀ = 50 Hz"],
+    ans: [0],
+    exp: "Baseband transmission sits centered around DC (f₀ = 0 Hz) with no carrier shift."
+  },
+  {
+    ch: 12, n: 55, type: "single",
+    q: "Why does ISI occur?",
+    opts: [
+      "Due to filtering/band-limiting the signal to fit the channel",
+      "Due to the frequency being too high",
+      "Due to the signal amplitude being too large",
+      "Due to transmitting data too fast"
+    ],
+    ans: [0],
+    exp: "Band-limiting (filtering) a pulse spreads it out in time, causing adjacent symbols' tails to overlap (ISI)."
+  },
+  {
+    ch: 12, n: 56, type: "single",
+    q: "The complex exponential signal x(t) = A·exp(j(2πf₀t + θ)) is:",
+    opts: [
+      "An energy signal with energy 0.5A²",
+      "A power signal with power A²",
+      "Not a power signal because it is not periodic",
+      "An energy signal with energy A²"
+    ],
+    ans: [1],
+    exp: "|x(t)|² = A² constant for all t ⇒ infinite energy and finite average power P = A²."
+  },
+  {
+    ch: 12, n: 57, type: "single",
+    q: "A white noise channel has one-sided noise PSD = 2.5 × 10⁻³ W/Hz and bandwidth B = 4 kHz. What is the noise power?",
+    opts: ["10 W", "5 W", "10 mW", "5 mW"],
+    ans: [0],
+    exp: "N = N₀ · B = (2.5 × 10⁻³) × 4000 = 10 W."
+  },
+  {
+    ch: 12, n: 58, type: "single",
+    q: "Which phenomenon describes aliasing?",
+    opts: [
+      "Peak overlap",
+      "Amplitude overlap",
+      "Spectral overlap",
+      "Phase overlap"
+    ],
+    ans: [2],
+    exp: "Undersampling causes shifted spectral copies to overlap — spectral overlap."
+  },
+  {
+    ch: 12, n: 59, type: "single",
+    q: "For s(t) = A on [0, 1] and [2, 4] (0 elsewhere) with AWGN PSD N₀/2 [W/Hz], what is the maximum SNR at the matched filter output?",
+    opts: ["6A²/N₀", "2A²/N₀", "4A²/N₀", "A²/N₀"],
+    ans: [0],
+    exp: "Energy E_s = A²(1 + 2) = 3A². Max matched-filter SNR = 2E_s / N₀ = 6A²/N₀."
+  },
+  {
+    ch: 12, n: 60, type: "single",
+    q: "Modulation is used to:",
+    opts: [
+      "Reduce bandwidth",
+      "Separate differing transmissions",
+      "Allow the use of practical antennas",
+      "Ensure information can be transmitted over a long distance"
+    ],
+    ans: [2],
+    exp: "Shifting baseband signals to high carrier frequencies dramatically shrinks wavelength so practical-sized antennas can radiate efficiently (and also enables FDM/long-range links)."
+  },
+  {
+    ch: 12, n: 61, type: "single",
+    q: "What are the disadvantages of digital communication?",
+    opts: [
+      "Lower cost",
+      "More complex",
+      "Requires more bandwidth",
+      "Requires more bandwidth AND is more complex"
+    ],
+    ans: [3],
+    exp: "Digital systems trade higher bandwidth and greater hardware/processing complexity for noise immunity and flexibility."
+  },
+  {
+    ch: 12, n: 62, type: "single",
+    q: "In m-PSK, as the modulation order m increases (at fixed E_b/N₀), the error probability will:",
+    opts: ["Increase or decrease", "Decrease", "Increase", "None of the above"],
+    ans: [2],
+    exp: "Higher m packs constellation points closer together on the circle, increasing symbol/bit error probability."
+  },
+  {
+    ch: 12, n: 63, type: "single",
+    q: "What is a major advantage of digital communication over analog communication (choose the best answer)?",
+    opts: [
+      "Noise immunity and facilitating advanced signal processing techniques",
+      "Lower cost and complexity",
+      "Noise immunity and improving original message fidelity above the source",
+      "Noise immunity and increased information security only"
+    ],
+    ans: [0],
+    exp: "Digital communication resists cumulative noise via regeneration and enables compression, coding, encryption, and DSP."
+  },
+  {
+    ch: 12, n: 64, type: "single",
+    q: "Which statement about the frequency response of a low-pass filter is TRUE?",
+    opts: [
+      "Passes all frequencies below the cutoff frequency",
+      "Passes all frequencies above a predetermined frequency",
+      "Passes all frequencies equally",
+      "Passes all frequencies above the cutoff frequency"
+    ],
+    ans: [0],
+    exp: "A low-pass filter passes low frequencies (|f| < f_c) and attenuates higher frequencies."
+  },
+  {
+    ch: 12, n: 65, type: "single",
+    q: "A PAM system with an ideal low-pass filter has spectral efficiency η_id; the corresponding raised-cosine system (roll-off α) has η. Which relation is correct?",
+    opts: [
+      "η_id / η = 2 / (1 + α)",
+      "η_id / η = 2 + α",
+      "η_id / η = 1 + α",
+      "η_id / η = 1 / (1 + α)"
+    ],
+    ans: [2],
+    exp: "B_rc = (1 + α) B_id, and η = R_b / B ⇒ η_id / η = B_rc / B_id = 1 + α."
+  },
+  {
+    ch: 12, n: 66, type: "single",
+    q: "Which statement is TRUE about time-domain and frequency-domain signal representations?",
+    opts: [
+      "They give us information about channel capacity",
+      "They give us a complete understanding of the properties of a signal",
+      "They give us information about source and channel properties",
+      "They give us information about the signal spectrum for receiver design"
+    ],
+    ans: [1],
+    exp: "Together, the time and frequency representations completely characterize a signal."
+  },
+  {
+    ch: 12, n: 67, type: "single",
+    q: "If s(t) = e^(−|t|) is fed into its matched filter, what is the Fourier spectrum of the output signal?",
+    opts: [
+      "2 / (1 + ω²)",
+      "2 / (1 + ω²)²",
+      "4 / (1 + ω²)²",
+      "1 / (1 + ω²)"
+    ],
+    ans: [2],
+    exp: "F{e^(−|t|)} = 2/(1 + ω²). Matched filter H(ω) = S*(ω) = 2/(1 + ω²) ⇒ Y(ω) = |S(ω)|² = 4/(1 + ω²)²."
+  },
+  {
+    ch: 12, n: 68, type: "single",
+    q: "m-PAM is generally classified as:",
+    opts: [
+      "High-pass modulation",
+      "Low-pass (baseband) modulation",
+      "Band-stop modulation",
+      "Band-pass modulation"
+    ],
+    ans: [1],
+    exp: "Pulse Amplitude Modulation (m-PAM) is typically centered around f = 0 Hz (baseband/low-pass)."
+  },
+  {
+    ch: 12, n: 69, type: "single",
+    q: "A power signal is a signal that:",
+    opts: [
+      "Is periodic and has finite energy",
+      "Is periodic and exists only over a finite time interval",
+      "None of the above",
+      "Has infinite energy (with finite non-zero average power)"
+    ],
+    ans: [3],
+    exp: "Power signals have 0 < P < ∞ and therefore infinite total energy E = ∞."
+  },
+  {
+    ch: 12, n: 70, type: "single",
+    q: "Data rate is defined as:",
+    opts: [
+      "Average number of information bits per second",
+      "Information per unit time",
+      "Rate of information",
+      "All of the above"
+    ],
+    ans: [3],
+    exp: "All three phrases describe data rate (bits per second)."
+  },
+  {
+    ch: 12, n: 71, type: "single",
+    q: "What is m-PSK?",
+    opts: [
+      "Binary data is represented by m distinct phase angles of a cosine carrier signal",
+      "Binary data is represented by m changing phase angles (carrier unspecified)",
+      "None of the above",
+      "Binary data is represented by m changing frequencies"
+    ],
+    ans: [0],
+    exp: "m-PSK encodes log₂(m) bits per symbol using m equally spaced phase angles of a sinusoidal carrier."
+  },
+  {
+    ch: 12, n: 72, type: "single",
+    q: "What is the main advantage of an ideal low-pass (sinc) Nyquist filter?",
+    opts: [
+      "Easy to implement",
+      "Uses minimum possible bandwidth",
+      "Maximum transmission time",
+      "All of the above"
+    ],
+    ans: [1],
+    exp: "The ideal brick-wall filter achieves the theoretical minimum Nyquist bandwidth (α = 0), though it is non-causal and unrealizable."
+  },
+  {
+    ch: 12, n: 73, type: "single",
+    q: "A pulse s(t) is a linear ramp rising from (0, 0) to (T, 1) and 0 elsewhere. What is the impulse response h(t) of its matched filter?",
+    opts: [
+      "Symmetric triangle from t = 0 to 2T peaking at (T, 1)",
+      "Linear ramp rising from (0, 0) to (T, 1)",
+      "Linear ramp decreasing from (0, 1) to (T, 0)"
+    ],
+    ans: [2],
+    exp: "The causal matched filter is time-reversed and shifted: h(t) = s(T − t), which is a falling ramp from (0, 1) to (T, 0)."
+  },
+  {
+    ch: 12, n: 74, type: "single", flag: "typo",
+    q: "The frequency response (note: form says impulse response) of a root-raised-cosine filter is defined by:",
+    opts: [
+      "A rectangular function",
+      "A sine function",
+      "A root raised cosine function",
+      "A raised cosine function"
+    ],
+    ans: [2],
+    exp: "Form note: The square-root raised-cosine shape defines the FREQUENCY response |H_RRC(f)| = √H_RC(f), not literally the time-domain impulse response."
+  },
+  {
+    ch: 12, n: 75, type: "single",
+    q: "Inter-symbol interference (ISI) occurs in:",
+    opts: [
+      "Only the time domain",
+      "Both the time and frequency domains",
+      "Only the frequency domain",
+      "None of the above"
+    ],
+    ans: [0],
+    exp: "ISI is overlap of symbol waveforms in the time domain (caused by band-limiting in frequency, and observed as pulse overlap in time)."
+  },
+  {
+    ch: 12, n: 76, type: "single",
+    q: "When does SER (Symbol Error Rate) directly equal BER (Bit Error Rate)?",
+    opts: [
+      "None of the above",
+      "Symbol duration is m times bit duration",
+      "Symbol rate and bit rate are equal (1 bit/symbol)",
+      "Bit duration is m times symbol duration"
+    ],
+    ans: [2],
+    exp: "When R_s = R_b (binary modulation, 1 bit/symbol), each symbol error is exactly one bit error, so SER = BER."
+  },
+  {
+    ch: 12, n: 77, type: "single",
+    q: "What does ISI stand for?",
+    opts: [
+      "Inter Signaling Interference",
+      "Inter Symbol Interference",
+      "Inter Signal Interference",
+      "None of the above"
+    ],
+    ans: [1],
+    exp: "ISI = Inter-Symbol Interference."
+  },
+  {
+    ch: 12, n: 78, type: "single", flag: "typo",
+    q: "For bit rate M kbps, 16-PSK modulation, and RRC roll-off factor α, what is the passband system bandwidth?",
+    opts: [
+      "M(1 + α) kHz",
+      "2M(1 + α)/3 kHz",
+      "2M(1 + α) kHz",
+      "M(1 + α)/2 kHz"
+    ],
+    ans: [0],
+    exp: "Form typo alert: 16-PSK carries log₂(16) = 4 bits/symbol ⇒ R_s = M/4 kbaud ⇒ exact passband RRC bandwidth is B = R_s(1 + α) = M(1 + α)/4 kHz (not listed among the four Google Form options)."
+  },
+  {
+    ch: 12, n: 79, type: "single",
+    q: "Which statement is TRUE for a power signal g(t)?",
+    opts: [
+      "A power signal always converges to a positive value",
+      "A power signal can be a periodic function",
+      "A signal can be both an energy signal and a power signal",
+      "A power signal diverges as t → ∞"
+    ],
+    ans: [1],
+    exp: "Periodic signals (with non-zero power per period) are classic examples of power signals. No non-zero signal is both energy and power."
+  },
+  {
+    ch: 12, n: 80, type: "single",
+    q: "Convolution in the time domain corresponds to multiplication in the:",
+    opts: ["Plane domain", "Frequency domain", "Spatial domain", "Time domain"],
+    ans: [1],
+    exp: "By the convolution theorem, x(t) * h(t) ↔ X(f) · H(f)."
+  },
+  {
+    ch: 12, n: 81, type: "single",
+    q: "Which modulation scheme is most affected by AWGN (at equal average power)?",
+    opts: ["ASK", "FSK", "PSK", "All are equally affected by AWGN"],
+    ans: [0],
+    exp: "ASK encodes data directly in amplitude and is the most susceptible to additive noise compared to constant-envelope FSK and PSK."
+  },
+  {
+    ch: 12, n: 82, type: "single",
+    q: "The input and output of a linear time-invariant (LTI) filter are related by:",
+    opts: ["Bandpass", "Fourier transform", "Convolution", "Inversion"],
+    ans: [2],
+    exp: "For an LTI system, y(t) = x(t) * h(t) (convolution with its impulse response)."
+  },
+  {
+    ch: 12, n: 83, type: "single",
+    q: "Which characteristic belongs to white noise with PSD N₀/2?",
+    opts: [
+      "Its PDF is Gaussian (not guaranteed by whiteness alone)",
+      "Its PSD is (N₀/2)δ(f)",
+      "Its autocorrelation depends only on τ (true for any WSS, not unique to white noise)",
+      "Its autocorrelation function is (N₀/2)δ(τ)"
+    ],
+    ans: [3],
+    exp: "Inverse Fourier transform of flat PSD S_n(f) = N₀/2 is the impulse autocorrelation R_n(τ) = (N₀/2)δ(τ)."
+  },
+  {
+    ch: 12, n: 84, type: "single",
+    q: "Digital communication is __________ to environmental changes compared to analog.",
+    opts: ["independent", "less sensitive", "none of the above", "sensitive"],
+    ans: [1],
+    exp: "Digital signals tolerate noise and distortion much better than analog signals, making them less sensitive (not completely independent)."
+  },
+  {
+    ch: 12, n: 85, type: "single",
+    q: "A complete general communication system consists of:",
+    opts: [
+      "Information source, Channel, Receiver, Output transducer",
+      "Message, Transmitter, Channel, Receiver",
+      "Input transducer, Transmitter, Channel, Receiver, Output transducer",
+      "Transmitter, Channel, Receiver"
+    ],
+    ans: [2],
+    exp: "End-to-end block chain: Input transducer → Transmitter → Channel → Receiver → Output transducer."
+  },
+  {
+    ch: 12, n: 86, type: "single",
+    q: "In 4-ASK modulation:",
+    opts: [
+      "Binary data is represented by 4 signal amplitude levels",
+      "Binary data is represented by 4 amplitude levels of a cosine carrier",
+      "Binary data is represented by 4 signal frequency levels",
+      "Binary data is represented by 4 signal value levels"
+    ],
+    ans: [1],
+    exp: "4-ASK is a passband modulation using 4 distinct amplitude levels of a sinusoidal/cosine carrier (2 bits/symbol)."
+  },
+  {
+    ch: 12, n: 87, type: "single",
+    q: "In which layer of the TCP/IP model are digital communication techniques (modulation, line coding, signals) mainly located?",
+    opts: [
+      "Physical layer",
+      "Data Link layer",
+      "None of the above",
+      "All layers except the application layer"
+    ],
+    ans: [0],
+    exp: "Modulation, demodulation, pulse shaping, and bit-to-signal conversion occur at the Physical Layer."
+  },
+  {
+    ch: 12, n: 88, type: "single",
+    q: "What is a matched filter used for?",
+    opts: [
+      "To determine the vector representation directly without basis",
+      "To compute the projection of the received signal onto the orthonormal basis functions",
+      "To compute Voronoi regions",
+      "To counteract ISI directly"
+    ],
+    ans: [1],
+    exp: "A bank of matched filters (sampled at t = T) computes the exact inner-product projections of r(t) onto the orthonormal basis while maximizing SNR."
+  },
+  {
+    ch: 12, n: 89, type: "single",
+    q: "An orthonormal basis constructed from a signal constellation is:",
+    opts: [
+      "A set of mutually orthogonal signals with finite energy and minimum size",
+      "None of the above",
+      "A set of orthogonal signals",
+      "A set of mutually orthogonal signals with unit energy and the minimum number of elements sufficient to represent the constellation"
+    ],
+    ans: [3],
+    exp: "Orthonormal means mutually orthogonal AND each basis signal has unit energy (E = 1), spanning the signal space minimally."
   }
 ];
