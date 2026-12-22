@@ -93,6 +93,8 @@ const I18N = {
   }
 };
 
+const PROGRESS_STORAGE_KEY = "tel_quiz_progress_v1";
+
 function loadSavedLang() {
   try {
     return localStorage.getItem("tel_quiz_lang") === "vi" ? "vi" : "en";
@@ -100,6 +102,50 @@ function loadSavedLang() {
     return "en";
   }
 }
+
+function loadSavedProgress() {
+  const empty = { picks: {}, checked: {}, positions: {}, lastFilter: {} };
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return empty;
+    const picks = {};
+    if (parsed.picks && typeof parsed.picks === "object") {
+      for (const [k, arr] of Object.entries(parsed.picks)) {
+        if (Array.isArray(arr) && arr.length) {
+          const valid = arr.filter(n => typeof n === "number" && Number.isInteger(n) && n >= 0);
+          if (valid.length) picks[k] = new Set(valid);
+        }
+      }
+    }
+    const checked = {};
+    if (parsed.checked && typeof parsed.checked === "object") {
+      for (const [k, v] of Object.entries(parsed.checked)) {
+        if (v) checked[k] = true;
+      }
+    }
+    const positions = {};
+    if (parsed.positions && typeof parsed.positions === "object") {
+      for (const [k, v] of Object.entries(parsed.positions)) {
+        if (typeof v === "number" && Number.isInteger(v) && v >= 0) positions[k] = v;
+      }
+    }
+    const lastFilter = {};
+    if (parsed.lastFilter && typeof parsed.lastFilter === "object") {
+      for (const [k, v] of Object.entries(parsed.lastFilter)) {
+        if (v === "all" || v === "flagged" || (typeof v === "number" && Number.isInteger(v))) {
+          lastFilter[k] = v;
+        }
+      }
+    }
+    return { picks, checked, positions, lastFilter };
+  } catch {
+    return empty;
+  }
+}
+
+const savedProgress = loadSavedProgress();
 
 let SUBJECTS = [];
 
@@ -113,10 +159,45 @@ const state = {
   shuffleOpt: false,
   deck: [],             // array of { qIdx, optOrder }
   cur: 0,
-  picks: {},            // key -> Set of original option indices
-  checked: {},          // key -> boolean
+  picks: savedProgress.picks,           // key -> Set of original option indices
+  checked: savedProgress.checked,       // key -> boolean
+  positions: savedProgress.positions,   // `${subject}:${filter}` -> cur index
+  lastFilter: savedProgress.lastFilter, // `${subject}` -> filter
+  isCustomDeck: false,
   finished: false
 };
+
+function viewKey() {
+  return `${state.subject}:${state.filter}`;
+}
+
+function saveProgress() {
+  try {
+    const picksOut = {};
+    for (const [k, set] of Object.entries(state.picks)) {
+      if (set && set.size > 0) picksOut[k] = Array.from(set);
+    }
+    const checkedOut = {};
+    for (const [k, v] of Object.entries(state.checked)) {
+      if (v) checkedOut[k] = true;
+    }
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+      picks: picksOut,
+      checked: checkedOut,
+      positions: state.positions,
+      lastFilter: state.lastFilter
+    }));
+  } catch {
+    // Ignore storage errors (e.g., private browsing or quota exceeded)
+  }
+}
+
+function setCur(nextCur) {
+  const max = Math.max(0, state.deck.length - 1);
+  state.cur = Math.min(Math.max(0, nextCur), max);
+  if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
+  saveProgress();
+}
 
 const elSubjectBar = document.getElementById("subjectBar");
 const elSubtitle = document.getElementById("headerSubtitle");
@@ -247,11 +328,15 @@ function buildSubjectBar() {
     `;
     b.onclick = () => {
       if (state.subject === subj.id) return;
+      if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
       state.subject = subj.id;
-      state.filter = "all";
+      const saved = state.lastFilter[subj.id];
+      const validFilter = saved === "all" || saved === "flagged" || subj.chapters.some(c => c.id === saved);
+      state.filter = validFilter ? saved : "all";
       buildSubjectBar();
       buildPills();
-      buildDeck();
+      buildDeck(null, { preserveCur: true });
+      saveProgress();
       render();
     };
     elSubjectBar.appendChild(b);
@@ -279,8 +364,12 @@ function buildPills() {
     b.className = `pill ${it.cls || ""} ${state.filter === it.id ? "active" : ""}`;
     b.textContent = it.label;
     b.onclick = () => {
+      if (state.filter === it.id && !state.finished && !state.isCustomDeck) return;
+      if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
       state.filter = it.id;
-      buildDeck();
+      state.lastFilter[state.subject] = it.id;
+      buildDeck(null, { preserveCur: true });
+      saveProgress();
       buildPills();
       render();
     };
@@ -288,7 +377,7 @@ function buildPills() {
   });
 }
 
-function buildDeck(customIndices = null) {
+function buildDeck(customIndices = null, { resetProgress = false, preserveCur = false } = {}) {
   const qs = activeQuestions();
   let idxs;
   if (customIndices) {
@@ -302,14 +391,27 @@ function buildDeck(customIndices = null) {
       })
       .map(({ i }) => i);
   }
+  state.isCustomDeck = Boolean(customIndices);
   if (state.shuffleQ) idxs = shuffle(idxs);
   state.deck = idxs.map(qIdx => {
     const base = qs[qIdx].opts.map((_, i) => i);
     return { qIdx, optOrder: state.shuffleOpt ? shuffle(base) : base };
   });
-  state.cur = 0;
-  state.picks = {};
-  state.checked = {};
+  if (resetProgress) {
+    state.deck.forEach(item => {
+      const k = keyOf(item);
+      delete state.picks[k];
+      delete state.checked[k];
+    });
+    state.cur = 0;
+    if (!customIndices) state.positions[viewKey()] = 0;
+    saveProgress();
+  } else if (preserveCur && !customIndices) {
+    const savedCur = state.positions[viewKey()] || 0;
+    state.cur = state.deck.length ? Math.min(savedCur, state.deck.length - 1) : 0;
+  } else {
+    state.cur = 0;
+  }
   state.finished = false;
 }
 
@@ -374,7 +476,7 @@ function renderNav() {
     }
     b.textContent = i + 1;
     b.title = `${unit} ${q.ch} Q${q.n}`;
-    b.onclick = () => { state.finished = false; state.cur = i; render(); };
+    b.onclick = () => { state.finished = false; setCur(i); render(); };
     elNav.appendChild(b);
   });
 }
@@ -503,6 +605,7 @@ function renderQuestion() {
         if (picked.has(orig)) picked.delete(orig);
         else picked.add(orig);
       }
+      saveProgress();
       renderQuestion();
       updateStats();
       renderNav();
@@ -513,12 +616,13 @@ function renderQuestion() {
   const next = document.getElementById("btnNext");
   const check = document.getElementById("btnCheck");
   const nextGo = document.getElementById("btnNextGo");
-  if (prev) prev.onclick = () => { state.cur--; render(); };
-  if (next) next.onclick = () => { state.cur++; render(); };
-  if (nextGo) nextGo.onclick = () => { state.cur++; render(); };
+  if (prev) prev.onclick = () => { setCur(state.cur - 1); render(); };
+  if (next) next.onclick = () => { setCur(state.cur + 1); render(); };
+  if (nextGo) nextGo.onclick = () => { setCur(state.cur + 1); render(); };
   if (check) {
     check.onclick = () => {
       state.checked[k] = true;
+      saveProgress();
       recordAttempt(q, state.picks[k], isCorrectKey(k, q), "practice");
       render();
     };
@@ -565,10 +669,10 @@ function renderSummary() {
     </div>
     <div class="chapter-breakdown">${chRows}</div>
   `;
-  document.getElementById("btnReviewAll").onclick = () => { state.finished = false; state.cur = 0; render(); };
-  document.getElementById("btnRestart").onclick = () => { buildDeck(); render(); };
+  document.getElementById("btnReviewAll").onclick = () => { state.finished = false; setCur(0); render(); };
+  document.getElementById("btnRestart").onclick = () => { buildDeck(null, { resetProgress: true }); render(); };
   const retry = document.getElementById("btnRetryMissed");
-  if (retry) retry.onclick = () => { buildDeck(missedIdxs); render(); };
+  if (retry) retry.onclick = () => { buildDeck(missedIdxs, { resetProgress: true }); render(); };
 }
 
 function render() {
@@ -626,31 +730,43 @@ function bindControls() {
   });
   document.getElementById("shuffleQ").onchange = e => {
     state.shuffleQ = e.target.checked;
-    buildDeck(); render();
+    buildDeck(null, { preserveCur: false });
+    render();
   };
   document.getElementById("shuffleOpt").onchange = e => {
     state.shuffleOpt = e.target.checked;
-    buildDeck(); render();
+    const qs = activeQuestions();
+    state.deck = state.deck.map(item => {
+      const base = qs[item.qIdx].opts.map((_, i) => i);
+      return { qIdx: item.qIdx, optOrder: state.shuffleOpt ? shuffle(base) : base };
+    });
+    render();
   };
-  document.getElementById("btnReset").onclick = () => { buildDeck(); render(); };
-  document.getElementById("btnFinish").onclick = () => { state.finished = true; render(); };
+  document.getElementById("btnReset").onclick = () => { buildDeck(null, { resetProgress: true }); render(); };
+  document.getElementById("btnFinish").onclick = () => {
+    state.deck.forEach(item => { state.checked[keyOf(item)] = true; });
+    saveProgress();
+    state.finished = true;
+    render();
+  };
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.onclick = () => setLanguage(btn.dataset.lang);
   });
 
   document.addEventListener("keydown", e => {
     if (state.finished || !state.deck.length) return;
-    if (e.key === "ArrowLeft" && state.cur > 0) { state.cur--; render(); }
-    else if (e.key === "ArrowRight" && state.cur < state.deck.length - 1) { state.cur++; render(); }
+    if (e.key === "ArrowLeft" && state.cur > 0) { setCur(state.cur - 1); render(); }
+    else if (e.key === "ArrowRight" && state.cur < state.deck.length - 1) { setCur(state.cur + 1); render(); }
     else if (e.key === "Enter" && state.mode === "practice") {
       const k = keyOf(state.deck[state.cur]);
       const q = activeQuestions()[state.deck[state.cur].qIdx];
       if (!state.checked[k] && state.picks[k] && state.picks[k].size > 0) {
         state.checked[k] = true;
+        saveProgress();
         recordAttempt(q, state.picks[k], isCorrectKey(k, q), "practice");
         render();
       } else if (state.checked[k] && state.cur < state.deck.length - 1) {
-        state.cur++; render();
+        setCur(state.cur + 1); render();
       }
     }
   });
@@ -668,10 +784,16 @@ function bindControls() {
   if (!SUBJECTS.some(s => s.id === state.subject) && SUBJECTS.length) {
     state.subject = SUBJECTS[0].id;
   }
+  const initSubj = activeSubject();
+  if (initSubj) {
+    const saved = state.lastFilter[initSubj.id];
+    const validFilter = saved === "all" || saved === "flagged" || initSubj.chapters.some(c => c.id === saved);
+    if (validFilter) state.filter = saved;
+  }
   applyStaticI18n();
   buildSubjectBar();
   buildPills();
-  buildDeck();
+  buildDeck(null, { preserveCur: true });
   render();
 })();
 
