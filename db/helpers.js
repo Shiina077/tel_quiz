@@ -1,0 +1,179 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { DatabaseSync } = require("node:sqlite");
+
+const ROOT_DIR = path.resolve(__dirname, "..");
+const DB_PATH = path.join(ROOT_DIR, "db", "tel_quiz.sqlite");
+const SCHEMA_PATH = path.join(ROOT_DIR, "db", "schema.sql");
+const BUNDLE_PATH = path.join(ROOT_DIR, "data", "qbank.bundle.js");
+
+function openDatabase(dbPath = DB_PATH) {
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  const db = new DatabaseSync(dbPath);
+  db.exec("PRAGMA foreign_keys = ON;");
+  return db;
+}
+
+function initSchema(db) {
+  const schema = fs.readFileSync(SCHEMA_PATH, "utf8");
+  db.exec(schema);
+}
+
+function formatQuestionRow(qRow, optRows) {
+  const opts = optRows.map(o => ({ en: o.text_en, vi: o.text_vi }));
+  const ans = optRows.filter(o => o.is_correct === 1).map(o => o.opt_index);
+  return {
+    id: qRow.id,
+    ch: qRow.chapter_num,
+    n: qRow.question_num,
+    type: qRow.type,
+    flag: qRow.flag || null,
+    q: { en: qRow.q_en, vi: qRow.q_vi },
+    opts,
+    ans,
+    exp: {
+      rule: { en: qRow.exp_rule_en || null, vi: qRow.exp_rule_vi || null },
+      wrong: { en: qRow.exp_wrong_en || null, vi: qRow.exp_wrong_vi || null },
+      note: { en: qRow.exp_note_en || null, vi: qRow.exp_note_vi || null }
+    }
+  };
+}
+
+function getSubjectsWithChapters(db) {
+  const subjectRows = db
+    .prepare("SELECT * FROM subjects ORDER BY sort_order ASC, id ASC")
+    .all();
+
+  const chStmt = db.prepare(`
+    SELECT
+      c.chapter_num AS id,
+      c.title_en,
+      c.title_vi,
+      COUNT(q.id) AS count
+    FROM chapters c
+    LEFT JOIN questions q
+      ON q.subject_id = c.subject_id AND q.chapter_num = c.chapter_num
+    WHERE c.subject_id = ?
+    GROUP BY c.id
+    ORDER BY c.chapter_num ASC
+  `);
+
+  const flagStmt = db.prepare(`
+    SELECT COUNT(*) AS flaggedCount
+    FROM questions
+    WHERE subject_id = ? AND flag IS NOT NULL
+  `);
+
+  return subjectRows.map(s => {
+    const chRows = chStmt.all(s.id);
+    const chapters = chRows.map(c => ({
+      id: c.id,
+      title: { en: c.title_en, vi: c.title_vi },
+      count: c.count
+    }));
+    const questionCount = chapters.reduce((acc, c) => acc + c.count, 0);
+    const { flaggedCount } = flagStmt.get(s.id);
+    return {
+      id: s.id,
+      name: { en: s.name_en, vi: s.name_vi },
+      meta: { en: s.meta_en, vi: s.meta_vi },
+      unit: { en: s.unit_en, vi: s.unit_vi },
+      questionCount,
+      flaggedCount,
+      chapters
+    };
+  });
+}
+
+function getQuestionsForSubject(db, subjectId, filters = {}) {
+  const clauses = ["subject_id = ?"];
+  const params = [subjectId];
+
+  if (filters.chapter != null && Number.isInteger(filters.chapter)) {
+    clauses.push("chapter_num = ?");
+    params.push(filters.chapter);
+  }
+  if (filters.flagged) {
+    clauses.push("flag IS NOT NULL");
+  }
+
+  const qRows = db
+    .prepare(`SELECT * FROM questions WHERE ${clauses.join(" AND ")} ORDER BY chapter_num ASC, question_num ASC`)
+    .all(...params);
+
+  const optStmt = db.prepare("SELECT * FROM options WHERE question_id = ? ORDER BY opt_index ASC");
+  return qRows.map(qRow => formatQuestionRow(qRow, optStmt.all(qRow.id)));
+}
+
+function getQuestionById(db, id) {
+  const qRow = db.prepare("SELECT * FROM questions WHERE id = ?").get(id);
+  if (!qRow) return null;
+  const optRows = db.prepare("SELECT * FROM options WHERE question_id = ? ORDER BY opt_index ASC").all(qRow.id);
+  return formatQuestionRow(qRow, optRows);
+}
+
+function buildExportPayload(db) {
+  const subjects = getSubjectsWithChapters(db).map(s => ({
+    id: s.id,
+    name: s.name,
+    meta: s.meta,
+    unit: s.unit,
+    chapters: s.chapters,
+    questions: getQuestionsForSubject(db, s.id)
+  }));
+
+  return {
+    generatedAt: new Date().toISOString(),
+    subjects
+  };
+}
+
+function validateQuestionPayload(body) {
+  if (!body || typeof body !== "object") return "Request body must be a JSON object.";
+  if (!Number.isInteger(body.ch) || body.ch < 1) return "`ch` must be a positive integer.";
+  if (!Number.isInteger(body.n) || body.n < 1) return "`n` must be a positive integer.";
+  if (body.type !== "single" && body.type !== "multi") return "`type` must be 'single' or 'multi'.";
+  if (body.flag != null && body.flag !== "corrected" && body.flag !== "typo") {
+    return "`flag` must be 'corrected', 'typo', or null.";
+  }
+  if (!body.q || typeof body.q.en !== "string" || !body.q.en.trim() || typeof body.q.vi !== "string" || !body.q.vi.trim()) {
+    return "`q.en` and `q.vi` must be non-empty strings.";
+  }
+  if (!Array.isArray(body.opts) || body.opts.length < 2) {
+    return "`opts` must be an array with at least 2 options.";
+  }
+  for (let i = 0; i < body.opts.length; i++) {
+    const o = body.opts[i];
+    if (!o || typeof o.en !== "string" || !o.en.trim() || typeof o.vi !== "string" || !o.vi.trim()) {
+      return `\`opts[${i}]\` must contain non-empty \`en\` and \`vi\` strings.`;
+    }
+  }
+  if (!Array.isArray(body.ans) || body.ans.length === 0) {
+    return "`ans` must be a non-empty array of 0-based option indices.";
+  }
+  const uniqueAns = new Set(body.ans);
+  for (const idx of uniqueAns) {
+    if (!Number.isInteger(idx) || idx < 0 || idx >= body.opts.length) {
+      return `\`ans\` index ${idx} is out of range for ${body.opts.length} options.`;
+    }
+  }
+  if (body.type === "single" && uniqueAns.size !== 1) {
+    return "`single` questions must have exactly 1 answer index.";
+  }
+  return null;
+}
+
+module.exports = {
+  ROOT_DIR,
+  DB_PATH,
+  SCHEMA_PATH,
+  BUNDLE_PATH,
+  openDatabase,
+  initSchema,
+  formatQuestionRow,
+  getSubjectsWithChapters,
+  getQuestionsForSubject,
+  getQuestionById,
+  buildExportPayload,
+  validateQuestionPayload
+};

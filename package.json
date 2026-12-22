@@ -1,0 +1,17 @@
+{
+  "name": "tel_quiz",
+  "version": "2.0.0",
+  "description": "Bilingual (EN/VI) HUST Final Review Quiz — Hybrid SQLite + Node.js 24 REST API & Static Bundle",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {},
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "export": "node scripts/export-static.js",
+    "validate": "node scripts/validate.js",
+    "import:qbank": "node scripts/import-qbank.js"
+  }
+}

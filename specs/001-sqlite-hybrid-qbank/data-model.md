@@ -1,0 +1,106 @@
+# Data Model — 001: Hybrid SQLite Question Bank
+
+## 1. SQLite Schema (`db/schema.sql`)
+
+### `subjects`
+| Column | Type | Constraints | Notes |
+|---|---|---|---|
+| `id` | `TEXT` | `PRIMARY KEY` | e.g. `ice`, `cn` |
+| `sort_order` | `INTEGER` | `NOT NULL` | Display order |
+| `name_en` / `name_vi` | `TEXT` | `NOT NULL` | Subject display name |
+| `meta_en` / `meta_vi` | `TEXT` | `NOT NULL` | Short description |
+| `unit_en` / `unit_vi` | `TEXT` | `NOT NULL` | `Ch`/`Chương`, `Part`/`Phần` |
+
+### `chapters`
+| Column | Type | Constraints | Notes |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` | |
+| `subject_id` | `TEXT` | `NOT NULL REFERENCES subjects(id) ON DELETE CASCADE` | |
+| `chapter_num` | `INTEGER` | `NOT NULL` | Chapter/Part number |
+| `title_en` / `title_vi` | `TEXT` | `NOT NULL` | Localized title |
+| — | — | `UNIQUE(subject_id, chapter_num)` | |
+
+### `questions`
+| Column | Type | Constraints | Notes |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` | Surrogate PK for REST CRUD |
+| `subject_id` | `TEXT` | `NOT NULL` | FK to `subjects(id)` |
+| `chapter_num` | `INTEGER` | `NOT NULL` | Composite FK `(subject_id, chapter_num)` → `chapters` |
+| `question_num` | `INTEGER` | `NOT NULL` | Per-chapter order number |
+| `type` | `TEXT` | `CHECK(type IN ('single','multi'))` | |
+| `flag` | `TEXT` | `CHECK(flag IN ('corrected','typo') OR flag IS NULL)` | Optional quality badge |
+| `q_en` / `q_vi` | `TEXT` | `NOT NULL` | Question stem (KaTeX `$...$` supported) |
+| `exp_rule_en` / `exp_rule_vi` | `TEXT` | nullable | Solution & rule |
+| `exp_wrong_en` / `exp_wrong_vi` | `TEXT` | nullable | Why wrong options fail |
+| `exp_note_en` / `exp_note_vi` | `TEXT` | nullable | Exam / PDF / typo notes |
+| `updated_at` | `TEXT` | `NOT NULL DEFAULT (datetime('now'))` | ISO-like UTC timestamp |
+| — | — | `UNIQUE(subject_id, chapter_num, question_num)` | Natural key |
+
+### `options`
+| Column | Type | Constraints | Notes |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` | |
+| `question_id` | `INTEGER` | `NOT NULL REFERENCES questions(id) ON DELETE CASCADE` | |
+| `opt_index` | `INTEGER` | `NOT NULL` | 0-based order (`A=0, B=1, ...`) |
+| `text_en` / `text_vi` | `TEXT` | `NOT NULL` | Option text (KaTeX supported) |
+| `is_correct` | `INTEGER` | `CHECK(is_correct IN (0,1))` | 1 if correct |
+| — | — | `UNIQUE(question_id, opt_index)` | |
+
+### `attempts`
+| Column | Type | Constraints | Notes |
+|---|---|---|---|
+| `id` | `INTEGER` | `PRIMARY KEY AUTOINCREMENT` | |
+| `subject_id` | `TEXT` | `NOT NULL REFERENCES subjects(id) ON DELETE CASCADE` | |
+| `chapter_num` | `INTEGER` | `NOT NULL` | |
+| `question_num` | `INTEGER` | `NOT NULL` | |
+| `selected_json` | `TEXT` | `NOT NULL` | JSON array of selected 0-based indices |
+| `is_correct` | `INTEGER` | `CHECK(is_correct IN (0,1))` | |
+| `mode` | `TEXT` | `CHECK(mode IN ('practice','exam'))` | |
+| `created_at` | `TEXT` | `NOT NULL DEFAULT (datetime('now'))` | |
+
+## 2. Bilingual JSON Import Format (`it4593_ch2_6_bilingual_qbank.json`)
+- Value convention: `string` (shared for both VI and EN, e.g., pure math) or `[vi, en]`.
+- `ch`: map of `chapter_num` string → `[vi_title, en_title]`.
+- `items[]`:
+  - `id`: `"<chapter>.<question>"`
+  - `t`: `"s"` (single) or `"m"` (multi)
+  - `q`: question stem
+  - `o`: `{ "A": ..., "B": ..., "C": ..., "D": ... }`
+  - `a`: array of correct letter keys (e.g., `["B"]` or `["A","C"]`)
+  - `p`: optional preferred key if single-choice UI
+  - `e`: optional solution & rule
+  - `w`: optional why wrong options fail
+  - `n`: optional PDF typo / ambiguity note
+
+## 3. Static Bundle Format (`data/qbank.bundle.js`)
+```js
+window.QUIZ_DATA = {
+  generatedAt: "2026-12-22T01:00:00.000Z",
+  subjects: [
+    {
+      id: "ice",
+      name: { en: "ICE", vi: "Kỹ thuật truyền thông (ICE)" },
+      meta: { en: "...", vi: "..." },
+      unit: { en: "Ch", vi: "Chương" },
+      chapters: [{ id: 1, title: { en: "...", vi: "..." }, count: 18 }],
+      questions: [
+        {
+          id: 1,
+          ch: 1,
+          n: 1,
+          type: "single",
+          flag: null,
+          q: { en: "...", vi: "..." },
+          opts: [{ en: "...", vi: "..." }],
+          ans: [2],
+          exp: {
+            rule: { en: "...", vi: "..." },
+            wrong: { en: null, vi: null },
+            note: { en: null, vi: null }
+          }
+        }
+      ]
+    }
+  ]
+};
+```
