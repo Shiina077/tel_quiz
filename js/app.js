@@ -14,6 +14,7 @@ const I18N = {
     modeExam: "Exam (grade at end)",
     shuffleQ: "Shuffle questions",
     shuffleOpt: "Shuffle options",
+    kbdOpts: "Keyboard A–D",
     reset: "Reset",
     finish: "Finish & Grade",
     statProg: "Progress",
@@ -44,7 +45,7 @@ const I18N = {
     restartSet: "Restart Set",
     sourceApi: "SQLite API",
     sourceStatic: "Static Bundle",
-    footer: srcBadge => `Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Deduplicated &amp; verified for Semester 2026.1. ${srcBadge}`
+    footer: srcBadge => `Keyboard shortcuts: <b>A–D</b> Select option &middot; <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Deduplicated &amp; verified for Semester 2026.1. ${srcBadge}`
   },
   vi: {
     pageTitle: "Ôn tập cuối kỳ Học kỳ 2026.1",
@@ -59,6 +60,7 @@ const I18N = {
     modeExam: "Thi thử (chấm cuối bài)",
     shuffleQ: "Xáo trộn câu hỏi",
     shuffleOpt: "Xáo trộn đáp án",
+    kbdOpts: "Phím tắt A–D",
     reset: "Làm lại",
     finish: "Hoàn thành & Chấm điểm",
     statProg: "Tiến độ",
@@ -89,7 +91,7 @@ const I18N = {
     restartSet: "Bắt đầu lại bộ đề",
     sourceApi: "SQLite API",
     sourceStatic: "Gói dữ liệu tĩnh",
-    footer: srcBadge => `Phím tắt: <b>← / →</b> Câu trước / sau &middot; <b>Enter</b> Kiểm tra đáp án &middot; Đã lọc trùng &amp; xác minh đáp án cho Học kỳ 2026.1. ${srcBadge}`
+    footer: srcBadge => `Phím tắt: <b>A–D</b> Chọn đáp án &middot; <b>← / →</b> Câu trước / sau &middot; <b>Enter</b> Kiểm tra đáp án &middot; Đã lọc trùng &amp; xác minh đáp án cho Học kỳ 2026.1. ${srcBadge}`
   }
 };
 
@@ -147,10 +149,19 @@ function loadSavedProgress() {
 
 const savedProgress = loadSavedProgress();
 
+function loadSavedKbdOpts() {
+  try {
+    const v = localStorage.getItem("tel_quiz_kbd_opts");
+    return v === null ? true : v === "1";
+  } catch {
+    return true;
+  }
+}
 let SUBJECTS = [];
 
 const state = {
   lang: loadSavedLang(),
+  kbdOpts: loadSavedKbdOpts(),
   dataSource: "static", // "api" | "static"
   subject: "ice",
   filter: "all",        // "all" | "flagged" | ch id
@@ -230,6 +241,18 @@ function renderMath(el) {
   });
 }
 
+function resolveOptTokens(str, optOrder) {
+  if (!str || !str.includes("{{OPT:")) return str;
+  const origToDisp = {};
+  optOrder.forEach((origIdx, dispIdx) => {
+    origToDisp[origIdx] = LETTERS[dispIdx];
+  });
+  return str.replace(/\{\{OPT:(\d+)\}\}/g, (_, idx) => {
+    const n = Number(idx);
+    return origToDisp[n] || LETTERS[n] || "?";
+  });
+}
+
 function locText(obj) {
   if (obj == null) return "";
   if (typeof obj === "string") return obj;
@@ -266,6 +289,8 @@ function applyStaticI18n() {
   document.getElementById("lblModeExam").textContent = tr.modeExam;
   document.getElementById("lblShuffleQ").textContent = tr.shuffleQ;
   document.getElementById("lblShuffleOpt").textContent = tr.shuffleOpt;
+  document.getElementById("lblKbdOpts").textContent = tr.kbdOpts;
+  document.getElementById("kbdOpts").checked = state.kbdOpts;
   document.getElementById("btnReset").textContent = tr.reset;
   document.getElementById("btnFinish").textContent = tr.finish;
   document.getElementById("lblStatProg").textContent = tr.statProg;
@@ -377,6 +402,29 @@ function buildPills() {
   });
 }
 
+function optionPinTier(opt) {
+  const en = (opt && opt.en ? opt.en : "").trim().toLowerCase();
+  const vi = (opt && opt.vi ? opt.vi : "").trim().toLowerCase();
+  if (/^both of the above\b/.test(en) || /^both\s+\{\{opt:\d+\}\}\s+and\s+\{\{opt:\d+\}\}/.test(en) || /^cả hai (?:đáp|phương) án trên/.test(vi)) {
+    return 1;
+  }
+  if (/^all of the above\b/.test(en) || /^tất cả các (?:đáp|phương) án trên/.test(vi)) {
+    return 2;
+  }
+  if (/^none of the above\b/.test(en) || /^không có (?:đáp|phương) án nào/.test(vi)) {
+    return 3;
+  }
+  return 0;
+}
+
+function shuffleOptionOrder(q) {
+  const tiers = [[], [], [], []];
+  q.opts.forEach((opt, i) => {
+    tiers[optionPinTier(opt)].push(i);
+  });
+  return [...shuffle(tiers[0]), ...tiers[1], ...tiers[2], ...tiers[3]];
+}
+
 function buildDeck(customIndices = null, { resetProgress = false, preserveCur = false } = {}) {
   const qs = activeQuestions();
   let idxs;
@@ -395,7 +443,7 @@ function buildDeck(customIndices = null, { resetProgress = false, preserveCur = 
   if (state.shuffleQ) idxs = shuffle(idxs);
   state.deck = idxs.map(qIdx => {
     const base = qs[qIdx].opts.map((_, i) => i);
-    return { qIdx, optOrder: state.shuffleOpt ? shuffle(base) : base };
+    return { qIdx, optOrder: state.shuffleOpt ? shuffleOptionOrder(qs[qIdx]) : base };
   });
   if (resetProgress) {
     state.deck.forEach(item => {
@@ -481,10 +529,10 @@ function renderNav() {
   });
 }
 
-function renderExplanationHtml(q, right, ansLetters, tr) {
-  const rule = q.exp && q.exp.rule ? locText(q.exp.rule) : "";
-  const wrong = q.exp && q.exp.wrong ? locText(q.exp.wrong) : "";
-  const note = q.exp && q.exp.note ? locText(q.exp.note) : "";
+function renderExplanationHtml(q, right, ansLetters, optOrder, tr) {
+  const rule = q.exp && q.exp.rule ? resolveOptTokens(locText(q.exp.rule), optOrder) : "";
+  const wrong = q.exp && q.exp.wrong ? resolveOptTokens(locText(q.exp.wrong), optOrder) : "";
+  const note = q.exp && q.exp.note ? resolveOptTokens(locText(q.exp.note), optOrder) : "";
   const hasMultipleSections = [rule, wrong, note].filter(Boolean).length > 1;
 
   const sections = [];
@@ -553,7 +601,7 @@ function renderQuestion() {
     return `
       <button type="button" class="${cls}" data-orig="${origIdx}" ${locked ? "disabled" : ""}>
         <span class="opt-marker">${LETTERS[dispIdx]}</span>
-        <span class="opt-text">${escapeHtml(locText(q.opts[origIdx]))}</span>
+        <span class="opt-text">${escapeHtml(resolveOptTokens(locText(q.opts[origIdx]), item.optOrder))}</span>
       </button>`;
   }).join("");
 
@@ -563,7 +611,7 @@ function renderQuestion() {
     const ansLetters = item.optOrder
       .map((orig, disp) => q.ans.includes(orig) ? LETTERS[disp] : null)
       .filter(Boolean).join(", ");
-    expHtml = renderExplanationHtml(q, right, ansLetters, tr);
+    expHtml = renderExplanationHtml(q, right, ansLetters, item.optOrder, tr);
   }
 
   const canCheck = !locked && picked.size > 0 && state.mode === "practice";
@@ -726,21 +774,32 @@ async function initData() {
 
 function bindControls() {
   document.querySelectorAll('input[name="mode"]').forEach(r => {
-    r.onchange = () => { state.mode = r.value; render(); };
+    r.onchange = () => { state.mode = r.value; r.blur(); render(); };
   });
   document.getElementById("shuffleQ").onchange = e => {
     state.shuffleQ = e.target.checked;
+    e.target.blur();
     buildDeck(null, { preserveCur: false });
     render();
   };
   document.getElementById("shuffleOpt").onchange = e => {
     state.shuffleOpt = e.target.checked;
+    e.target.blur();
     const qs = activeQuestions();
     state.deck = state.deck.map(item => {
       const base = qs[item.qIdx].opts.map((_, i) => i);
-      return { qIdx: item.qIdx, optOrder: state.shuffleOpt ? shuffle(base) : base };
+      return { qIdx: item.qIdx, optOrder: state.shuffleOpt ? shuffleOptionOrder(qs[item.qIdx]) : base };
     });
     render();
+  };
+  document.getElementById("kbdOpts").onchange = e => {
+    state.kbdOpts = e.target.checked;
+    e.target.blur();
+    try {
+      localStorage.setItem("tel_quiz_kbd_opts", state.kbdOpts ? "1" : "0");
+    } catch {
+      // Ignore storage errors
+    }
   };
   document.getElementById("btnReset").onclick = () => { buildDeck(null, { resetProgress: true }); render(); };
   document.getElementById("btnFinish").onclick = () => {
@@ -755,18 +814,60 @@ function bindControls() {
 
   document.addEventListener("keydown", e => {
     if (state.finished || !state.deck.length) return;
-    if (e.key === "ArrowLeft" && state.cur > 0) { setCur(state.cur - 1); render(); }
-    else if (e.key === "ArrowRight" && state.cur < state.deck.length - 1) { setCur(state.cur + 1); render(); }
-    else if (e.key === "Enter" && state.mode === "practice") {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable)) {
+      if (tag === "textarea" || tag === "select" || (tag === "input" && e.target.type !== "radio" && e.target.type !== "checkbox")) {
+        return;
+      }
+    }
+    if (e.key === "ArrowLeft" && state.cur > 0) {
+      e.preventDefault();
+      setCur(state.cur - 1); render();
+      return;
+    }
+    if (e.key === "ArrowRight" && state.cur < state.deck.length - 1) {
+      e.preventDefault();
+      setCur(state.cur + 1); render();
+      return;
+    }
+    if (e.key === "Enter" && state.mode === "practice") {
       const k = keyOf(state.deck[state.cur]);
       const q = activeQuestions()[state.deck[state.cur].qIdx];
       if (!state.checked[k] && state.picks[k] && state.picks[k].size > 0) {
+        e.preventDefault();
         state.checked[k] = true;
         saveProgress();
         recordAttempt(q, state.picks[k], isCorrectKey(k, q), "practice");
         render();
       } else if (state.checked[k] && state.cur < state.deck.length - 1) {
+        e.preventDefault();
         setCur(state.cur + 1); render();
+      }
+      return;
+    }
+    if (state.kbdOpts && e.key.length === 1) {
+      const item = state.deck[state.cur];
+      const k = keyOf(item);
+      if (state.checked[k]) return;
+      const dispIdx = LETTERS.indexOf(e.key.toUpperCase());
+      if (dispIdx >= 0 && dispIdx < item.optOrder.length) {
+        e.preventDefault();
+        const q = activeQuestions()[item.qIdx];
+        if (!state.picks[k]) state.picks[k] = new Set();
+        const picked = state.picks[k];
+        const origIdx = item.optOrder[dispIdx];
+        if (q.type === "single") {
+          picked.clear();
+          picked.add(origIdx);
+        } else {
+          if (picked.has(origIdx)) picked.delete(origIdx);
+          else picked.add(origIdx);
+        }
+        saveProgress();
+        renderQuestion();
+        updateStats();
+        renderNav();
       }
     }
   });

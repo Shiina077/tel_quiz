@@ -20,7 +20,7 @@ function checkBalancedBraces(loc, expr, errors) {
   }
 }
 
-function checkTextField(loc, text, errors) {
+function checkTextField(loc, text, errors, maxOpts = 8) {
   if (typeof text !== "string" || !text.trim()) {
     errors.push(`EMPTY ${loc}`);
     return 0;
@@ -30,6 +30,17 @@ function checkTextField(loc, text, errors) {
   }
   if (text.includes("[MISSING_IN_PDF]")) {
     errors.push(`PLACEHOLDER ${loc}`);
+  }
+  // Validate {{OPT:idx}} dynamic option-letter tokens
+  const strippedOpt = text.replace(/\{\{OPT:(\d+)\}\}/g, (_, idxStr) => {
+    const idx = Number(idxStr);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= maxOpts) {
+      errors.push(`INVALID_OPT_TOKEN ${loc}: {{OPT:${idxStr}}} (maxOpts=${maxOpts})`);
+    }
+    return "";
+  });
+  if (strippedOpt.includes("{{OPT:")) {
+    errors.push(`MALFORMED_OPT_TOKEN ${loc}: ${text.slice(0, 100)}`);
   }
   // Check $$...$$ display math blocks first
   const ddMatches = text.match(/\$\$/g) || [];
@@ -116,12 +127,12 @@ function main() {
       if (!Array.isArray(q.opts) || q.opts.length < 2) {
         errors.push(`FEW_OPTS ${base}`);
       }
-      mathSpans += checkTextField(`${base}.q.en`, q.q.en, errors);
-      mathSpans += checkTextField(`${base}.q.vi`, q.q.vi, errors);
+      mathSpans += checkTextField(`${base}.q.en`, q.q.en, errors, q.opts.length);
+      mathSpans += checkTextField(`${base}.q.vi`, q.q.vi, errors, q.opts.length);
 
       q.opts.forEach((o, i) => {
-        mathSpans += checkTextField(`${base}.opts[${i}].en`, o.en, errors);
-        mathSpans += checkTextField(`${base}.opts[${i}].vi`, o.vi, errors);
+        mathSpans += checkTextField(`${base}.opts[${i}].en`, o.en, errors, q.opts.length);
+        mathSpans += checkTextField(`${base}.opts[${i}].vi`, o.vi, errors, q.opts.length);
       });
 
       const hasAnyEnExp = Boolean(q.exp.rule.en || q.exp.wrong.en || q.exp.note.en);
@@ -130,8 +141,8 @@ function main() {
       if (!hasAnyViExp) errors.push(`NO_EXP_VI ${base}`);
 
       for (const sec of ["rule", "wrong", "note"]) {
-        if (q.exp[sec].en != null) mathSpans += checkTextField(`${base}.exp.${sec}.en`, q.exp[sec].en, errors);
-        if (q.exp[sec].vi != null) mathSpans += checkTextField(`${base}.exp.${sec}.vi`, q.exp[sec].vi, errors);
+        if (q.exp[sec].en != null) mathSpans += checkTextField(`${base}.exp.${sec}.en`, q.exp[sec].en, errors, q.opts.length);
+        if (q.exp[sec].vi != null) mathSpans += checkTextField(`${base}.exp.${sec}.vi`, q.exp[sec].vi, errors, q.opts.length);
       }
     }
   }

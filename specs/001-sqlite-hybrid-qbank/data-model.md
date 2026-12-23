@@ -46,6 +46,8 @@
 | `is_correct` | `INTEGER` | `CHECK(is_correct IN (0,1))` | 1 if correct |
 | — | — | `UNIQUE(question_id, opt_index)` | |
 
+> Note: Prose option-letter references (outside math mode) use `{{OPT:<0-based-index>}}` tokens resolved dynamically against the shuffled `optOrder` in the frontend.
+
 ### `attempts`
 | Column | Type | Constraints | Notes |
 |---|---|---|---|

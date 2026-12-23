@@ -19,7 +19,8 @@ Refactor `tel_quiz` from monolithic inline JavaScript files (`questions.js`, `qu
 - **FR2**: Provide REST endpoints documented in `contracts/api.md` using built-in `node:http` and `node:sqlite`.
 - **FR3**: Export the full database to `data/qbank.bundle.js` (`window.QUIZ_DATA`) with one command (`npm run export`).
 - **FR4**: Frontend probes `GET /api/health` when loaded over `http:`/`https:` (800 ms timeout) and loads from the API when healthy, otherwise falls back cleanly to `window.QUIZ_DATA` and displays the active source (`SQLite API` vs `Static Bundle`) in the footer.
-- **FR5**: Preserve all existing UX: subject bar, chapter & flagged pills, Practice/Exam mode, Shuffle questions/options, Reset, Finish & Grade, Retry Missed, Summary breakdown, Keyboard shortcuts (`←`, `→`, `Enter`).
+- **FR5**: Preserve all existing UX: subject bar, chapter & flagged pills, Practice/Exam mode, Shuffle questions/options (with bottom-pinning of `"All/Both/None of the above"` options), toggleable `Keyboard A–D` option-selection shortcut (`localStorage` persisted), Reset, Finish & Grade, Retry Missed, Summary breakdown, Keyboard shortcuts (`←`, `→`, `Enter`, `A–H`).
+- **FR5b**: Store prose option-letter references (outside KaTeX math) as `{{OPT:idx}}` tokens resolved dynamically against the current `optOrder` so explanations and cross-referencing options stay accurate when options are shuffled.
 - **FR6**: Separate frontend into `index.html`, `css/style.css`, and `js/app.js`.
 - **FR7**: Treat `t: "s"` items with multiple correct keys in `a` (`2.8`, `4.8`, `5.9`) as `multi` so every valid key can be selected, and record the preferred single-choice option `p` in `exp_note`.
 - **FR8**: Validate all database rows and static bundle parity via `scripts/validate.js`.
