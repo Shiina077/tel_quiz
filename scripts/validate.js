@@ -1,6 +1,7 @@
 const fs = require("node:fs");
+const path = require("node:path");
 const vm = require("node:vm");
-const { DB_PATH, BUNDLE_PATH, openDatabase, buildExportPayload } = require("../db/helpers");
+const { ROOT_DIR, DB_PATH, BUNDLE_PATH, openDatabase, buildExportPayload } = require("../db/helpers");
 
 const ctrlRe = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
 
@@ -143,6 +144,35 @@ function main() {
       for (const sec of ["rule", "wrong", "note"]) {
         if (q.exp[sec].en != null) mathSpans += checkTextField(`${base}.exp.${sec}.en`, q.exp[sec].en, errors, q.opts.length);
         if (q.exp[sec].vi != null) mathSpans += checkTextField(`${base}.exp.${sec}.vi`, q.exp[sec].vi, errors, q.opts.length);
+      }
+    }
+  }
+
+  // 2b. Validate cheat sheet formulas and ensure no raw LaTeX outside $...$
+  const csPath = path.join(ROOT_DIR, "data", "cheatsheet.js");
+  if (fs.existsSync(csPath)) {
+    const csCode = fs.readFileSync(csPath, "utf8");
+    const csSandbox = { window: {} };
+    vm.runInNewContext(csCode, csSandbox);
+    const cards = csSandbox.window.CHEATSHEET_ICE;
+    if (!Array.isArray(cards) || cards.length === 0) {
+      errors.push("CHEATSHEET_INVALID_STRUCTURE");
+    } else {
+      for (const card of cards) {
+        const cbase = `CS:${card.id}`;
+        mathSpans += checkTextField(`${cbase}.formula`, card.formula, errors, 8);
+        for (const field of ["title", "memoryHook"]) {
+          for (const lang of ["en", "vi"]) {
+            const val = card[field] && card[field][lang];
+            mathSpans += checkTextField(`${cbase}.${field}.${lang}`, val, errors, 8);
+            if (typeof val === "string") {
+              const stripped = val.replace(/\$\$[\s\S]*?\$\$/g, "").replace(/\$[^$]*?\$/g, "");
+              if (/[_^{}\\]/.test(stripped)) {
+                errors.push(`RAW_MATH_IN_PROSE ${cbase}.${field}.${lang}: ${stripped.slice(0, 100)}`);
+              }
+            }
+          }
+        }
       }
     }
   }

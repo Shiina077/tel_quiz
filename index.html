@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,52 +16,118 @@
         <h1 id="headerTitle">Final Review Semester 2026.1</h1>
         <div class="subtitle" id="headerSubtitle">Loading question banks...</div>
       </div>
-      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="vi">VI</button>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" title="Toggle Dark Mode (T)" aria-label="Toggle dark mode">🌙</button>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="subject-bar" id="subjectBar" aria-label="Subject switcher"></section>
-    <section class="controls">
-      <div class="filter-row" id="chapterPills"></div>
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <label><input type="radio" name="mode" value="practice" checked /> <span id="lblModePractice">Practice (instant check)</span></label>
-          <label><input type="radio" name="mode" value="exam" /> <span id="lblModeExam">Exam (grade at end)</span></label>
-          <label><input type="checkbox" id="shuffleQ" /> <span id="lblShuffleQ">Shuffle questions</span></label>
-          <label><input type="checkbox" id="shuffleOpt" /> <span id="lblShuffleOpt">Shuffle options</span></label>
-          <label><input type="checkbox" id="kbdOpts" checked /> <span id="lblKbdOpts">Keyboard A–D</span></label>
+  <div class="workspace" id="workspace">
+    <main class="container main-col">
+      <section class="subject-bar" id="subjectBar" aria-label="Subject switcher"></section>
+
+      <!-- Active Mock Exam Status Bar -->
+      <section class="mock-bar hidden" id="mockBar" aria-label="Mock exam status">
+        <div class="mock-bar-left">
+          <span class="mock-badge" id="mockBarTitle">⏱ Mock Exam</span>
+          <span class="mock-timer" id="mockTimer">35:00</span>
+          <span class="mock-meta" id="mockMeta">0 / 30 answered · 0 flagged</span>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-sm" id="btnReset">Reset</button>
-          <button class="btn btn-sm btn-primary" id="btnFinish">Finish &amp; Grade</button>
+        <div class="mock-bar-right">
+          <button type="button" class="btn btn-sm" id="btnMockExit">Exit Mock</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnMockSubmit">Submit Mock</button>
         </div>
+      </section>
+
+      <div class="mock-notice hidden" id="mockNotice"></div>
+
+      <section class="controls" id="controlsSection">
+        <div class="filter-row" id="chapterPills"></div>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <label><input type="radio" name="mode" value="practice" checked /> <span id="lblModePractice">Practice (instant check)</span></label>
+            <label><input type="radio" name="mode" value="exam" /> <span id="lblModeExam">Exam (grade at end)</span></label>
+            <label><input type="checkbox" id="shuffleQ" /> <span id="lblShuffleQ">Shuffle questions</span></label>
+            <label><input type="checkbox" id="shuffleOpt" /> <span id="lblShuffleOpt">Shuffle options</span></label>
+            <label><input type="checkbox" id="kbdOpts" checked /> <span id="lblKbdOpts">Keyboard A–D / 1–4</span></label>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn btn-sm" id="btnToggleSheet" title="Formula Cheat Sheet (M)">📘 <span id="lblSheetBtn">Formula Sheet</span></button>
+            <button type="button" class="btn btn-sm btn-mock" id="btnMockSetup">⏱ <span id="lblMockBtn">Timed Mock</span></button>
+            <button type="button" class="btn btn-sm" id="btnReset">Reset</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnFinish">Finish &amp; Grade</button>
+          </div>
+        </div>
+
+        <!-- Inline Mock Exam Setup Panel -->
+        <div class="mock-setup hidden" id="mockSetupPanel">
+          <div class="mock-setup-header">
+            <strong id="lblMockSetupTitle">Timed Mock Exam (Non-Repeating)</strong>
+            <span class="mock-pool-info" id="mockPoolInfo">Unseen pool: 0 / 0 remaining</span>
+          </div>
+          <div class="mock-presets" id="mockPresets">
+            <button type="button" class="pill" data-q="20" data-m="20">20 Qs · 20 min</button>
+            <button type="button" class="pill active" data-q="30" data-m="35">30 Qs · 35 min</button>
+            <button type="button" class="pill" data-q="40" data-m="45">40 Qs · 45 min</button>
+            <div class="mock-custom">
+              <label><span id="lblMockCustomQ">Qs</span> <input type="number" id="mockCustomQ" min="5" max="100" value="30" /></label>
+              <label><span id="lblMockCustomM">Min</span> <input type="number" id="mockCustomM" min="1" max="180" value="35" /></label>
+            </div>
+          </div>
+          <div class="mock-setup-actions">
+            <button type="button" class="btn btn-sm" id="btnResetMockPool">Reset Used Pool</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm" id="btnMockCancel">Cancel</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnStartMock">Start Mock Exam</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-bar">
+        <div class="stat"><div class="stat-label" id="lblStatProg">Progress</div><div class="stat-val" id="statProg">0 / 0</div></div>
+        <div class="stat"><div class="stat-label" id="lblStatOk">Correct</div><div class="stat-val" id="statOk" style="color:var(--ok);">0</div></div>
+        <div class="stat"><div class="stat-label" id="lblStatBad">Incorrect</div><div class="stat-val" id="statBad" style="color:var(--bad);">0</div></div>
+        <div class="stat"><div class="stat-label" id="lblStatAcc">Accuracy</div><div class="stat-val" id="statAcc">–</div></div>
+      </section>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <section class="card" id="quizCard"></section>
+      <section class="card summary hidden" id="summaryCard"></section>
+
+      <div class="nav-grid" id="navGrid" title="Click any question number to jump"></div>
+    </main>
+
+    <!-- Right-side Lecture Formula Cheat Sheet -->
+    <aside class="cheatsheet-panel hidden" id="cheatsheetPanel" aria-label="Lecture formula cheat sheet">
+      <div class="cs-header">
+        <div>
+          <div class="cs-title" id="csTitle">Formula Cheat Sheet</div>
+          <div class="cs-sub" id="csSub">IT4593E Lecture Notes (Ch 1–11)</div>
+        </div>
+        <button type="button" class="cs-close" id="btnCloseSheet" aria-label="Close cheat sheet">✕</button>
       </div>
-    </section>
+      <div class="cs-search-wrap">
+        <input type="search" id="csSearch" class="cs-search" placeholder="Search formulas (Nyquist, Voronoi, RRC...)" autocomplete="off" />
+        <button type="button" class="cs-clear hidden" id="csClear" aria-label="Clear search">✕</button>
+      </div>
+      <div class="cs-body" id="csBody"></div>
+    </aside>
+  </div>
 
-    <section class="stats-bar">
-      <div class="stat"><div class="stat-label" id="lblStatProg">Progress</div><div class="stat-val" id="statProg">0 / 0</div></div>
-      <div class="stat"><div class="stat-label" id="lblStatOk">Correct</div><div class="stat-val" id="statOk" style="color:var(--ok);">0</div></div>
-      <div class="stat"><div class="stat-label" id="lblStatBad">Incorrect</div><div class="stat-val" id="statBad" style="color:var(--bad);">0</div></div>
-      <div class="stat"><div class="stat-label" id="lblStatAcc">Accuracy</div><div class="stat-val" id="statAcc">–</div></div>
-    </section>
-
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-
-    <section class="card" id="quizCard"></section>
-    <section class="card summary hidden" id="summaryCard"></section>
-
-    <div class="nav-grid" id="navGrid" title="Click any question number to jump"></div>
-  </main>
+  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
 
   <footer id="footerText">
     Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Semester 2026.1.
   </footer>
 
   <script src="data/qbank.bundle.js"></script>
+  <script src="data/cheatsheet.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
