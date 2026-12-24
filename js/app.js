@@ -26,7 +26,6 @@ const I18N = {
     qOf: (cur, total) => `Question ${cur} of ${total}`,
     single: "Single Choice",
     multi: "Multiple Select",
-    flagTypo: "Exam Note / Typo",
     bookmarkBtn: "Bookmark",
     bookmarkedBtn: "Bookmarked",
     reviewFlagBtn: "Flag for Review",
@@ -36,7 +35,6 @@ const I18N = {
     answerLabel: "Answer",
     expRuleLabel: "Solution & Rule",
     expWrongLabel: "Why other options fail",
-    expNoteLabel: "Exam / PDF Note",
     prev: "← Previous",
     next: "Next →",
     checkAnswer: "Check Answer",
@@ -62,9 +60,7 @@ const I18N = {
     mockSubmit: "Submit Mock",
     mockRolloverNotice: "Remaining unseen pool exhausted — started a new cycle without repeating any question from the previous mock test.",
     mockEmptyPoolNotice: "Mock pool reset to full question bank.",
-    sourceApi: "SQLite API",
-    sourceStatic: "Static Bundle",
-    footer: srcBadge => `Shortcuts: <b>← / →</b> Nav &middot; <b>Enter</b> Check &middot; <b>R</b> Bookmark/Flag &middot; <b>T</b> Dark mode ${srcBadge}`
+    footer: "Shortcuts: <b>← / →</b> Nav &middot; <b>Enter</b> Check &middot; <b>R</b> Bookmark/Flag &middot; <b>T</b> Dark mode"
   },
   vi: {
     pageTitle: "Ôn tập cuối kỳ Học kỳ 2026.1",
@@ -91,7 +87,6 @@ const I18N = {
     qOf: (cur, total) => `Câu ${cur} / ${total}`,
     single: "Chọn 1 đáp án",
     multi: "Chọn nhiều đáp án",
-    flagTypo: "Ghi chú đề / Lỗi đánh máy",
     bookmarkBtn: "Đánh dấu",
     bookmarkedBtn: "Đã đánh dấu",
     reviewFlagBtn: "Cờ xem lại",
@@ -101,7 +96,6 @@ const I18N = {
     answerLabel: "Đáp án",
     expRuleLabel: "Giải thích & Quy tắc",
     expWrongLabel: "Vì sao các đáp án khác sai",
-    expNoteLabel: "Ghi chú đề thi / PDF",
     prev: "← Câu trước",
     next: "Câu sau →",
     checkAnswer: "Kiểm tra đáp án",
@@ -127,9 +121,7 @@ const I18N = {
     mockSubmit: "Nộp bài",
     mockRolloverNotice: "Kho câu chưa thi đã hết — đã bắt đầu chu kỳ mới và đảm bảo không lặp lại bất kỳ câu nào của đề thi trước.",
     mockEmptyPoolNotice: "Đã đặt lại kho câu thi thử về toàn bộ ngân hàng câu hỏi.",
-    sourceApi: "SQLite API",
-    sourceStatic: "Gói dữ liệu tĩnh",
-    footer: srcBadge => `Phím tắt: <b>← / →</b> Chuyển &middot; <b>Enter</b> Kiểm tra &middot; <b>R</b> Đánh dấu/Cờ &middot; <b>T</b> Nền tối ${srcBadge}`
+    footer: "Phím tắt: <b>← / →</b> Chuyển &middot; <b>Enter</b> Kiểm tra &middot; <b>R</b> Đánh dấu/Cờ &middot; <b>T</b> Nền tối"
   }
 };
 
@@ -435,9 +427,7 @@ function applyStaticI18n() {
   document.getElementById("btnMockExit").textContent = tr.mockExit;
   document.getElementById("btnMockSubmit").textContent = tr.mockSubmit;
   elNav.title = tr.navTitle;
-  const srcLabel = state.dataSource === "api" ? tr.sourceApi : tr.sourceStatic;
-  const srcBadge = `<span class="data-source-pill ${state.dataSource === "api" ? "api" : ""}">${escapeHtml(srcLabel)}</span>`;
-  document.getElementById("footerText").innerHTML = tr.footer(srcBadge);
+  document.getElementById("footerText").innerHTML = tr.footer;
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lang === state.lang);
   });
@@ -904,8 +894,7 @@ function renderNav() {
 function renderExplanationHtml(q, right, ansLetters, optOrder, tr) {
   const rule = q.exp && q.exp.rule ? resolveOptTokens(locText(q.exp.rule), optOrder) : "";
   const wrong = q.exp && q.exp.wrong ? resolveOptTokens(locText(q.exp.wrong), optOrder) : "";
-  const note = q.exp && q.exp.note ? resolveOptTokens(locText(q.exp.note), optOrder) : "";
-  const hasMultipleSections = [rule, wrong, note].filter(Boolean).length > 1;
+  const hasMultipleSections = Boolean(rule && wrong);
 
   const sections = [];
   if (rule) {
@@ -920,13 +909,6 @@ function renderExplanationHtml(q, right, ansLetters, optOrder, tr) {
       <div class="exp-section exp-wrong">
         <div class="exp-label">${escapeHtml(tr.expWrongLabel)}</div>
         <div class="exp-body">${escapeHtml(wrong)}</div>
-      </div>`);
-  }
-  if (note) {
-    sections.push(`
-      <div class="exp-section exp-note">
-        <div class="exp-label">${escapeHtml(tr.expNoteLabel)}</div>
-        <div class="exp-body">${escapeHtml(note)}</div>
       </div>`);
   }
 
@@ -970,10 +952,6 @@ function renderQuestion() {
   const isSingle = q.type === "single";
   const isMarked = state.mock.active ? state.mock.flags.has(k) : state.bookmarks.has(k);
 
-  const flagBadge = q.flag === "typo"
-    ? `<span class="badge badge-typo">${escapeHtml(tr.flagTypo)}</span>`
-    : "";
-
   const optsHtml = item.optOrder.map((origIdx, dispIdx) => {
     const isSel = picked.has(origIdx);
     const isAns = q.ans.includes(origIdx);
@@ -1013,7 +991,6 @@ function renderQuestion() {
         <span class="q-num">${escapeHtml(tr.qOf(state.cur + 1, state.deck.length))}</span>
         <span class="badge badge-info">${escapeHtml(unit)} ${q.ch} · Q${q.n}</span>
         <span class="badge ${isSingle ? "badge-info" : "badge-multi"}">${escapeHtml(isSingle ? tr.single : tr.multi)}</span>
-        ${flagBadge}
       </div>
       <div class="q-meta-right">
         <button type="button" class="btn btn-icon ${isMarked ? (state.mock.active ? "active" : "bookmarked") : ""}" id="btnMark" title="R">⚑ ${escapeHtml(markLabel)}</button>

@@ -200,8 +200,6 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; color: #ffffff; }
 .badge-info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
 .badge-multi { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
 [data-theme="dark"] .badge-multi { background: #2e1b46; color: #d8b4fe; border-color: #6b21a8; }
-.badge-corrected { background: var(--bad-bg); color: var(--bad); border: 1px solid rgba(220, 38, 38, 0.35); }
-.badge-typo { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(180, 83, 9, 0.35); }
 
 .subject-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px auto 0; }
 .subject-btn {
@@ -385,11 +383,6 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; color: #ffffff; }
   background: var(--exp-wrong-bg);
   border-left: 3px solid rgba(100, 116, 139, 0.45);
 }
-.exp-note {
-  padding: 8px 10px; border-radius: 6px;
-  background: var(--warn-bg); color: var(--exp-note-text);
-  border: 1px solid rgba(180, 83, 9, 0.3);
-}
 
 .katex { font-size: 1.05em; font-weight: 400; }
 .katex-display { white-space: normal; margin: 0.5em 0; overflow-x: auto; overflow-y: hidden; }
@@ -438,9 +431,3 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; color: #ffffff; }
 .hidden { display: none !important; }
 
 footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 16px 16px 32px; }
-.data-source-pill {
-  display: inline-block; margin-left: 6px; padding: 1px 8px;
-  border-radius: 999px; font-size: 0.72rem; font-weight: 600;
-  border: 1px solid var(--border); background: var(--panel); color: var(--muted);
-}
-.data-source-pill.api { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
