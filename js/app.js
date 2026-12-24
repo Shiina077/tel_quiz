@@ -26,7 +26,6 @@ const I18N = {
     qOf: (cur, total) => `Question ${cur} of ${total}`,
     single: "Single Choice",
     multi: "Multiple Select",
-    flagCorrected: "Corrected vs PDF",
     flagTypo: "Exam Note / Typo",
     bookmarkBtn: "Bookmark",
     bookmarkedBtn: "Bookmarked",
@@ -92,7 +91,6 @@ const I18N = {
     qOf: (cur, total) => `Câu ${cur} / ${total}`,
     single: "Chọn 1 đáp án",
     multi: "Chọn nhiều đáp án",
-    flagCorrected: "Đính chính so với PDF",
     flagTypo: "Ghi chú đề / Lỗi đánh máy",
     bookmarkBtn: "Đánh dấu",
     bookmarkedBtn: "Đã đánh dấu",
@@ -972,11 +970,9 @@ function renderQuestion() {
   const isSingle = q.type === "single";
   const isMarked = state.mock.active ? state.mock.flags.has(k) : state.bookmarks.has(k);
 
-  const flagBadge = q.flag === "corrected"
-    ? `<span class="badge badge-corrected">${escapeHtml(tr.flagCorrected)}</span>`
-    : q.flag === "typo"
-      ? `<span class="badge badge-typo">${escapeHtml(tr.flagTypo)}</span>`
-      : "";
+  const flagBadge = q.flag === "typo"
+    ? `<span class="badge badge-typo">${escapeHtml(tr.flagTypo)}</span>`
+    : "";
 
   const optsHtml = item.optOrder.map((origIdx, dispIdx) => {
     const isSel = picked.has(origIdx);
