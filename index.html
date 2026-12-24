@@ -17,7 +17,24 @@
         <div class="subtitle" id="headerSubtitle">Loading question banks...</div>
       </div>
       <div class="header-actions">
-        <button type="button" class="theme-btn" id="themeToggle" title="Toggle Dark Mode (T)" aria-label="Toggle dark mode">🌙</button>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" title="Toggle Dark Mode (T)" aria-label="Toggle dark mode">
+          <span class="theme-knob" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.2" />
+              <line x1="12" y1="2.8" x2="12" y2="5.1" />
+              <line x1="12" y1="18.9" x2="12" y2="21.2" />
+              <line x1="2.8" y1="12" x2="5.1" y2="12" />
+              <line x1="18.9" y1="12" x2="21.2" y2="12" />
+              <line x1="5.5" y1="5.5" x2="7.1" y2="7.1" />
+              <line x1="16.9" y1="16.9" x2="18.5" y2="18.5" />
+              <line x1="18.5" y1="5.5" x2="16.9" y2="7.1" />
+              <line x1="7.1" y1="16.9" x2="5.5" y2="18.5" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.2 14.9A8.5 8.5 0 0 1 9.1 3.8a.6.6 0 0 0-.77-.72 9.5 9.5 0 1 0 12.59 12.59.6.6 0 0 0-.72-.77Z" />
+            </svg>
+          </span>
+        </button>
         <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="vi">VI</button>
@@ -53,10 +70,8 @@
             <label><input type="radio" name="mode" value="exam" /> <span id="lblModeExam">Exam (grade at end)</span></label>
             <label><input type="checkbox" id="shuffleQ" /> <span id="lblShuffleQ">Shuffle questions</span></label>
             <label><input type="checkbox" id="shuffleOpt" /> <span id="lblShuffleOpt">Shuffle options</span></label>
-            <label><input type="checkbox" id="kbdOpts" checked /> <span id="lblKbdOpts">Keyboard A–D / 1–4</span></label>
           </div>
           <div class="toolbar-right">
-            <button type="button" class="btn btn-sm" id="btnToggleSheet" title="Formula Cheat Sheet (M)">📘 <span id="lblSheetBtn">Formula Sheet</span></button>
             <button type="button" class="btn btn-sm btn-mock" id="btnMockSetup">⏱ <span id="lblMockBtn">Timed Mock</span></button>
             <button type="button" class="btn btn-sm" id="btnReset">Reset</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnFinish">Finish &amp; Grade</button>
@@ -102,32 +117,13 @@
 
       <div class="nav-grid" id="navGrid" title="Click any question number to jump"></div>
     </main>
-
-    <!-- Right-side Lecture Formula Cheat Sheet -->
-    <aside class="cheatsheet-panel hidden" id="cheatsheetPanel" aria-label="Lecture formula cheat sheet">
-      <div class="cs-header">
-        <div>
-          <div class="cs-title" id="csTitle">Formula Cheat Sheet</div>
-          <div class="cs-sub" id="csSub">IT4593E Lecture Notes (Ch 1–11)</div>
-        </div>
-        <button type="button" class="cs-close" id="btnCloseSheet" aria-label="Close cheat sheet">✕</button>
-      </div>
-      <div class="cs-search-wrap">
-        <input type="search" id="csSearch" class="cs-search" placeholder="Search formulas (Nyquist, Voronoi, RRC...)" autocomplete="off" />
-        <button type="button" class="cs-clear hidden" id="csClear" aria-label="Clear search">✕</button>
-      </div>
-      <div class="cs-body" id="csBody"></div>
-    </aside>
   </div>
-
-  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
 
   <footer id="footerText">
     Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Semester 2026.1.
   </footer>
 
   <script src="data/qbank.bundle.js"></script>
-  <script src="data/cheatsheet.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

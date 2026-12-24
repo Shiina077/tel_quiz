@@ -4,19 +4,16 @@ const I18N = {
   en: {
     pageTitle: "Final Review Semester 2026.1",
     headerTitle: "Final Review Semester 2026.1",
-    subtitle: (name, total, flagged) => `${name} — ${total} unique verified questions (${flagged} flagged corrections/notes)`,
+    subtitle: (name, total) => `${name} — ${total} unique verified questions`,
     subjectAria: "Subject switcher",
     langAria: "Language switcher",
     qCount: n => `${n} Qs`,
     all: n => `All (${n})`,
-    flagged: n => `★ Corrections & Notes (${n})`,
     bookmarked: n => `⚑ Bookmarked (${n})`,
     modePractice: "Practice (instant check)",
     modeExam: "Exam (grade at end)",
     shuffleQ: "Shuffle questions",
     shuffleOpt: "Shuffle options",
-    kbdOpts: "Keyboard A–D / 1–4",
-    sheetBtn: "Formula Sheet",
     mockBtn: "Timed Mock",
     reset: "Reset",
     finish: "Finish & Grade",
@@ -31,8 +28,6 @@ const I18N = {
     multi: "Multiple Select",
     flagCorrected: "Corrected vs PDF",
     flagTypo: "Exam Note / Typo",
-    hintBtn: "Hint",
-    hintTitle: "Quick Formula Hint (no spoilers)",
     bookmarkBtn: "Bookmark",
     bookmarkedBtn: "Bookmarked",
     reviewFlagBtn: "Flag for Review",
@@ -68,34 +63,23 @@ const I18N = {
     mockSubmit: "Submit Mock",
     mockRolloverNotice: "Remaining unseen pool exhausted — started a new cycle without repeating any question from the previous mock test.",
     mockEmptyPoolNotice: "Mock pool reset to full question bank.",
-    csTitle: "Formula Cheat Sheet",
-    csSub: "IT4593E Lecture Notes (Ch 1–11)",
-    csSearchPlaceholder: "Search formulas (Nyquist, Voronoi, RRC...)",
-    csLockedTitle: "Cheat Sheet Locked",
-    csLockedMsg: "Answer & check this question to auto-jump to its related lecture formulas — or type in the search box above anytime.",
-    csCnNotice: "Lecture-note formula cards currently cover ICE (IT4593E Ch 1–11). You can still search ICE formulas above.",
-    csRelatedBadge: "Related",
-    csNoResults: "No matching formulas found.",
     sourceApi: "SQLite API",
     sourceStatic: "Static Bundle",
-    footer: srcBadge => `Shortcuts: <b>A–D / 1–4</b> Select &middot; <b>← / →</b> Nav &middot; <b>Enter</b> Check &middot; <b>H</b> Hint &middot; <b>R</b> Bookmark/Flag &middot; <b>M</b> Sheet &middot; <b>/</b> Search &middot; <b>T</b> Dark mode ${srcBadge}`
+    footer: srcBadge => `Shortcuts: <b>← / →</b> Nav &middot; <b>Enter</b> Check &middot; <b>R</b> Bookmark/Flag &middot; <b>T</b> Dark mode ${srcBadge}`
   },
   vi: {
     pageTitle: "Ôn tập cuối kỳ Học kỳ 2026.1",
     headerTitle: "Ôn tập cuối kỳ Học kỳ 2026.1",
-    subtitle: (name, total, flagged) => `${name} — ${total} câu hỏi đã xác minh (${flagged} câu có đính chính/ghi chú)`,
+    subtitle: (name, total) => `${name} — ${total} câu hỏi đã xác minh`,
     subjectAria: "Chọn môn học",
     langAria: "Chuyển đổi ngôn ngữ",
     qCount: n => `${n} câu`,
     all: n => `Tất cả (${n})`,
-    flagged: n => `★ Đính chính & Ghi chú (${n})`,
     bookmarked: n => `⚑ Đã đánh dấu (${n})`,
     modePractice: "Luyện tập (kiểm tra ngay)",
     modeExam: "Thi thử (chấm cuối bài)",
     shuffleQ: "Xáo trộn câu hỏi",
     shuffleOpt: "Xáo trộn đáp án",
-    kbdOpts: "Phím tắt A–D / 1–4",
-    sheetBtn: "Bảng công thức",
     mockBtn: "Thi bấm giờ",
     reset: "Làm lại",
     finish: "Hoàn thành & Chấm điểm",
@@ -110,8 +94,6 @@ const I18N = {
     multi: "Chọn nhiều đáp án",
     flagCorrected: "Đính chính so với PDF",
     flagTypo: "Ghi chú đề / Lỗi đánh máy",
-    hintBtn: "Gợi ý",
-    hintTitle: "Gợi ý công thức nhanh (không lộ đáp án)",
     bookmarkBtn: "Đánh dấu",
     bookmarkedBtn: "Đã đánh dấu",
     reviewFlagBtn: "Cờ xem lại",
@@ -147,17 +129,9 @@ const I18N = {
     mockSubmit: "Nộp bài",
     mockRolloverNotice: "Kho câu chưa thi đã hết — đã bắt đầu chu kỳ mới và đảm bảo không lặp lại bất kỳ câu nào của đề thi trước.",
     mockEmptyPoolNotice: "Đã đặt lại kho câu thi thử về toàn bộ ngân hàng câu hỏi.",
-    csTitle: "Bảng công thức bài giảng",
-    csSub: "Bài giảng IT4593E (Chương 1–11)",
-    csSearchPlaceholder: "Tìm công thức (Nyquist, Voronoi, RRC...)",
-    csLockedTitle: "Bảng công thức đang ẩn",
-    csLockedMsg: "Hãy trả lời & kiểm tra câu này để tự nhảy tới công thức liên quan — hoặc gõ vào ô tìm kiếm phía trên bất cứ lúc nào.",
-    csCnNotice: "Thẻ công thức bài giảng hiện dành cho ICE (IT4593E Chương 1–11). Bạn vẫn có thể tìm công thức ICE ở ô trên.",
-    csRelatedBadge: "Liên quan",
-    csNoResults: "Không tìm thấy công thức phù hợp.",
     sourceApi: "SQLite API",
     sourceStatic: "Gói dữ liệu tĩnh",
-    footer: srcBadge => `Phím tắt: <b>A–D / 1–4</b> Chọn &middot; <b>← / →</b> Chuyển &middot; <b>Enter</b> Kiểm tra &middot; <b>H</b> Gợi ý &middot; <b>R</b> Đánh dấu/Cờ &middot; <b>M</b> Công thức &middot; <b>/</b> Tìm &middot; <b>T</b> Nền tối ${srcBadge}`
+    footer: srcBadge => `Phím tắt: <b>← / →</b> Chuyển &middot; <b>Enter</b> Kiểm tra &middot; <b>R</b> Đánh dấu/Cờ &middot; <b>T</b> Nền tối ${srcBadge}`
   }
 };
 
@@ -165,17 +139,6 @@ const PROGRESS_STORAGE_KEY = "tel_quiz_progress_v1";
 const BOOKMARKS_STORAGE_KEY = "tel_quiz_bookmarks_v1";
 const MOCK_POOL_STORAGE_KEY = "tel_quiz_mock_pool_v1";
 const THEME_STORAGE_KEY = "tel_quiz_theme";
-const SHEET_STORAGE_KEY = "tel_quiz_sheet_open";
-const KBD_OPTS_STORAGE_KEY = "tel_quiz_kbd_opts";
-
-function loadBool(key, defaultVal) {
-  try {
-    const v = localStorage.getItem(key);
-    return v === null ? defaultVal : v === "1";
-  } catch {
-    return defaultVal;
-  }
-}
 
 function loadSavedLang() {
   try {
@@ -249,7 +212,7 @@ function loadSavedProgress() {
     const lastFilter = {};
     if (parsed.lastFilter && typeof parsed.lastFilter === "object") {
       for (const [k, v] of Object.entries(parsed.lastFilter)) {
-        if (v === "all" || v === "flagged" || v === "bookmarked" || (typeof v === "number" && Number.isInteger(v))) {
+        if (v === "all" || v === "bookmarked" || (typeof v === "number" && Number.isInteger(v))) {
           lastFilter[k] = v;
         }
       }
@@ -267,13 +230,9 @@ let SUBJECTS = [];
 const state = {
   lang: loadSavedLang(),
   theme: loadSavedTheme(),
-  kbdOpts: loadBool(KBD_OPTS_STORAGE_KEY, true),
-  sheetOpen: loadBool(SHEET_STORAGE_KEY, false),
-  csQuery: "",
-  showHint: false,
   dataSource: "static",
   subject: "ice",
-  filter: "all",        // "all" | "flagged" | "bookmarked" | ch id
+  filter: "all",        // "all" | "bookmarked" | ch id
   mode: "practice",     // "practice" | "exam"
   shuffleQ: false,
   shuffleOpt: false,
@@ -311,11 +270,6 @@ const elControls = document.getElementById("controlsSection");
 const elMockBar = document.getElementById("mockBar");
 const elMockNotice = document.getElementById("mockNotice");
 const elMockSetup = document.getElementById("mockSetupPanel");
-const elSheet = document.getElementById("cheatsheetPanel");
-const elSheetBody = document.getElementById("csBody");
-const elCsSearch = document.getElementById("csSearch");
-const elCsClear = document.getElementById("csClear");
-const elBackdrop = document.getElementById("sheetBackdrop");
 
 function t() {
   return I18N[state.lang] || I18N.en;
@@ -427,7 +381,6 @@ function saveMockPool() {
 function setCur(nextCur) {
   const max = Math.max(0, state.deck.length - 1);
   state.cur = Math.min(Math.max(0, nextCur), max);
-  state.showHint = false;
   if (!state.isCustomDeck && !state.mock.active) {
     state.positions[viewKey()] = state.cur;
   }
@@ -437,28 +390,13 @@ function setCur(nextCur) {
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   const btn = document.getElementById("themeToggle");
-  if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+  if (btn) btn.setAttribute("aria-checked", state.theme === "dark" ? "true" : "false");
 }
 
 function toggleTheme() {
   state.theme = state.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem(THEME_STORAGE_KEY, state.theme); } catch {}
   applyTheme();
-}
-
-function applySheetState() {
-  document.body.classList.toggle("sheet-open", state.sheetOpen);
-  elSheet.classList.toggle("hidden", !state.sheetOpen);
-  elBackdrop.classList.toggle("hidden", !state.sheetOpen);
-  const btn = document.getElementById("btnToggleSheet");
-  if (btn) btn.classList.toggle("btn-sheet-active", state.sheetOpen);
-}
-
-function setSheetOpen(open) {
-  state.sheetOpen = Boolean(open);
-  try { localStorage.setItem(SHEET_STORAGE_KEY, state.sheetOpen ? "1" : "0"); } catch {}
-  applySheetState();
-  if (state.sheetOpen) renderCheatSheet(true);
 }
 
 function showNotice(msg) {
@@ -482,9 +420,6 @@ function applyStaticI18n() {
   document.getElementById("lblModeExam").textContent = tr.modeExam;
   document.getElementById("lblShuffleQ").textContent = tr.shuffleQ;
   document.getElementById("lblShuffleOpt").textContent = tr.shuffleOpt;
-  document.getElementById("lblKbdOpts").textContent = tr.kbdOpts;
-  document.getElementById("kbdOpts").checked = state.kbdOpts;
-  document.getElementById("lblSheetBtn").textContent = tr.sheetBtn;
   document.getElementById("lblMockBtn").textContent = tr.mockBtn;
   document.getElementById("btnReset").textContent = tr.reset;
   document.getElementById("btnFinish").textContent = tr.finish;
@@ -501,9 +436,6 @@ function applyStaticI18n() {
   document.getElementById("mockBarTitle").textContent = tr.mockBarTitle;
   document.getElementById("btnMockExit").textContent = tr.mockExit;
   document.getElementById("btnMockSubmit").textContent = tr.mockSubmit;
-  document.getElementById("csTitle").textContent = tr.csTitle;
-  document.getElementById("csSub").textContent = tr.csSub;
-  elCsSearch.placeholder = tr.csSearchPlaceholder;
   elNav.title = tr.navTitle;
   const srcLabel = state.dataSource === "api" ? tr.sourceApi : tr.sourceStatic;
   const srcBadge = `<span class="data-source-pill ${state.dataSource === "api" ? "api" : ""}">${escapeHtml(srcLabel)}</span>`;
@@ -561,9 +493,8 @@ function buildSubjectBar() {
       if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
       state.subject = subj.id;
       const saved = state.lastFilter[subj.id];
-      const validFilter = saved === "all" || saved === "flagged" || saved === "bookmarked" || subj.chapters.some(c => c.id === saved);
+      const validFilter = saved === "all" || saved === "bookmarked" || subj.chapters.some(c => c.id === saved);
       state.filter = validFilter ? saved : "all";
-      state.showHint = false;
       buildSubjectBar();
       buildPills();
       buildDeck(null, { preserveCur: true });
@@ -575,8 +506,7 @@ function buildSubjectBar() {
   });
   const cur = activeSubject();
   if (cur) {
-    const flagged = cur.questions.filter(q => q.flag).length;
-    elSubtitle.textContent = tr.subtitle(locText(cur.name), cur.questions.length, flagged);
+    elSubtitle.textContent = tr.subtitle(locText(cur.name), cur.questions.length);
   }
 }
 
@@ -584,11 +514,9 @@ function buildPills() {
   const tr = t();
   const qs = activeQuestions();
   const chs = activeChapters();
-  const flaggedCount = qs.filter(q => q.flag).length;
   const bmCount = qs.filter(q => state.bookmarks.has(qKey(q))).length;
   const items = [
     { id: "all", label: tr.all(qs.length) },
-    { id: "flagged", label: tr.flagged(flaggedCount), cls: "flag-pill" },
     { id: "bookmarked", label: tr.bookmarked(bmCount), cls: "bm-pill" },
     ...chs.map(c => ({ id: c.id, label: `${locText(c.title)} (${c.count})` }))
   ];
@@ -602,7 +530,6 @@ function buildPills() {
       if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
       state.filter = it.id;
       state.lastFilter[state.subject] = it.id;
-      state.showHint = false;
       buildDeck(null, { preserveCur: true });
       saveProgress();
       buildPills();
@@ -644,7 +571,6 @@ function buildDeck(customIndices = null, { resetProgress = false, preserveCur = 
     idxs = qs.map((q, i) => ({ q, i }))
       .filter(({ q }) => {
         if (state.filter === "all") return true;
-        if (state.filter === "flagged") return Boolean(q.flag);
         if (state.filter === "bookmarked") return state.bookmarks.has(qKey(q));
         return q.ch === state.filter;
       })
@@ -656,7 +582,6 @@ function buildDeck(customIndices = null, { resetProgress = false, preserveCur = 
     const base = qs[qIdx].opts.map((_, i) => i);
     return { qIdx, optOrder: state.shuffleOpt ? shuffleOptionOrder(qs[qIdx]) : base };
   });
-  state.showHint = false;
   if (resetProgress) {
     state.deck.forEach(item => {
       const k = keyOf(item);
@@ -859,7 +784,6 @@ function startMockExam(qCount, minutes) {
   state.finished = false;
   state.isCustomDeck = true;
   state.cur = 0;
-  state.showHint = false;
   state.deck = selectedIdxs.map(qIdx => {
     const base = qs[qIdx].opts.map((_, i) => i);
     return { qIdx, optOrder: state.shuffleOpt ? shuffleOptionOrder(qs[qIdx]) : base };
@@ -978,89 +902,6 @@ function renderNav() {
   });
 }
 
-// ================= CHEAT SHEET (STRICT UNANSWERED LOCK) =================
-function renderCheatSheet(autoScroll = false) {
-  if (!state.sheetOpen) return;
-  const tr = t();
-  const cards = Array.isArray(window.CHEATSHEET_ICE) ? window.CHEATSHEET_ICE : [];
-  const query = state.csQuery.trim().toLowerCase();
-  elCsClear.classList.toggle("hidden", !query);
-
-  const hasDeck = !state.finished && state.deck.length > 0;
-  const curItem = hasDeck ? state.deck[state.cur] : null;
-  const curQ = curItem ? activeQuestions()[curItem.qIdx] : null;
-  const curKey = curItem ? keyOf(curItem) : null;
-  const isLocked = curKey ? Boolean(state.checked[curKey]) : state.finished;
-
-  // Manual search is always allowed (per user choice A3)
-  if (query) {
-    const hits = cards.filter(c => {
-      const hay = [
-        c.section,
-        c.title.en,
-        c.title.vi,
-        c.memoryHook.en,
-        c.memoryHook.vi,
-        ...(c.keywords || [])
-      ].join(" ").toLowerCase();
-      return hay.includes(query);
-    });
-    if (!hits.length) {
-      elSheetBody.innerHTML = `<div class="cs-empty">${escapeHtml(tr.csNoResults)}</div>`;
-      return;
-    }
-    elSheetBody.innerHTML = hits.map(c => cheatCardHtml(c, false, tr)).join("");
-    renderMath(elSheetBody);
-    return;
-  }
-
-  // Empty search on an unanswered question -> keep cheat sheet hidden/locked!
-  if (!isLocked) {
-    elSheetBody.innerHTML = `
-      <div class="cs-locked">
-        <div class="cs-locked-icon">🔒</div>
-        <div style="font-weight:700; color:var(--text); margin-bottom:6px;">${escapeHtml(tr.csLockedTitle)}</div>
-        <div>${escapeHtml(tr.csLockedMsg)}</div>
-      </div>`;
-    return;
-  }
-
-  if (state.subject !== "ice") {
-    elSheetBody.innerHTML = `<div class="cs-empty">${escapeHtml(tr.csCnNotice)}</div>`;
-    return;
-  }
-
-  const relatedIds = curQ && typeof window.getRelatedFormulas === "function"
-    ? window.getRelatedFormulas(state.subject, curQ)
-    : [];
-  const relSet = new Set(relatedIds);
-
-  elSheetBody.innerHTML = cards.map(c => cheatCardHtml(c, relSet.has(c.id), tr)).join("");
-  renderMath(elSheetBody);
-
-  if (autoScroll && relatedIds.length) {
-    const first = elSheetBody.querySelector(`.cs-card[data-cs-id="${relatedIds[0]}"]`);
-    if (first) {
-      requestAnimationFrame(() => {
-        first.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    }
-  }
-}
-
-function cheatCardHtml(c, isRelated, tr) {
-  return `
-    <div class="cs-card ${isRelated ? "related" : ""}" data-cs-id="${escapeHtml(c.id)}">
-      <div class="cs-card-head">
-        <span class="cs-sec">${escapeHtml(c.section)}</span>
-        ${isRelated ? `<span class="cs-rel-badge">${escapeHtml(tr.csRelatedBadge)}</span>` : ""}
-      </div>
-      <div class="cs-card-title">${escapeHtml(locText(c.title))}</div>
-      <div class="cs-formula">${escapeHtml(c.formula)}</div>
-      <div class="cs-hook">${escapeHtml(locText(c.memoryHook))}</div>
-    </div>`;
-}
-
 // ================= QUESTION RENDER =================
 function renderExplanationHtml(q, right, ansLetters, optOrder, tr) {
   const rule = q.exp && q.exp.rule ? resolveOptTokens(locText(q.exp.rule), optOrder) : "";
@@ -1098,15 +939,6 @@ function renderExplanationHtml(q, right, ansLetters, optOrder, tr) {
     </div>`;
 }
 
-function getHintForQuestion(q) {
-  if (state.subject !== "ice" || typeof window.getRelatedFormulas !== "function" || !Array.isArray(window.CHEATSHEET_ICE)) {
-    return null;
-  }
-  const ids = window.getRelatedFormulas(state.subject, q);
-  if (!ids.length) return null;
-  return window.CHEATSHEET_ICE.find(c => c.id === ids[0]) || null;
-}
-
 function toggleBookmarkOrFlag() {
   if (state.finished || !state.deck.length) return;
   const k = keyOf(state.deck[state.cur]);
@@ -1139,20 +971,12 @@ function renderQuestion() {
   const locked = Boolean(state.checked[k]);
   const isSingle = q.type === "single";
   const isMarked = state.mock.active ? state.mock.flags.has(k) : state.bookmarks.has(k);
-  const hintCard = !state.mock.active && !locked ? getHintForQuestion(q) : null;
 
   const flagBadge = q.flag === "corrected"
     ? `<span class="badge badge-corrected">${escapeHtml(tr.flagCorrected)}</span>`
     : q.flag === "typo"
       ? `<span class="badge badge-typo">${escapeHtml(tr.flagTypo)}</span>`
       : "";
-
-  const hintHtml = state.showHint && hintCard
-    ? `<div class="hint-box">
-         <div class="hint-label">💡 ${escapeHtml(tr.hintTitle)} — ${escapeHtml(hintCard.section)}</div>
-         <div><strong>${escapeHtml(locText(hintCard.title))}:</strong> ${escapeHtml(locText(hintCard.memoryHook))}</div>
-       </div>`
-    : "";
 
   const optsHtml = item.optOrder.map((origIdx, dispIdx) => {
     const isSel = picked.has(origIdx);
@@ -1196,12 +1020,10 @@ function renderQuestion() {
         ${flagBadge}
       </div>
       <div class="q-meta-right">
-        ${hintCard ? `<button type="button" class="btn btn-icon ${state.showHint ? "active" : ""}" id="btnHint" title="H">💡 ${escapeHtml(tr.hintBtn)}</button>` : ""}
         <button type="button" class="btn btn-icon ${isMarked ? (state.mock.active ? "active" : "bookmarked") : ""}" id="btnMark" title="R">⚑ ${escapeHtml(markLabel)}</button>
       </div>
     </div>
     <h2 class="q-text">${escapeHtml(locText(q.q))}</h2>
-    ${hintHtml}
     <div class="options">${optsHtml}</div>
     ${expHtml}
     <div class="actions">
@@ -1221,13 +1043,6 @@ function renderQuestion() {
   `;
   renderMath(elCard);
 
-  const btnHint = document.getElementById("btnHint");
-  if (btnHint) {
-    btnHint.onclick = () => {
-      state.showHint = !state.showHint;
-      renderQuestion();
-    };
-  }
   const btnMark = document.getElementById("btnMark");
   if (btnMark) btnMark.onclick = () => toggleBookmarkOrFlag();
 
@@ -1259,7 +1074,6 @@ function renderQuestion() {
   if (check) {
     check.onclick = () => {
       state.checked[k] = true;
-      state.showHint = false;
       saveProgress();
       recordAttempt(q, state.picks[k], isCorrectKey(k, q), "practice");
       render();
@@ -1345,7 +1159,6 @@ function render() {
     elCard.classList.remove("hidden");
     renderQuestion();
   }
-  if (state.sheetOpen) renderCheatSheet(true);
 }
 
 async function initData() {
@@ -1383,29 +1196,6 @@ async function initData() {
   }
 }
 
-function selectOptionByDisplayIdx(dispIdx) {
-  if (state.finished || !state.deck.length) return;
-  const item = state.deck[state.cur];
-  const k = keyOf(item);
-  if (state.checked[k]) return;
-  if (dispIdx < 0 || dispIdx >= item.optOrder.length) return;
-  const q = activeQuestions()[item.qIdx];
-  if (!state.picks[k]) state.picks[k] = new Set();
-  const picked = state.picks[k];
-  const origIdx = item.optOrder[dispIdx];
-  if (q.type === "single") {
-    picked.clear();
-    picked.add(origIdx);
-  } else {
-    if (picked.has(origIdx)) picked.delete(origIdx);
-    else picked.add(origIdx);
-  }
-  saveProgress();
-  renderQuestion();
-  updateStats();
-  renderNav();
-}
-
 function bindControls() {
   document.getElementById("themeToggle").onclick = () => toggleTheme();
 
@@ -1428,11 +1218,6 @@ function bindControls() {
     });
     render();
   };
-  document.getElementById("kbdOpts").onchange = e => {
-    state.kbdOpts = e.target.checked;
-    e.target.blur();
-    try { localStorage.setItem(KBD_OPTS_STORAGE_KEY, state.kbdOpts ? "1" : "0"); } catch {}
-  };
   document.getElementById("btnReset").onclick = () => { buildDeck(null, { resetProgress: true }); render(); };
   document.getElementById("btnFinish").onclick = () => {
     state.deck.forEach(item => { state.checked[keyOf(item)] = true; });
@@ -1443,21 +1228,6 @@ function bindControls() {
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.onclick = () => setLanguage(btn.dataset.lang);
   });
-
-  // Cheat sheet controls
-  document.getElementById("btnToggleSheet").onclick = () => setSheetOpen(!state.sheetOpen);
-  document.getElementById("btnCloseSheet").onclick = () => setSheetOpen(false);
-  elBackdrop.onclick = () => setSheetOpen(false);
-  elCsSearch.oninput = () => {
-    state.csQuery = elCsSearch.value;
-    renderCheatSheet(false);
-  };
-  elCsClear.onclick = () => {
-    state.csQuery = "";
-    elCsSearch.value = "";
-    renderCheatSheet(true);
-    elCsSearch.focus();
-  };
 
   // Mock Exam setup controls
   document.getElementById("btnMockSetup").onclick = () => {
@@ -1490,14 +1260,6 @@ function bindControls() {
 
   // Keyboard shortcuts
   document.addEventListener("keydown", e => {
-    // Ctrl+K opens Cheat Sheet & focuses Search
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      setSheetOpen(true);
-      requestAnimationFrame(() => elCsSearch.focus());
-      return;
-    }
-
     const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
     const inTextField = tag === "textarea" || tag === "select" ||
       (tag === "input" && e.target.type !== "radio" && e.target.type !== "checkbox") ||
@@ -1505,20 +1267,13 @@ function bindControls() {
 
     if (e.key === "Escape") {
       if (inTextField) { e.target.blur(); return; }
-      if (state.sheetOpen) { setSheetOpen(false); return; }
     }
     if (inTextField || e.ctrlKey || e.metaKey || e.altKey) return;
 
-    if (e.key === "/") {
+    if (e.key.length === 1 && e.key.toLowerCase() === "t") {
       e.preventDefault();
-      setSheetOpen(true);
-      requestAnimationFrame(() => elCsSearch.focus());
+      toggleTheme();
       return;
-    }
-    if (e.key.length === 1) {
-      const low = e.key.toLowerCase();
-      if (low === "t") { e.preventDefault(); toggleTheme(); return; }
-      if (low === "m") { e.preventDefault(); setSheetOpen(!state.sheetOpen); return; }
     }
 
     if (state.finished || !state.deck.length) return;
@@ -1539,7 +1294,6 @@ function bindControls() {
       if (!state.checked[k] && state.picks[k] && state.picks[k].size > 0) {
         e.preventDefault();
         state.checked[k] = true;
-        state.showHint = false;
         saveProgress();
         recordAttempt(q, state.picks[k], isCorrectKey(k, q), "practice");
         render();
@@ -1550,42 +1304,15 @@ function bindControls() {
       return;
     }
 
-    if (e.key.length === 1) {
-      const low = e.key.toLowerCase();
-      if (low === "r") {
-        e.preventDefault();
-        toggleBookmarkOrFlag();
-        return;
-      }
-      if (low === "h" && !state.mock.active) {
-        const k = keyOf(state.deck[state.cur]);
-        if (!state.checked[k]) {
-          e.preventDefault();
-          state.showHint = !state.showHint;
-          renderQuestion();
-        }
-        return;
-      }
-      if (state.kbdOpts) {
-        const letterIdx = LETTERS.indexOf(e.key.toUpperCase());
-        if (letterIdx >= 0) {
-          e.preventDefault();
-          selectOptionByDisplayIdx(letterIdx);
-          return;
-        }
-        const num = Number(e.key);
-        if (e.key >= "1" && e.key <= "8" && Number.isInteger(num)) {
-          e.preventDefault();
-          selectOptionByDisplayIdx(num - 1);
-        }
-      }
+    if (e.key.length === 1 && e.key.toLowerCase() === "r") {
+      e.preventDefault();
+      toggleBookmarkOrFlag();
     }
   });
 }
 
 (async function boot() {
   applyTheme();
-  applySheetState();
   bindControls();
   applyStaticI18n();
   try {
@@ -1600,7 +1327,7 @@ function bindControls() {
   const initSubj = activeSubject();
   if (initSubj) {
     const saved = state.lastFilter[initSubj.id];
-    const validFilter = saved === "all" || saved === "flagged" || saved === "bookmarked" || initSubj.chapters.some(c => c.id === saved);
+    const validFilter = saved === "all" || saved === "bookmarked" || initSubj.chapters.some(c => c.id === saved);
     if (validFilter) state.filter = saved;
   }
   applyStaticI18n();
