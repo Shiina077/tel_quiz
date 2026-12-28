@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 390" width="940" height="390">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="470.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Hanoi Metro (2024II) — Component Diagram (Unverified Reference)</text>
+<rect x="340" y="56" width="150" height="52" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="474" y="62" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="470" y="64.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="470" y="70" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="411.0" y="88.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Login</text>
+<rect x="690" y="56" width="160" height="52" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="834" y="62" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="830" y="64.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="830" y="70" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="766.0" y="88.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Authentication</text>
+<rect x="40" y="185" width="195" height="58" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="219" y="191" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="215" y="193.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="215" y="199" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="133.5" y="213.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Mobile UI /</text>
+<text x="133.5" y="227.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Ticket-Post</text>
+<rect x="340" y="150" width="180" height="48" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="504" y="156" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="500" y="158.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="500" y="164" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="426.0" y="180.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">OneWayTicketService</text>
+<rect x="340" y="218" width="180" height="48" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="504" y="224" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="500" y="226.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="500" y="232" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="426.0" y="248.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">24hTicketService</text>
+<rect x="340" y="286" width="180" height="52" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="504" y="292" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="500" y="294.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="500" y="300" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="426.0" y="318.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">PrePaidTicketService</text>
+<rect x="690" y="220" width="180" height="54" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="854" y="226" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="850" y="228.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="850" y="234" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="776.0" y="253.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">InformationService</text>
+<line x1="340" y1="82" x2="298" y2="82" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="298" cy="82" r="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<text x="298" y="71" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">login()</text>
+<line x1="140" y1="185" x2="291" y2="82" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<line x1="690" y1="82" x2="646" y2="82" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="646" cy="82" r="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<text x="646" y="71" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">auth()</text>
+<line x1="490" y1="82" x2="639" y2="82" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<line x1="340" y1="174" x2="298" y2="174" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="298" cy="174" r="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<text x="298" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">buyOneWay()</text>
+<line x1="340" y1="242" x2="298" y2="242" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="298" cy="242" r="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<text x="298" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">buy24h()</text>
+<line x1="340" y1="312" x2="298" y2="312" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="298" cy="312" r="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<text x="298" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">buy/verifyPrePaid()</text>
+<line x1="235" y1="200" x2="291" y2="174" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<line x1="235" y1="214" x2="291" y2="242" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<line x1="235" y1="228" x2="291" y2="312" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<line x1="690" y1="247" x2="640" y2="247" stroke="#0f766e" stroke-width="1.6"/>
+<circle cx="640" cy="247" r="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<text x="640" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">fareByGate()</text>
+<line x1="520" y1="310" x2="634" y2="250" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+</svg>

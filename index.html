@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="css/style.css?v=20261228a" />
+  <link rel="stylesheet" href="css/style.css?v=20261228b" />
 </head>
 <body>
   <header>
@@ -47,12 +47,22 @@
     <main class="container main-col">
       <section class="subject-bar" id="subjectBar" aria-label="Subject switcher"></section>
 
+      <!-- SE Sub-Mode Switcher (MCQ Practice vs Written Diagrams Lab) -->
+      <section class="se-mode-bar hidden" id="seModeBar" aria-label="Software Engineering mode switcher">
+        <button type="button" class="se-mode-btn active" id="btnSeMcq" data-mode="mcq">📝 MCQ Quiz</button>
+        <button type="button" class="se-mode-btn" id="btnSeWritten" data-mode="written">📐 Written Diagrams Lab (6)</button>
+      </section>
+
       <!-- Active Mock Exam Status Bar -->
       <section class="mock-bar hidden" id="mockBar" aria-label="Mock exam status">
         <div class="mock-bar-left">
           <span class="mock-badge" id="mockBarTitle">⏱ Mock Exam</span>
           <span class="mock-timer" id="mockTimer">35:00</span>
           <span class="mock-meta" id="mockMeta">0 / 30 answered · 0 flagged</span>
+          <div class="mock-sec-tabs hidden" id="mockSecTabs">
+            <button type="button" class="mock-sec-tab active" id="btnMockPartMcq" data-part="mcq">Part 1: 30 MCQs (6.0)</button>
+            <button type="button" class="mock-sec-tab" id="btnMockPartWritten" data-part="written">Part 2: Written (4.0)</button>
+          </div>
         </div>
         <div class="mock-bar-right">
           <button type="button" class="btn btn-sm" id="btnMockExit">Exit Mock</button>
@@ -94,7 +104,10 @@
             </div>
           </div>
           <div class="mock-setup-actions">
-            <button type="button" class="btn btn-sm" id="btnResetMockPool">Reset Used Pool</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-sm" id="btnResetMockPool">Reset Used Pool</button>
+              <button type="button" class="btn btn-sm btn-full-exam hidden" id="btnStartFullExam">🎓 Full SE Final (1 Case Study + 30 MCQs · 75 min)</button>
+            </div>
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn btn-sm" id="btnMockCancel">Cancel</button>
               <button type="button" class="btn btn-sm btn-primary" id="btnStartMock">Start Mock Exam</button>
@@ -103,17 +116,18 @@
         </div>
       </section>
 
-      <section class="stats-bar">
+      <section class="stats-bar" id="statsBar">
         <div class="stat"><div class="stat-label" id="lblStatProg">Progress</div><div class="stat-val" id="statProg">0 / 0</div></div>
         <div class="stat"><div class="stat-label" id="lblStatOk">Correct</div><div class="stat-val" id="statOk" style="color:var(--ok);">0</div></div>
         <div class="stat"><div class="stat-label" id="lblStatBad">Incorrect</div><div class="stat-val" id="statBad" style="color:var(--bad);">0</div></div>
         <div class="stat"><div class="stat-label" id="lblStatAcc">Accuracy</div><div class="stat-val" id="statAcc">–</div></div>
       </section>
 
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-track" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
 
       <section class="card" id="quizCard"></section>
       <section class="card summary hidden" id="summaryCard"></section>
+      <section class="written-lab hidden" id="writtenLab"></section>
 
       <div class="nav-grid" id="navGrid" title="Click any question number to jump"></div>
     </main>
@@ -123,7 +137,8 @@
     Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Semester 2026.1.
   </footer>
 
-  <script src="data/qbank.bundle.js?v=20261228a"></script>
-  <script src="js/app.js?v=20261228a"></script>
+  <script src="data/qbank.bundle.js?v=20261228b"></script>
+  <script src="data/written_se.js?v=20261228b"></script>
+  <script src="js/app.js?v=20261228b"></script>
 </body>
 </html>

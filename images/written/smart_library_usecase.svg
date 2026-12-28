@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="460.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Smart Library Management System — Use Case Diagram (Lecturer Solution)</text>
+<rect x="195" y="48" width="520" height="486" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+<text x="455" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155" font-weight="bold" font-style="normal" text-anchor="middle">Smart Library System</text>
+<text x="75" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" font-weight="normal" font-style="italic" text-anchor="middle">«abstract»</text>
+<circle cx="75" cy="104" r="10" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="114" x2="75" y2="138" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="59" y1="122" x2="91" y2="122" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="138" x2="62" y2="156" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="138" x2="88" y2="156" stroke="#005a9e" stroke-width="1.8"/>
+<text x="75" y="176.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">User</text>
+<circle cx="75" cy="241" r="10" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="251" x2="75" y2="275" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="59" y1="259" x2="91" y2="259" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="275" x2="62" y2="293" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="275" x2="88" y2="293" stroke="#005a9e" stroke-width="1.8"/>
+<text x="75" y="313.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Student</text>
+<circle cx="75" cy="371" r="10" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="381" x2="75" y2="405" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="59" y1="389" x2="91" y2="389" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="405" x2="62" y2="423" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="405" x2="88" y2="423" stroke="#005a9e" stroke-width="1.8"/>
+<text x="75" y="443.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Librarian</text>
+<circle cx="75" cy="466" r="10" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="476" x2="75" y2="500" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="59" y1="484" x2="91" y2="484" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="500" x2="62" y2="518" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="75" y1="500" x2="88" y2="518" stroke="#005a9e" stroke-width="1.8"/>
+<text x="75" y="538.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Admin</text>
+<line x1="75" y1="212" x2="75" y2="188" stroke="#0f172a" stroke-width="1.5" marker-end="url(#tri-hollow)"/>
+<polyline points="36,385 22,385 22,165 56,165" fill="none" stroke="#0f172a" stroke-width="1.4" marker-end="url(#tri-hollow)"/>
+<polyline points="36,480 10,480 10,152 56,152" fill="none" stroke="#0f172a" stroke-width="1.4" marker-end="url(#tri-hollow)"/>
+<text x="830" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" font-weight="normal" font-style="italic" text-anchor="middle">«system»</text>
+<circle cx="830" cy="306" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+<line x1="830" y1="316" x2="830" y2="340" stroke="#b45309" stroke-width="1.8"/>
+<line x1="814" y1="324" x2="846" y2="324" stroke="#b45309" stroke-width="1.8"/>
+<line x1="830" y1="340" x2="817" y2="358" stroke="#b45309" stroke-width="1.8"/>
+<line x1="830" y1="340" x2="843" y2="358" stroke="#b45309" stroke-width="1.8"/>
+<text x="830" y="378.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Email Service</text>
+<ellipse cx="345" cy="108" rx="72" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="112.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Login</text>
+<ellipse cx="345" cy="170" rx="82" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="174.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Search Book</text>
+<ellipse cx="345" cy="226" rx="84" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="230.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Reserve Book</text>
+<ellipse cx="345" cy="282" rx="84" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="286.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Borrow Book</text>
+<ellipse cx="345" cy="338" rx="84" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Return Book</text>
+<ellipse cx="345" cy="398" rx="86" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="402.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Manage Books</text>
+<ellipse cx="345" cy="452" rx="92" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="456.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Manage Accounts</text>
+<ellipse cx="345" cy="504" rx="102" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="345" y="508.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Manage Permissions</text>
+<ellipse cx="585" cy="486" rx="78" ry="22" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="585" y="490.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Dashboard</text>
+<ellipse cx="585" cy="248" rx="72" ry="22" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+<text x="585" y="252.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">QR Scan</text>
+<ellipse cx="585" cy="326" rx="82" ry="22" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="585" y="330.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Send Notify</text>
+<line x1="100" y1="118" x2="273" y2="108" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="248" x2="263" y2="170" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="253" x2="261" y2="226" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="258" x2="261" y2="282" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="264" x2="261" y2="338" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="385" x2="259" y2="398" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="476" x2="253" y2="452" stroke="#334155" stroke-width="1.5"/>
+<line x1="100" y1="484" x2="243" y2="504" stroke="#334155" stroke-width="1.5"/>
+<polyline points="100,468 225,428 508,486" fill="none" stroke="#334155" stroke-width="1.5"/>
+<line x1="426" y1="278" x2="513" y2="250" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<text x="468" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">«include»</text>
+<line x1="426" y1="332" x2="520" y2="264" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<text x="476" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">«include»</text>
+<line x1="428" y1="288" x2="504" y2="320" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<text x="464" y="315" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#b45309" font-weight="bold" font-style="normal" text-anchor="middle">«include»</text>
+<line x1="428" y1="340" x2="503" y2="330" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<text x="468" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#b45309" font-weight="bold" font-style="normal" text-anchor="middle">«include»</text>
+<line x1="667" y1="326" x2="804" y2="320" stroke="#b45309" stroke-width="1.6"/>
+</svg>

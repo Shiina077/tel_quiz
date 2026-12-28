@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="460.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Hanoi Metro (2024II) — Class Diagram (Unverified Reference)</text>
+<rect x="40" y="60" width="165" height="114" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="40" y="60" width="165" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="122.5" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">User</text>
+<line x1="40" y1="132" x2="205" y2="132" stroke="#005a9e" stroke-width="1.2"/>
+<text x="48" y="105" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- userId</text>
+<text x="48" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- email</text>
+<text x="48" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ signIn()</text>
+<text x="48" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ buyTicket()</text>
+<rect x="275" y="56" width="200" height="110" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="275" y="56" width="200" height="42" rx="3" fill="#dcfce7" stroke="#0f766e" stroke-width="1.5"/>
+<text x="375.0" y="71" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" font-weight="normal" font-style="italic" text-anchor="middle">«abstract»</text>
+<text x="375.0" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="italic" text-anchor="middle">Ticket</text>
+<line x1="275" y1="140" x2="475" y2="140" stroke="#0f766e" stroke-width="1.2"/>
+<text x="283" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- ticketId</text>
+<text x="283" y="129" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- barcode</text>
+<text x="283" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ verify(): bool</text>
+<rect x="570" y="56" width="175" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="570" y="56" width="175" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="657.5" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">PrePaidTicket
+Control</text>
+<line x1="570" y1="112" x2="745" y2="112" stroke="#005a9e" stroke-width="1.2"/>
+<text x="578" y="101" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- minFare</text>
+<text x="578" y="127" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ charge(t, g)</text>
+<rect x="768" y="195" width="130" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="768" y="195" width="130" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="833.0" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Line</text>
+<line x1="768" y1="251" x2="898" y2="251" stroke="#005a9e" stroke-width="1.2"/>
+<text x="776" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- lineId</text>
+<text x="776" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ getStatus()</text>
+<rect x="570" y="290" width="175" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="570" y="290" width="175" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="657.5" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Gate</text>
+<line x1="570" y1="346" x2="745" y2="346" stroke="#005a9e" stroke-width="1.2"/>
+<text x="578" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- code: A..F</text>
+<text x="578" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ open()</text>
+<rect x="360" y="290" width="160" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="360" y="290" width="160" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="440.0" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">TicketPost</text>
+<line x1="360" y1="346" x2="520" y2="346" stroke="#005a9e" stroke-width="1.2"/>
+<text x="368" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- postId</text>
+<text x="368" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ scan(barcode)</text>
+<rect x="40" y="215" width="145" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="40" y="215" width="145" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="112.5" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">OneWayTicket</text>
+<line x1="40" y1="271" x2="185" y2="271" stroke="#005a9e" stroke-width="1.2"/>
+<text x="48" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- used: bool</text>
+<text x="48" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ verify()</text>
+<rect x="205" y="215" width="140" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="205" y="215" width="140" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="275.0" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Ticket24h</text>
+<line x1="205" y1="271" x2="345" y2="271" stroke="#005a9e" stroke-width="1.2"/>
+<text x="213" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- expireAt</text>
+<text x="213" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ verify()</text>
+<rect x="40" y="315" width="180" height="98" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="40" y="315" width="180" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="130.0" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">PrePaidTicket</text>
+<line x1="40" y1="371" x2="220" y2="371" stroke="#005a9e" stroke-width="1.2"/>
+<text x="48" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- balance: double</text>
+<text x="48" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ verify()</text>
+<text x="48" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ deduct(amt)</text>
+<line x1="205" y1="98" x2="275" y2="98" stroke="#334155" stroke-width="1.5" marker-start="url(#diamond-hollow)"/>
+<polyline points="112,215 112,188 375,188 375,148" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#tri-hollow)"/>
+<polyline points="275,215 275,188 375,188" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<polyline points="130,315 130,286 195,286 195,188" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="475" y1="100" x2="570" y2="100" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+<line x1="520" y1="322" x2="570" y2="322" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+<line x1="440" y1="290" x2="620" y2="136" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<polyline points="745,322 833,322 833,272" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#diamond-hollow)"/>
+</svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="310.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">AIMS (20232) Q1 — Actor &amp; Use Case Generalization</text>
+<circle cx="120" cy="74" r="10" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="120" y1="84" x2="120" y2="108" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="104" y1="92" x2="136" y2="92" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="120" y1="108" x2="107" y2="126" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="120" y1="108" x2="133" y2="126" stroke="#005a9e" stroke-width="1.8"/>
+<text x="120" y="146.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">X</text>
+<circle cx="120" cy="216" r="10" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="120" y1="226" x2="120" y2="250" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="104" y1="234" x2="136" y2="234" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="120" y1="250" x2="107" y2="268" stroke="#005a9e" stroke-width="1.8"/>
+<line x1="120" y1="250" x2="133" y2="268" stroke="#005a9e" stroke-width="1.8"/>
+<text x="120" y="288.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Y</text>
+<line x1="120" y1="188" x2="120" y2="152" stroke="#0f172a" stroke-width="1.6" marker-end="url(#tri-hollow)"/>
+<rect x="240" y="48" width="200" height="245" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+<ellipse cx="340" cy="108" rx="62" ry="28" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="340" y="112.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">A</text>
+<ellipse cx="340" cy="232" rx="62" ry="28" fill="#eff6ff" stroke="#0078d4" stroke-width="1.6"/>
+<text x="340" y="236.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">B</text>
+<line x1="340" y1="204" x2="340" y2="136" stroke="#0f172a" stroke-width="1.6" marker-end="url(#tri-hollow)"/>
+<line x1="146" y1="100" x2="278" y2="108" stroke="#334155" stroke-width="1.5"/>
+<rect x="470" y="82" width="130" height="155" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="535" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#15803d" font-weight="bold" font-style="normal" text-anchor="middle">Answer:</text>
+<text x="535" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Both X and Y</text>
+<text x="535" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155" font-weight="normal" font-style="normal" text-anchor="middle">Y inherits from X</text>
+<text x="535" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155" font-weight="normal" font-style="normal" text-anchor="middle">and B specializes A,</text>
+<text x="535" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155" font-weight="normal" font-style="normal" text-anchor="middle">so both actors can</text>
+<text x="535" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155" font-weight="normal" font-style="normal" text-anchor="middle">interact with B.</text>
+</svg>

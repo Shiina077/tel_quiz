@@ -155,6 +155,73 @@ function main() {
     }
   }
 
+  // 2b. Validate SE Written Diagrams data (data/written_se.js)
+  const writtenPath = path.join(ROOT_DIR, "data", "written_se.js");
+  let writtenCount = 0;
+  let writtenSvgs = 0;
+  if (fs.existsSync(writtenPath)) {
+    const wCode = fs.readFileSync(writtenPath, "utf8");
+    const wSandbox = { window: {} };
+    vm.runInNewContext(wCode, wSandbox);
+    const wData = wSandbox.window.WRITTEN_SE_DATA;
+    if (!wData || !Array.isArray(wData.caseStudies) || wData.caseStudies.length === 0) {
+      errors.push("WRITTEN_SE_INVALID_STRUCTURE");
+    } else {
+      const seenRubricIds = new Set();
+      for (const cs of wData.caseStudies) {
+        writtenCount++;
+        const cbase = `WRITTEN:${cs.id}`;
+        if (cs.sourceStatus !== "verified_lecturer" && cs.sourceStatus !== "unverified_model") {
+          errors.push(`INVALID_PROVENANCE ${cbase}: ${cs.sourceStatus}`);
+        }
+        for (const f of ["title", "sourceNote", "prompt"]) {
+          if (!cs[f] || typeof cs[f].en !== "string" || !cs[f].en.trim() || typeof cs[f].vi !== "string" || !cs[f].vi.trim()) {
+            errors.push(`MISSING_BILINGUAL ${cbase}.${f}`);
+          }
+        }
+        if (!Array.isArray(cs.parts) || cs.parts.length === 0) {
+          errors.push(`NO_PARTS ${cbase}`);
+          continue;
+        }
+        let partSum = 0;
+        for (const p of cs.parts) {
+          const pbase = `${cbase}.${p.id}`;
+          partSum += Number(p.points) || 0;
+          for (const f of ["label", "prompt", "modelAnswer"]) {
+            if (!p[f] || typeof p[f].en !== "string" || !p[f].en.trim() || typeof p[f].vi !== "string" || !p[f].vi.trim()) {
+              errors.push(`MISSING_BILINGUAL ${pbase}.${f}`);
+            }
+          }
+          if (p.diagram != null) {
+            writtenSvgs++;
+            const abs = path.join(ROOT_DIR, p.diagram);
+            if (!fs.existsSync(abs)) errors.push(`MISSING_WRITTEN_SVG ${pbase}: ${p.diagram}`);
+          }
+          if (!Array.isArray(p.rubric) || p.rubric.length === 0) {
+            errors.push(`NO_RUBRIC ${pbase}`);
+          } else {
+            let rubSum = 0;
+            for (const r of p.rubric) {
+              if (seenRubricIds.has(r.id)) errors.push(`DUP_RUBRIC_ID ${pbase}: ${r.id}`);
+              seenRubricIds.add(r.id);
+              rubSum += Number(r.pts) || 0;
+              if (!r.text || typeof r.text.en !== "string" || !r.text.en.trim() || typeof r.text.vi !== "string" || !r.text.vi.trim()) {
+                errors.push(`MISSING_BILINGUAL ${pbase}.rubric.${r.id}`);
+              }
+            }
+            if (Math.abs(rubSum - p.points) > 0.011) {
+              errors.push(`RUBRIC_SUM_MISMATCH ${pbase}: sum=${rubSum.toFixed(2)} vs points=${p.points}`);
+            }
+          }
+        }
+        if (Math.abs(partSum - cs.totalPoints) > 0.011) {
+          errors.push(`PARTS_SUM_MISMATCH ${cbase}: sum=${partSum.toFixed(2)} vs totalPoints=${cs.totalPoints}`);
+        }
+      }
+    }
+    console.log(`Written SE case studies: ${writtenCount} (${writtenSvgs} SVGs verified)`);
+  }
+
   // 2b. Validate cheat sheet formulas and ensure no raw LaTeX outside $...$
   const csPath = path.join(ROOT_DIR, "data", "cheatsheet.js");
   if (fs.existsSync(csPath)) {

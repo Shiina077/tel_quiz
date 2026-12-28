@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="470.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">AIMS Store (20232) — Class Diagram (Unverified Reference)</text>
+<rect x="30" y="58" width="150" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="30" y="58" width="150" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="105.0" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Aims</text>
+<line x1="30" y1="106" x2="180" y2="106" stroke="#005a9e" stroke-width="1.2"/>
+<text x="38" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ main(args: String[])</text>
+<rect x="220" y="58" width="180" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="220" y="58" width="180" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="310.0" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Order</text>
+<line x1="220" y1="106" x2="400" y2="106" stroke="#005a9e" stroke-width="1.2"/>
+<text x="228" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ addItem(mc)</text>
+<rect x="450" y="48" width="190" height="126" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="450" y="48" width="190" height="42" rx="3" fill="#dcfce7" stroke="#0f766e" stroke-width="1.5"/>
+<text x="545.0" y="63" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" font-weight="normal" font-style="italic" text-anchor="middle">«abstract»</text>
+<text x="545.0" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="italic" text-anchor="middle">Media</text>
+<line x1="450" y1="132" x2="640" y2="132" stroke="#0f766e" stroke-width="1.2"/>
+<text x="458" y="105" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- title, category</text>
+<text x="458" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- cost: float</text>
+<text x="458" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ getCost()</text>
+<text x="458" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ getTitle()</text>
+<rect x="735" y="58" width="165" height="86" rx="3" fill="#f8fafc" stroke="#b45309" stroke-width="1.6"/>
+<rect x="735" y="58" width="165" height="42" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="817.5" y="73" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" font-weight="normal" font-style="italic" text-anchor="middle">«interface»</text>
+<text x="817.5" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Playable</text>
+<line x1="735" y1="118" x2="900" y2="118" stroke="#b45309" stroke-width="1.2"/>
+<text x="743" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ play()</text>
+<rect x="300" y="210" width="175" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="300" y="210" width="175" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="387.5" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Book</text>
+<line x1="300" y1="266" x2="475" y2="266" stroke="#005a9e" stroke-width="1.2"/>
+<text x="308" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- authors: List&lt;String&gt;</text>
+<text x="308" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ getAuthors()</text>
+<rect x="55" y="215" width="165" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="55" y="215" width="165" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="137.5" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Chapter</text>
+<line x1="55" y1="271" x2="220" y2="271" stroke="#005a9e" stroke-width="1.2"/>
+<text x="63" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- title, pages</text>
+<rect x="540" y="210" width="165" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="540" y="210" width="165" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="622.5" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Disc</text>
+<line x1="540" y1="266" x2="705" y2="266" stroke="#005a9e" stroke-width="1.2"/>
+<text x="548" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- length: int</text>
+<rect x="390" y="350" width="175" height="98" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="390" y="350" width="175" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="477.5" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">DigitalVideoDisc</text>
+<line x1="390" y1="406" x2="565" y2="406" stroke="#005a9e" stroke-width="1.2"/>
+<text x="398" y="395" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- director: String[]</text>
+<text x="398" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ search(title)</text>
+<text x="398" y="437" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ play()</text>
+<rect x="615" y="350" width="165" height="98" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="615" y="350" width="165" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="697.5" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">CompactDisc</text>
+<line x1="615" y1="406" x2="780" y2="406" stroke="#005a9e" stroke-width="1.2"/>
+<text x="623" y="395" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- artist: String</text>
+<text x="623" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ addTrack(t)</text>
+<text x="623" y="437" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ play()</text>
+<rect x="815" y="355" width="110" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="815" y="355" width="110" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="870.0" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Track</text>
+<line x1="815" y1="411" x2="925" y2="411" stroke="#005a9e" stroke-width="1.2"/>
+<text x="823" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- title, len</text>
+<text x="823" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ play()</text>
+<line x1="180" y1="92" x2="220" y2="92" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+<line x1="400" y1="92" x2="450" y2="92" stroke="#334155" stroke-width="1.5" marker-start="url(#diamond-hollow)"/>
+<text x="425" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#475569" font-weight="normal" font-style="normal" text-anchor="middle">0..*</text>
+<polyline points="387,210 387,178 545,178 545,152" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#tri-hollow)"/>
+<polyline points="622,210 622,178 545,178" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="300" y1="250" x2="220" y2="250" stroke="#334155" stroke-width="1.5" marker-start="url(#diamond-solid)"/>
+<text x="242" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569" font-weight="normal" font-style="normal" text-anchor="middle">1..*</text>
+<polyline points="477,350 477,322 622,322 622,276" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#tri-hollow)"/>
+<polyline points="697,350 697,322 622,322" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="780" y1="392" x2="815" y2="392" stroke="#334155" stroke-width="1.5" marker-start="url(#diamond-hollow)"/>
+<text x="797" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" fill="#475569" font-weight="normal" font-style="normal" text-anchor="middle">0..10</text>
+<polyline points="772,350 772,126" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#tri-hollow)"/>
+<polyline points="550,350 550,336 817,336 817,126" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#tri-hollow)"/>
+</svg>

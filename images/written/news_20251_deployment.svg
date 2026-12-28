@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="410.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">News Reader (20251) — Deployment Diagram (Official Barem)</text>
+<polygon points="42,140 56,126 271,126 257,140" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="257,140 271,126 271,202 257,216" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="42" y="140" width="215" height="76" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="149.5" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«device»</text>
+<text x="149.5" y="174" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Mobile Application Client</text>
+<polygon points="380,74 394,60 614,60 600,74" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="600,74 614,60 614,156 600,170" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="380" y="74" width="220" height="96" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="490.0" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«server»</text>
+<text x="490.0" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Database Server</text>
+<rect x="418" y="118" width="144" height="34" rx="3" fill="#ffffff" stroke="#a16207" stroke-width="1.2"/>
+<text x="490" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">«artifact» Article Data</text>
+<polygon points="380,218 394,204 634,204 620,218" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="620,218 634,204 634,342 620,356" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="380" y="218" width="240" height="138" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="500.0" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«server»</text>
+<text x="500.0" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Server</text>
+<rect x="422" y="260" width="155" height="34" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="561" y="266" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="557" y="268.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="557" y="274" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="495.5" y="283.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Data Crawler</text>
+<rect x="422" y="310" width="155" height="34" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="561" y="316" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="557" y="318.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="557" y="324" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="495.5" y="333.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Data Pre-Processor</text>
+<line x1="500" y1="294" x2="500" y2="310" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+<polyline points="257,178 320,178 320,122 380,122" fill="none" stroke="#334155" stroke-width="1.6"/>
+<polyline points="620,326 725,326 725,122 614,122" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<text x="725" y="225" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#0f766e" font-weight="bold" font-style="normal" text-anchor="middle">writes</text>
+</svg>

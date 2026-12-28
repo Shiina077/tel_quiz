@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="440.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Company Payroll (2024II) — Deployment Diagram (Unverified Reference)</text>
+<polygon points="38,64 52,50 232,50 218,64" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="218,64 232,50 232,114 218,128" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="38" y="64" width="180" height="64" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="128.0" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«device»</text>
+<text x="128.0" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">HR Workstation</text>
+<polygon points="38,168 52,154 232,154 218,168" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="218,168 232,154 232,218 218,232" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="38" y="168" width="180" height="64" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="128.0" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«device»</text>
+<text x="128.0" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Time Clock</text>
+<polygon points="38,272 52,258 232,258 218,272" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="218,272 232,258 232,322 218,336" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="38" y="272" width="180" height="64" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="128.0" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«server»</text>
+<text x="128.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">CRM Server</text>
+<polygon points="340,108 354,94 614,94 600,108" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="600,108 614,94 614,284 600,298" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="340" y="108" width="260" height="190" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="470.0" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«server»</text>
+<text x="470.0" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Payroll App Server</text>
+<rect x="378" y="156" width="184" height="48" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="546" y="162" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="542" y="164.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="542" y="170" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="466.0" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Payroll Engine</text>
+<text x="466.0" y="193.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">(Daily Scheduler)</text>
+<rect x="378" y="228" width="184" height="48" rx="5" fill="#ffffff" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="546" y="234" width="10" height="14" rx="1" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.1"/>
+<rect x="542" y="236.5" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<rect x="542" y="242" width="7" height="3.5" rx="0.5" fill="#ffffff" stroke="#005a9e" stroke-width="1.0"/>
+<text x="466.0" y="251.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">In-Memory</text>
+<text x="466.0" y="265.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Data Warehouse</text>
+<line x1="470" y1="204" x2="470" y2="228" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-open)"/>
+<polygon points="680,168 694,154 864,154 850,168" fill="#fef9c3" stroke="#a16207" stroke-width="1.4"/>
+<polygon points="850,168 864,154 864,226 850,240" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+<rect x="680" y="168" width="170" height="72" rx="1" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="765.0" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#78350f" font-weight="normal" font-style="italic" text-anchor="middle">«external»</text>
+<text x="765.0" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Bank / Postal
+Gateway</text>
+<polyline points="218,96 290,96 290,178 340,178" fill="none" stroke="#334155" stroke-width="1.5"/>
+<line x1="218" y1="200" x2="340" y2="200" stroke="#334155" stroke-width="1.5"/>
+<polyline points="218,304 290,304 290,222 340,222" fill="none" stroke="#334155" stroke-width="1.5"/>
+<line x1="600" y1="204" x2="680" y2="204" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+</svg>

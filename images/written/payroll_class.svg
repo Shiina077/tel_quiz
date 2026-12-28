@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/></marker><marker id="arrow-solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#334155"/></marker><marker id="tri-hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L15,8 L1,15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/></marker><marker id="diamond-hollow" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/></marker><marker id="diamond-solid" viewBox="0 0 22 14" refX="1" refY="7" markerWidth="18" markerHeight="12" orient="auto"><path d="M1,7 L11,1 L21,7 L11,13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/></marker></defs>
+<text x="470.0" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Company Payroll (2024II) — Class Diagram (Unverified Reference)</text>
+<rect x="360" y="48" width="200" height="98" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="360" y="48" width="200" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="460.0" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Employee</text>
+<line x1="360" y1="120" x2="560" y2="120" stroke="#005a9e" stroke-width="1.2"/>
+<text x="368" y="93" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- empId, name</text>
+<text x="368" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- schedule: String</text>
+<text x="368" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ calculatePay()</text>
+<rect x="40" y="150" width="210" height="86" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="40" y="150" width="210" height="42" rx="3" fill="#dcfce7" stroke="#0f766e" stroke-width="1.5"/>
+<text x="145.0" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" font-weight="normal" font-style="italic" text-anchor="middle">«abstract»</text>
+<text x="145.0" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="italic" text-anchor="middle">PaymentClassification</text>
+<line x1="40" y1="210" x2="250" y2="210" stroke="#0f766e" stroke-width="1.2"/>
+<text x="48" y="225" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ calculatePay()</text>
+<rect x="360" y="162" width="200" height="110" rx="3" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="360" y="162" width="200" height="42" rx="3" fill="#dcfce7" stroke="#0f766e" stroke-width="1.5"/>
+<text x="460.0" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" font-weight="normal" font-style="italic" text-anchor="middle">«abstract»</text>
+<text x="460.0" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="italic" text-anchor="middle">Payment</text>
+<line x1="360" y1="246" x2="560" y2="246" stroke="#0f766e" stroke-width="1.2"/>
+<text x="368" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- payDate: Date</text>
+<text x="368" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- amount: double</text>
+<text x="368" y="261" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ execute()</text>
+<rect x="680" y="150" width="220" height="90" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="680" y="150" width="220" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="790.0" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">SaleRecipe / SalesReceipt</text>
+<line x1="680" y1="222" x2="900" y2="222" stroke="#005a9e" stroke-width="1.2"/>
+<text x="688" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- date: Date</text>
+<text x="688" y="211" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- amount: double</text>
+<rect x="20" y="286" width="128" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="20" y="286" width="128" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="84.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Hourly</text>
+<line x1="20" y1="342" x2="148" y2="342" stroke="#005a9e" stroke-width="1.2"/>
+<text x="28" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- hourlyRate</text>
+<text x="28" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ calcOvertime()</text>
+<rect x="164" y="286" width="120" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="164" y="286" width="120" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="224.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Salaried</text>
+<line x1="164" y1="342" x2="284" y2="342" stroke="#005a9e" stroke-width="1.2"/>
+<text x="172" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- monthlySalary</text>
+<rect x="300" y="286" width="134" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="300" y="286" width="134" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="367.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">Commissioned</text>
+<line x1="300" y1="342" x2="434" y2="342" stroke="#005a9e" stroke-width="1.2"/>
+<text x="308" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- commRate</text>
+<rect x="470" y="286" width="130" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="470" y="286" width="130" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="535.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">DirectDeposit</text>
+<line x1="470" y1="342" x2="600" y2="342" stroke="#005a9e" stroke-width="1.2"/>
+<text x="478" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- bank, acctNo</text>
+<text x="478" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ execute()</text>
+<rect x="620" y="286" width="120" height="82" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="620" y="286" width="120" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="680.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">MailMethod</text>
+<line x1="620" y1="342" x2="740" y2="342" stroke="#005a9e" stroke-width="1.2"/>
+<text x="628" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">- address</text>
+<text x="628" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ execute()</text>
+<rect x="760" y="286" width="120" height="74" rx="3" fill="#f8fafc" stroke="#005a9e" stroke-width="1.6"/>
+<rect x="760" y="286" width="120" height="30" rx="3" fill="#e0f2fe" stroke="#005a9e" stroke-width="1.5"/>
+<text x="820.0" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f172a" font-weight="bold" font-style="normal" text-anchor="middle">HoldMethod</text>
+<line x1="760" y1="334" x2="880" y2="334" stroke="#005a9e" stroke-width="1.2"/>
+<text x="768" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1e293b" font-weight="normal" font-style="normal" text-anchor="start">+ execute()</text>
+<polyline points="360,88 145,88 145,150" fill="none" stroke="#334155" stroke-width="1.5" marker-start="url(#diamond-solid)"/>
+<line x1="460" y1="138" x2="460" y2="162" stroke="#334155" stroke-width="1.5" marker-start="url(#diamond-solid)"/>
+<line x1="434" y1="330" x2="680" y2="186" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<text x="566" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#475569" font-weight="normal" font-style="normal" text-anchor="middle">uses</text>
+<polyline points="84,286 84,260 145,260 145,228" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#tri-hollow)"/>
+<polyline points="224,286 224,260 145,260" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<polyline points="367,286 367,260 145,260" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<polyline points="535,286 535,262 460,262 460,244" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#tri-hollow)"/>
+<polyline points="680,286 680,262 460,262" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+<polyline points="820,286 820,262 460,262" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+</svg>
