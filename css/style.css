@@ -335,6 +335,29 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; color: #ffffff; }
 .q-num { font-weight: 700; color: var(--accent); font-size: 0.92rem; }
 .q-text { font-size: 1.07rem; font-weight: 600; color: var(--q-heading); margin: 0 0 14px; line-height: 1.65; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 
+/* Real exam UML / PERT diagrams */
+.q-diagram { margin: 0 0 16px; text-align: center; }
+.diagram-frame {
+  display: inline-block; max-width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: zoom-in;
+  box-shadow: var(--shadow-sm);
+}
+.diagram-frame img {
+  display: block; max-width: 100%; max-height: 360px; width: auto; height: auto; margin: 0 auto;
+}
+.diagram-frame.diagram-zoomed {
+  cursor: zoom-out;
+  width: 100%;
+}
+.diagram-frame.diagram-zoomed img {
+  max-height: 760px; width: 100%;
+}
+.diagram-caption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
 .options { display: flex; flex-direction: column; gap: 10px; }
 .opt {
   display: flex; align-items: flex-start; gap: 12px;

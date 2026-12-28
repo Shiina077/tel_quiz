@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS questions (
   exp_wrong_vi TEXT,
   exp_note_en TEXT,
   exp_note_vi TEXT,
+  image_path TEXT,
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE(subject_id, chapter_num, question_num),
   FOREIGN KEY(subject_id, chapter_num) REFERENCES chapters(subject_id, chapter_num) ON DELETE CASCADE

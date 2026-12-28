@@ -145,6 +145,13 @@ function main() {
         if (q.exp[sec].en != null) mathSpans += checkTextField(`${base}.exp.${sec}.en`, q.exp[sec].en, errors, q.opts.length);
         if (q.exp[sec].vi != null) mathSpans += checkTextField(`${base}.exp.${sec}.vi`, q.exp[sec].vi, errors, q.opts.length);
       }
+
+      if (q.image != null) {
+        const imgAbs = path.join(ROOT_DIR, q.image);
+        if (!fs.existsSync(imgAbs)) {
+          errors.push(`MISSING_IMAGE ${base}: ${q.image}`);
+        }
+      }
     }
   }
 

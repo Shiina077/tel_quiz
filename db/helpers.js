@@ -35,7 +35,8 @@ function formatQuestionRow(qRow, optRows) {
       rule: { en: qRow.exp_rule_en || null, vi: qRow.exp_rule_vi || null },
       wrong: { en: qRow.exp_wrong_en || null, vi: qRow.exp_wrong_vi || null },
       note: { en: qRow.exp_note_en || null, vi: qRow.exp_note_vi || null }
-    }
+    },
+    image: qRow.image_path || null
   };
 }
 

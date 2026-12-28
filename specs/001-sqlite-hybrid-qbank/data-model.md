@@ -33,6 +33,7 @@
 | `exp_rule_en` / `exp_rule_vi` | `TEXT` | nullable | Solution & rule |
 | `exp_wrong_en` / `exp_wrong_vi` | `TEXT` | nullable | Why wrong options fail |
 | `exp_note_en` / `exp_note_vi` | `TEXT` | nullable | Exam / PDF / typo notes |
+| `image_path` | `TEXT` | nullable | Relative path to official exam UML/PERT diagram PNG (e.g. `images/se/se_20252_q2.png`) |
 | `updated_at` | `TEXT` | `NOT NULL DEFAULT (datetime('now'))` | ISO-like UTC timestamp |
 | — | — | `UNIQUE(subject_id, chapter_num, question_num)` | Natural key |
 

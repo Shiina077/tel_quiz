@@ -30,6 +30,7 @@ const I18N = {
     bookmarkedBtn: "Bookmarked",
     reviewFlagBtn: "Flag for Review",
     reviewFlaggedBtn: "Flagged",
+    diagramZoomHint: "Click diagram to zoom",
     correctTitle: "✓ Correct!",
     wrongTitle: "✗ Incorrect",
     answerLabel: "Answer",
@@ -91,6 +92,7 @@ const I18N = {
     bookmarkedBtn: "Đã đánh dấu",
     reviewFlagBtn: "Cờ xem lại",
     reviewFlaggedBtn: "Đã gắn cờ",
+    diagramZoomHint: "Nhấn vào hình để phóng to",
     correctTitle: "✓ Chính xác!",
     wrongTitle: "✗ Chưa đúng",
     answerLabel: "Đáp án",
@@ -980,6 +982,15 @@ function renderQuestion() {
     expHtml = renderExplanationHtml(q, right, ansLetters, item.optOrder, tr);
   }
 
+  const diagramHtml = q.image
+    ? `<figure class="q-diagram">
+         <div class="diagram-frame" id="diagramFrame" title="${escapeHtml(tr.diagramZoomHint)}">
+           <img src="${escapeHtml(q.image)}" alt="${escapeHtml(`${unit} ${q.ch} Q${q.n} diagram`)}" loading="lazy" />
+         </div>
+         <figcaption class="diagram-caption">${escapeHtml(tr.diagramZoomHint)}</figcaption>
+       </figure>`
+    : "";
+
   const canCheck = !locked && picked.size > 0 && state.mode === "practice" && !state.mock.active;
   const markLabel = state.mock.active
     ? (isMarked ? tr.reviewFlaggedBtn : tr.reviewFlagBtn)
@@ -997,6 +1008,7 @@ function renderQuestion() {
       </div>
     </div>
     <h2 class="q-text">${escapeHtml(locText(q.q))}</h2>
+    ${diagramHtml}
     <div class="options">${optsHtml}</div>
     ${expHtml}
     <div class="actions">
@@ -1016,6 +1028,10 @@ function renderQuestion() {
   `;
   renderMath(elCard);
 
+  const diagFrame = document.getElementById("diagramFrame");
+  if (diagFrame) {
+    diagFrame.onclick = () => diagFrame.classList.toggle("diagram-zoomed");
+  }
   const btnMark = document.getElementById("btnMark");
   if (btnMark) btnMark.onclick = () => toggleBookmarkOrFlag();
 
