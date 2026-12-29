@@ -5,7 +5,7 @@
 ### `subjects`
 | Column | Type | Constraints | Notes |
 |---|---|---|---|
-| `id` | `TEXT` | `PRIMARY KEY` | e.g. `ice`, `cn` |
+| `id` | `TEXT` | `PRIMARY KEY` | e.g. `ice`, `cn`, `se`, `es` |
 | `sort_order` | `INTEGER` | `NOT NULL` | Display order |
 | `name_en` / `name_vi` | `TEXT` | `NOT NULL` | Subject display name |
 | `meta_en` / `meta_vi` | `TEXT` | `NOT NULL` | Short description |
