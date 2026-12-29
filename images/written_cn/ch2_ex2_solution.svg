@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 225" width="858" height="225" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+  <text x="429.0" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Manchester Decoding Solution: 1110011010 (Slide p26 rule: L→H = 1, H→L = 0)</text>
+  <rect x="259" y="54" width="68" height="88" fill="#fef3c7" rx="4"/>
+  <text x="293" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">width T</text>
+  <rect x="395" y="54" width="68" height="88" fill="#fef3c7" rx="4"/>
+  <text x="429" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">width T</text>
+  <rect x="463" y="54" width="68" height="88" fill="#fef3c7" rx="4"/>
+  <text x="497" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">width T</text>
+  <rect x="531" y="54" width="68" height="88" fill="#fef3c7" rx="4"/>
+  <text x="565" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">width T</text>
+  <line x1="89" y1="56" x2="89" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="157" y1="56" x2="157" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="225" y1="56" x2="225" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="293" y1="56" x2="293" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="361" y1="56" x2="361" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="429" y1="56" x2="429" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="497" y1="56" x2="497" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="565" y1="56" x2="565" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="633" y1="56" x2="633" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="701" y1="56" x2="701" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="769" y1="56" x2="769" y2="170" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="72.0" y="158" text-anchor="middle" font-size="10" fill="#94a3b8">½ bit</text>
+  <text x="786.0" y="158" text-anchor="middle" font-size="10" fill="#94a3b8">½ bit</text>
+  <text x="123" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">1</text>
+  <text x="123" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">L→H</text>
+  <text x="191" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">1</text>
+  <text x="191" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">L→H</text>
+  <text x="259" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">1</text>
+  <text x="259" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">L→H</text>
+  <text x="327" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#7c3aed">0</text>
+  <text x="327" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">H→L</text>
+  <text x="395" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#7c3aed">0</text>
+  <text x="395" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">H→L</text>
+  <text x="463" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">1</text>
+  <text x="463" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">L→H</text>
+  <text x="531" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">1</text>
+  <text x="531" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">L→H</text>
+  <text x="599" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#7c3aed">0</text>
+  <text x="599" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">H→L</text>
+  <text x="667" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">1</text>
+  <text x="667" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">L→H</text>
+  <text x="735" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#7c3aed">0</text>
+  <text x="735" y="174" text-anchor="middle" font-size="9.5" fill="#64748b">H→L</text>
+  <line x1="45" y1="98.0" x2="813" y2="98.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="41" y="70" text-anchor="end" font-size="10.5" fill="#64748b">+V</text>
+  <text x="41" y="134" text-anchor="end" font-size="10.5" fill="#64748b">−V</text>
+  <path d="M 55.0 66.0 L 89.0 66.0 L 89.0 66.0 L 89.0 130.0 L 123.0 130.0 L 123.0 130.0 L 123.0 66.0 L 157.0 66.0 L 157.0 66.0 L 157.0 130.0 L 191.0 130.0 L 191.0 130.0 L 191.0 66.0 L 225.0 66.0 L 225.0 66.0 L 225.0 130.0 L 259.0 130.0 L 259.0 130.0 L 259.0 66.0 L 293.0 66.0 L 327.0 66.0 L 327.0 66.0 L 327.0 130.0 L 361.0 130.0 L 361.0 130.0 L 361.0 66.0 L 395.0 66.0 L 395.0 66.0 L 395.0 130.0 L 429.0 130.0 L 463.0 130.0 L 463.0 130.0 L 463.0 66.0 L 497.0 66.0 L 497.0 66.0 L 497.0 130.0 L 531.0 130.0 L 531.0 130.0 L 531.0 66.0 L 565.0 66.0 L 599.0 66.0 L 599.0 66.0 L 599.0 130.0 L 633.0 130.0 L 667.0 130.0 L 667.0 130.0 L 667.0 66.0 L 701.0 66.0 L 735.0 66.0 L 735.0 66.0 L 735.0 130.0 L 769.0 130.0 L 769.0 130.0 L 769.0 66.0 L 803.0 66.0" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/>
+  <text x="429.0" y="206" text-anchor="middle" font-size="11" fill="#475569">Decoded 10 bits (Slide p26): 1110011010  ·  (If inverted IEEE 802.3 convention H→L=1: 0001100101)</text>
+</svg>

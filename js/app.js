@@ -75,6 +75,11 @@ const I18N = {
     mockEmptyPoolNotice: "Mock pool reset to full question bank.",
     seMcqTab: n => `📝 MCQ Quiz (${n})`,
     seWrittenTab: n => `📐 Written Diagrams Lab (${n})`,
+    cnWrittenTab: n => `📐 Written Problems Lab (${n})`,
+    mockTabMixed: "🎲 Mixed from Chapters",
+    mockTabExams: n => `📋 Past Exam Papers (${n})`,
+    mockExamSetMin: "Duration (min)",
+    mockStartPastExam: "Start Past Exam",
     fullExamBtn: "🎓 Full SE Final (1 Case Study + 30 MCQs · 75 min)",
     fullExamTitle: "🎓 Full SE Final",
     partMcqTab: "Part 1: 30 MCQs (6.0)",
@@ -176,6 +181,11 @@ const I18N = {
     mockEmptyPoolNotice: "Đã đặt lại kho câu thi thử về toàn bộ ngân hàng câu hỏi.",
     seMcqTab: n => `📝 Trắc nghiệm (${n})`,
     seWrittenTab: n => `📐 Phòng lab Sơ đồ tự luận (${n})`,
+    cnWrittenTab: n => `📐 Phòng lab Bài tập tự luận (${n})`,
+    mockTabMixed: "🎲 Trộn từ các chương",
+    mockTabExams: n => `📋 Đề thi cũ gốc (${n})`,
+    mockExamSetMin: "Thời gian (phút)",
+    mockStartPastExam: "Bắt đầu đề thi",
     fullExamBtn: "🎓 Thi thử trọn bộ CNPM (1 Tự luận + 30 Trắc nghiệm · 75 phút)",
     fullExamTitle: "🎓 Thi trọn bộ CNPM",
     partMcqTab: "Phần 1: 30 Câu TN (6.0đ)",
@@ -338,6 +348,8 @@ const state = {
   seView: "mcq",        // "mcq" | "written"
   filter: "all",        // "all" | "bookmarked" | "origin:exam" | "origin:ai" | ch id
   mockOrigin: "all",    // "all" | "exam" | "ai"
+  mockSetupTab: "mixed", // "mixed" | "exams"
+  selectedExamSetId: null,
   mode: "practice",     // "practice" | "exam"
   shuffleQ: false,
   shuffleOpt: false,
@@ -352,6 +364,8 @@ const state = {
   written: {
     caseIdx: 0,
     partIdx: 0,
+    caseIdxBySubj: {},
+    partIdxBySubj: {},
     revealed: {},       // `${caseId}:${partId}` -> boolean
     scratch: savedWritten.scratch,
     checks: savedWritten.checks,
@@ -362,6 +376,7 @@ const state = {
   mock: {
     active: false,
     isFullExam: false,
+    examSetTitle: null,
     fullSection: "mcq", // "mcq" | "written"
     writtenCaseId: null,
     submitted: false,
@@ -556,10 +571,15 @@ function applyStaticI18n() {
   document.getElementById("lblMockOrigin").textContent = tr.mockOriginLabel;
   document.getElementById("lblMockCustomQ").textContent = tr.mockCustomQ;
   document.getElementById("lblMockCustomM").textContent = tr.mockCustomM;
+  document.getElementById("lblMockExamSetMin").textContent = tr.mockExamSetMin;
   document.getElementById("btnResetMockPool").textContent = tr.mockResetPool;
   document.getElementById("btnMockCancel").textContent = tr.mockCancel;
   document.getElementById("btnStartMock").textContent = tr.mockStart;
-  document.getElementById("mockBarTitle").textContent = state.mock.isFullExam ? tr.fullExamTitle : tr.mockBarTitle;
+  document.getElementById("btnStartPastExam").textContent = tr.mockStartPastExam;
+  document.getElementById("btnMockTabMixed").textContent = tr.mockTabMixed;
+  document.getElementById("mockBarTitle").textContent = state.mock.examSetTitle
+    ? `⏱ ${state.mock.examSetTitle}`
+    : (state.mock.isFullExam ? tr.fullExamTitle : tr.mockBarTitle);
   document.getElementById("btnMockExit").textContent = tr.mockExit;
   document.getElementById("btnMockSubmit").textContent = tr.mockSubmit;
   const elBtnFull = document.getElementById("btnStartFullExam");
@@ -570,11 +590,14 @@ function applyStaticI18n() {
   if (elPw) elPw.textContent = tr.partWrittenTab;
   const elSeM = document.getElementById("btnSeMcq");
   const elSeW = document.getElementById("btnSeWritten");
+  const curSubj = activeSubject();
   if (elSeM) {
-    const seSubj = SUBJECTS.find(s => s.id === "se");
-    elSeM.textContent = tr.seMcqTab(seSubj ? seSubj.questions.length : 0);
+    elSeM.textContent = tr.seMcqTab(curSubj ? curSubj.questions.length : 0);
   }
-  if (elSeW) elSeW.textContent = tr.seWrittenTab(writtenCases().length);
+  if (elSeW) {
+    const wc = writtenCases(state.subject).length;
+    elSeW.textContent = state.subject === "cn" ? tr.cnWrittenTab(wc) : tr.seWrittenTab(wc);
+  }
   elNav.title = tr.navTitle;
   document.getElementById("footerText").innerHTML = tr.footer;
   document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -584,10 +607,18 @@ function applyStaticI18n() {
   updateSeChrome();
 }
 
-function writtenCases() {
-  return (window.WRITTEN_SE_DATA && Array.isArray(window.WRITTEN_SE_DATA.caseStudies))
-    ? window.WRITTEN_SE_DATA.caseStudies
-    : [];
+function writtenCases(subjId = state.subject) {
+  if (subjId === "se") {
+    return (window.WRITTEN_SE_DATA && Array.isArray(window.WRITTEN_SE_DATA.caseStudies))
+      ? window.WRITTEN_SE_DATA.caseStudies
+      : [];
+  }
+  if (subjId === "cn") {
+    return (window.WRITTEN_CN_DATA && Array.isArray(window.WRITTEN_CN_DATA.caseStudies))
+      ? window.WRITTEN_CN_DATA.caseStudies
+      : [];
+  }
+  return [];
 }
 
 function saveWrittenState() {
@@ -640,14 +671,24 @@ function calcCaseScore(cs) {
 }
 
 function updateSeChrome() {
-  const isSe = state.subject === "se" && writtenCases().length > 0;
-  elSeModeBar.classList.toggle("hidden", !isSe || state.mock.active);
+  const tr = t();
+  const cases = writtenCases(state.subject);
+  const hasWritten = cases.length > 0;
+  const isSe = state.subject === "se" && writtenCases("se").length > 0;
+  elSeModeBar.classList.toggle("hidden", !hasWritten || state.mock.active);
   const elBtnFull = document.getElementById("btnStartFullExam");
   if (elBtnFull) elBtnFull.classList.toggle("hidden", !isSe);
   const btnM = document.getElementById("btnSeMcq");
   const btnW = document.getElementById("btnSeWritten");
-  if (btnM) btnM.classList.toggle("active", state.seView === "mcq");
-  if (btnW) btnW.classList.toggle("active", state.seView === "written");
+  if (btnM) {
+    const curSubj = activeSubject();
+    btnM.textContent = tr.seMcqTab(curSubj ? curSubj.questions.length : 0);
+    btnM.classList.toggle("active", state.seView === "mcq");
+  }
+  if (btnW) {
+    btnW.textContent = state.subject === "cn" ? tr.cnWrittenTab(cases.length) : tr.seWrittenTab(cases.length);
+    btnW.classList.toggle("active", state.seView === "written");
+  }
 }
 
 function setLanguage(lang) {
@@ -704,7 +745,10 @@ function selectSubject(subjId) {
   state.subject = subjId;
   state.subjectPickerOpen = false;
   state.subjectSearch = "";
-  if (subjId !== "se") state.seView = "mcq";
+  if (writtenCases(subjId).length === 0) state.seView = "mcq";
+  else state.seView = "mcq";
+  state.mockSetupTab = "mixed";
+  state.selectedExamSetId = null;
   const subj = activeSubject();
   const saved = state.lastFilter[subjId];
   state.filter = isValidFilterForSubject(subj, saved) ? saved : "all";
@@ -979,6 +1023,74 @@ function getUnseenIndices(subjId, originFilter = state.mockOrigin) {
   return { unseen, total: eligible.length };
 }
 
+function renderExamSetsSetup() {
+  const tr = t();
+  const subj = activeSubject();
+  const sets = (subj && Array.isArray(subj.examSets)) ? subj.examSets : [];
+  const tabsEl = document.getElementById("mockModeTabs");
+  const mixedPane = document.getElementById("mockMixedPane");
+  const examsPane = document.getElementById("mockExamSetsPane");
+  const btnStartMixed = document.getElementById("btnStartMock");
+  const btnStartPast = document.getElementById("btnStartPastExam");
+  const btnResetPool = document.getElementById("btnResetMockPool");
+  const poolEl = document.getElementById("mockPoolInfo");
+
+  if (!sets.length) {
+    state.mockSetupTab = "mixed";
+    if (tabsEl) tabsEl.classList.add("hidden");
+    if (mixedPane) mixedPane.classList.remove("hidden");
+    if (examsPane) examsPane.classList.add("hidden");
+    if (btnStartMixed) btnStartMixed.classList.remove("hidden");
+    if (btnStartPast) btnStartPast.classList.add("hidden");
+    if (btnResetPool) btnResetPool.classList.remove("hidden");
+    if (poolEl) poolEl.classList.remove("hidden");
+    return;
+  }
+
+  if (!state.selectedExamSetId || !sets.some(e => e.id === state.selectedExamSetId)) {
+    state.selectedExamSetId = sets[0].id;
+    const minEl = document.getElementById("mockExamSetMins");
+    if (minEl) minEl.value = sets[0].durationMin || 45;
+  }
+
+  if (tabsEl) {
+    tabsEl.classList.remove("hidden");
+    document.getElementById("btnMockTabMixed").classList.toggle("active", state.mockSetupTab === "mixed");
+    const tabEx = document.getElementById("btnMockTabExams");
+    tabEx.textContent = tr.mockTabExams(sets.length);
+    tabEx.classList.toggle("active", state.mockSetupTab === "exams");
+  }
+
+  const inExams = state.mockSetupTab === "exams";
+  if (mixedPane) mixedPane.classList.toggle("hidden", inExams);
+  if (examsPane) examsPane.classList.toggle("hidden", !inExams);
+  if (btnStartMixed) btnStartMixed.classList.toggle("hidden", inExams);
+  if (btnStartPast) btnStartPast.classList.toggle("hidden", !inExams);
+  if (btnResetPool) btnResetPool.classList.toggle("hidden", inExams);
+  if (poolEl) poolEl.classList.toggle("hidden", inExams);
+
+  const listEl = document.getElementById("mockExamSetList");
+  if (listEl) {
+    listEl.innerHTML = "";
+    sets.forEach(es => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `mock-exam-card ${state.selectedExamSetId === es.id ? "active" : ""}`;
+      btn.innerHTML = `
+        <span class="mock-exam-card-title">${escapeHtml(locText(es.title))}</span>
+        <span class="mock-exam-card-meta">${escapeHtml(tr.qCount(es.count))} · ${es.durationMin}m</span>
+      `;
+      btn.onclick = () => {
+        state.selectedExamSetId = es.id;
+        const minEl = document.getElementById("mockExamSetMins");
+        if (minEl) minEl.value = es.durationMin || 45;
+        renderExamSetsSetup();
+      };
+      listEl.appendChild(btn);
+    });
+  }
+}
+
 function updateMockPoolInfo() {
   const subj = activeSubject();
   const hasAi = Boolean(subj && (subj.aiCount || 0) > 0);
@@ -998,9 +1110,11 @@ function updateMockPoolInfo() {
     }
   }
   const el = document.getElementById("mockPoolInfo");
-  if (!el) return;
-  const { unseen, total } = getUnseenIndices(state.subject, state.mockOrigin);
-  el.textContent = t().mockPoolInfo(unseen.length, total);
+  if (el) {
+    const { unseen, total } = getUnseenIndices(state.subject, state.mockOrigin);
+    el.textContent = t().mockPoolInfo(unseen.length, total);
+  }
+  renderExamSetsSetup();
 }
 
 function stratifiedPick(indices, count, qs) {
@@ -1075,7 +1189,9 @@ function updateMockBar() {
   }).length;
   document.getElementById("mockMeta").textContent = t().mockMeta(ans, state.deck.length, state.mock.flags.size);
   document.getElementById("btnMockSubmit").disabled = state.mock.submitted;
-  document.getElementById("mockBarTitle").textContent = state.mock.isFullExam ? t().fullExamTitle : t().mockBarTitle;
+  document.getElementById("mockBarTitle").textContent = state.mock.examSetTitle
+    ? `⏱ ${state.mock.examSetTitle}`
+    : (state.mock.isFullExam ? t().fullExamTitle : t().mockBarTitle);
   elMockSecTabs.classList.toggle("hidden", !state.mock.isFullExam);
   if (state.mock.isFullExam) {
     document.getElementById("btnMockPartMcq").classList.toggle("active", state.mock.fullSection === "mcq");
@@ -1164,6 +1280,7 @@ function startMockExam(qCount, minutes, { isFullExam = false } = {}) {
 
   state.mock.active = true;
   state.mock.isFullExam = Boolean(isFullExam && chosenWrittenId);
+  state.mock.examSetTitle = null;
   state.mock.fullSection = "mcq";
   state.mock.writtenCaseId = chosenWrittenId;
   state.mock.submitted = false;
@@ -1207,6 +1324,78 @@ function startMockExam(qCount, minutes, { isFullExam = false } = {}) {
   render();
 }
 
+function startPastExamMock(examSetId, minutes) {
+  const subj = activeSubject();
+  const qs = activeQuestions();
+  if (!subj || !qs.length) return;
+  const examSet = (subj.examSets || []).find(e => e.id === examSetId);
+  if (!examSet) return;
+  const pairs = qs
+    .map((q, idx) => ({ q, idx }))
+    .filter(({ q }) => q.examSetId === examSetId)
+    .sort((a, b) => (a.q.examOrder || 0) - (b.q.examOrder || 0));
+  if (!pairs.length) return;
+
+  if (!state.mock.active) {
+    state.mock.savedPractice = {
+      filter: state.filter,
+      seView: state.seView,
+      mode: state.mode,
+      deck: state.deck,
+      cur: state.cur,
+      picks: state.picks,
+      checked: state.checked,
+      isCustomDeck: state.isCustomDeck,
+      finished: state.finished
+    };
+  }
+  stopMockTimer();
+
+  const durSec = Math.max(60, Math.round((Number(minutes) || examSet.durationMin || 45) * 60));
+  state.mock.active = true;
+  state.mock.isFullExam = false;
+  state.mock.examSetTitle = locText(examSet.title);
+  state.mock.fullSection = "mcq";
+  state.mock.writtenCaseId = null;
+  state.mock.submitted = false;
+  state.mock.qCount = pairs.length;
+  state.mock.durationSec = durSec;
+  state.mock.remainingSec = durSec;
+  state.mock.elapsedSec = 0;
+  state.mock.flags = new Set();
+
+  state.mode = "exam";
+  state.picks = {};
+  state.checked = {};
+  state.finished = false;
+  state.isCustomDeck = true;
+  state.cur = 0;
+  state.deck = pairs.map(({ idx }) => {
+    const base = qs[idx].opts.map((_, i) => i);
+    return { qIdx: idx, optOrder: state.shuffleOpt ? shuffleOptionOrder(qs[idx]) : base };
+  });
+
+  elMockSetup.classList.add("hidden");
+  elControls.classList.add("hidden");
+  showNotice("");
+  buildSubjectBar();
+  updateMockPoolInfo();
+  updateSeChrome();
+
+  state.mock.timerId = setInterval(() => {
+    if (!state.mock.active || state.mock.submitted) {
+      stopMockTimer();
+      return;
+    }
+    state.mock.remainingSec = Math.max(0, state.mock.remainingSec - 1);
+    state.mock.elapsedSec++;
+    updateMockBar();
+    if (state.mock.remainingSec === 0) submitMockExam();
+  }, 1000);
+
+  render();
+}
+
 function submitMockExam() {
   if (!state.mock.active) return;
   stopMockTimer();
@@ -1228,6 +1417,7 @@ function exitMockExam() {
   state.mock.active = false;
   state.mock.isFullExam = false;
   state.mock.fullSection = "mcq";
+  state.mock.examSetTitle = null;
   state.mock.writtenCaseId = null;
   state.mock.submitted = false;
   state.mock.flags = new Set();
@@ -1597,18 +1787,20 @@ function renderWrittenLab() {
   const inFullMock = state.mock.active && state.mock.isFullExam;
   const lockedByMock = inFullMock && !state.mock.submitted;
 
-  let activeIdx = state.written.caseIdx;
+  let activeIdx = state.written.caseIdxBySubj[state.subject] ?? 0;
   if (inFullMock && state.mock.writtenCaseId) {
     const found = cases.findIndex(c => c.id === state.mock.writtenCaseId);
     if (found >= 0) activeIdx = found;
   }
   if (activeIdx < 0 || activeIdx >= cases.length) activeIdx = 0;
   state.written.caseIdx = activeIdx;
+  state.written.caseIdxBySubj[state.subject] = activeIdx;
   const cs = cases[activeIdx];
   const parts = cs.parts || [];
-  let pIdx = state.written.partIdx;
+  let pIdx = state.written.partIdxBySubj[state.subject] ?? 0;
   if (pIdx < 0 || pIdx >= parts.length) pIdx = 0;
   state.written.partIdx = pIdx;
+  state.written.partIdxBySubj[state.subject] = pIdx;
   const part = parts[pIdx];
 
   const isVerified = cs.sourceStatus === "verified_lecturer";
@@ -1639,6 +1831,15 @@ function renderWrittenLab() {
     <button type="button" class="w-part-tab ${idx === pIdx ? "active" : ""}" data-pidx="${idx}">
       ${escapeHtml(locText(p.label))} (${p.points.toFixed(2)})
     </button>`).join("");
+
+  const promptDiagHtml = part.promptDiagram
+    ? `<figure class="q-diagram w-prompt-diagram">
+         <div class="diagram-frame" id="writtenPromptDiagramFrame" title="${escapeHtml(tr.diagramZoomHint)}">
+           <img src="${escapeHtml(part.promptDiagram)}" alt="${escapeHtml(`${locText(cs.title)} - ${locText(part.label)} prompt`)}" loading="lazy" />
+         </div>
+         <figcaption class="diagram-caption">${escapeHtml(tr.diagramZoomHint)}</figcaption>
+       </figure>`
+    : "";
 
   const modelDiagHtml = part.diagram
     ? `<figure class="q-diagram">
@@ -1717,6 +1918,7 @@ function renderWrittenLab() {
     <div class="card">
       <div class="w-parts-tabs">${partTabsHtml}</div>
       <div class="q-text" style="font-size:0.99rem; white-space:pre-line;">${escapeHtml(locText(part.prompt))}</div>
+      ${promptDiagHtml}
       <label class="w-scratch-label" for="wScratch">${escapeHtml(tr.writtenScratchLabel)}</label>
       <textarea id="wScratch" class="w-scratchpad" placeholder="${escapeHtml(tr.writtenScratchPlaceholder)}">${escapeHtml(scratchVal)}</textarea>
       ${lockedByMock ? "" : `
@@ -1729,16 +1931,22 @@ function renderWrittenLab() {
   `;
 
   // Bind events
+  renderMath(elWrittenLab);
   elWrittenLab.querySelectorAll(".w-case-pill").forEach(btn => {
     btn.onclick = () => {
-      state.written.caseIdx = Number(btn.dataset.cidx);
+      const next = Number(btn.dataset.cidx);
+      state.written.caseIdx = next;
       state.written.partIdx = 0;
+      state.written.caseIdxBySubj[state.subject] = next;
+      state.written.partIdxBySubj[state.subject] = 0;
       renderWrittenLab();
     };
   });
   elWrittenLab.querySelectorAll(".w-part-tab").forEach(btn => {
     btn.onclick = () => {
-      state.written.partIdx = Number(btn.dataset.pidx);
+      const next = Number(btn.dataset.pidx);
+      state.written.partIdx = next;
+      state.written.partIdxBySubj[state.subject] = next;
       renderWrittenLab();
     };
   });
@@ -1756,6 +1964,8 @@ function renderWrittenLab() {
       renderWrittenLab();
     };
   }
+  const pdiag = document.getElementById("writtenPromptDiagramFrame");
+  if (pdiag) pdiag.onclick = () => pdiag.classList.toggle("diagram-zoomed");
   const diag = document.getElementById("writtenDiagramFrame");
   if (diag) diag.onclick = () => diag.classList.toggle("diagram-zoomed");
   const btnResetRub = document.getElementById("btnResetPartRubric");
@@ -1780,7 +1990,7 @@ function renderWrittenLab() {
 function render() {
   updateSeChrome();
   const showingWritten = (state.mock.active && state.mock.isFullExam && state.mock.fullSection === "written" && !state.finished)
-    || (!state.mock.active && state.subject === "se" && state.seView === "written");
+    || (!state.mock.active && writtenCases(state.subject).length > 0 && state.seView === "written");
 
   if (showingWritten) {
     elControls.classList.add("hidden");
@@ -1950,6 +2160,19 @@ function bindControls() {
     saveMockPool();
     updateMockPoolInfo();
     showNotice(t().mockEmptyPoolNotice);
+  };
+  document.getElementById("btnMockTabMixed").onclick = () => {
+    state.mockSetupTab = "mixed";
+    renderExamSetsSetup();
+  };
+  document.getElementById("btnMockTabExams").onclick = () => {
+    state.mockSetupTab = "exams";
+    renderExamSetsSetup();
+  };
+  document.getElementById("btnStartPastExam").onclick = () => {
+    if (!state.selectedExamSetId) return;
+    const mins = Number(document.getElementById("mockExamSetMins").value) || 45;
+    startPastExamMock(state.selectedExamSetId, mins);
   };
   document.getElementById("btnStartMock").onclick = () => {
     const qN = Number(document.getElementById("mockCustomQ").value) || 30;

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="css/style.css?v=20261229b" />
+  <link rel="stylesheet" href="css/style.css?v=20261229c" />
 </head>
 <body>
   <header>
@@ -94,21 +94,33 @@
             <strong id="lblMockSetupTitle">Timed Mock Exam (Non-Repeating)</strong>
             <span class="mock-pool-info" id="mockPoolInfo">Unseen pool: 0 / 0 remaining</span>
           </div>
-          <div class="mock-origin-row hidden" id="mockOriginRow" role="group" aria-label="Question source filter">
-            <span class="mock-origin-label" id="lblMockOrigin">Source:</span>
-            <div class="mock-origin-pills" id="mockOriginPills">
-              <button type="button" class="pill active" data-origin="all" id="btnMockOriginAll">All</button>
-              <button type="button" class="pill" data-origin="exam" id="btnMockOriginExam">Real Exam Only</button>
-              <button type="button" class="pill pill-ai" data-origin="ai" id="btnMockOriginAi">✦ AI Only</button>
+          <div class="mock-mode-tabs hidden" id="mockModeTabs" role="tablist" aria-label="Mock exam mode">
+            <button type="button" class="mock-mode-tab active" data-tab="mixed" id="btnMockTabMixed">🎲 Mixed from Chapters</button>
+            <button type="button" class="mock-mode-tab" data-tab="exams" id="btnMockTabExams">📋 Past Exam Papers</button>
+          </div>
+          <div id="mockMixedPane">
+            <div class="mock-origin-row hidden" id="mockOriginRow" role="group" aria-label="Question source filter">
+              <span class="mock-origin-label" id="lblMockOrigin">Source:</span>
+              <div class="mock-origin-pills" id="mockOriginPills">
+                <button type="button" class="pill active" data-origin="all" id="btnMockOriginAll">All</button>
+                <button type="button" class="pill" data-origin="exam" id="btnMockOriginExam">Real Exam Only</button>
+                <button type="button" class="pill pill-ai" data-origin="ai" id="btnMockOriginAi">✦ AI Only</button>
+              </div>
+            </div>
+            <div class="mock-presets" id="mockPresets">
+              <button type="button" class="pill" data-q="20" data-m="20">20 Qs · 20 min</button>
+              <button type="button" class="pill active" data-q="30" data-m="35">30 Qs · 35 min</button>
+              <button type="button" class="pill" data-q="40" data-m="45">40 Qs · 45 min</button>
+              <div class="mock-custom">
+                <label><span id="lblMockCustomQ">Qs</span> <input type="number" id="mockCustomQ" min="5" max="100" value="30" /></label>
+                <label><span id="lblMockCustomM">Min</span> <input type="number" id="mockCustomM" min="1" max="180" value="35" /></label>
+              </div>
             </div>
           </div>
-          <div class="mock-presets" id="mockPresets">
-            <button type="button" class="pill" data-q="20" data-m="20">20 Qs · 20 min</button>
-            <button type="button" class="pill active" data-q="30" data-m="35">30 Qs · 35 min</button>
-            <button type="button" class="pill" data-q="40" data-m="45">40 Qs · 45 min</button>
-            <div class="mock-custom">
-              <label><span id="lblMockCustomQ">Qs</span> <input type="number" id="mockCustomQ" min="5" max="100" value="30" /></label>
-              <label><span id="lblMockCustomM">Min</span> <input type="number" id="mockCustomM" min="1" max="180" value="35" /></label>
+          <div id="mockExamSetsPane" class="hidden">
+            <div class="mock-exam-grid" id="mockExamSetList"></div>
+            <div class="mock-exam-timer-row">
+              <label><span id="lblMockExamSetMin">Duration (min)</span> <input type="number" id="mockExamSetMins" min="1" max="180" value="45" /></label>
             </div>
           </div>
           <div class="mock-setup-actions">
@@ -119,6 +131,7 @@
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn btn-sm" id="btnMockCancel">Cancel</button>
               <button type="button" class="btn btn-sm btn-primary" id="btnStartMock">Start Mock Exam</button>
+              <button type="button" class="btn btn-sm btn-primary hidden" id="btnStartPastExam">Start Past Exam</button>
             </div>
           </div>
         </div>
@@ -145,9 +158,10 @@
     Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Semester 2026.1.
   </footer>
 
-  <script src="data/qbank.bundle.js?v=20261229b"></script>
-  <script src="data/ai_qbank.bundle.js?v=20261229b"></script>
-  <script src="data/written_se.js?v=20261229b"></script>
-  <script src="js/app.js?v=20261229b"></script>
+  <script src="data/qbank.bundle.js?v=20261229c"></script>
+  <script src="data/ai_qbank.bundle.js?v=20261229c"></script>
+  <script src="data/written_se.js?v=20261229c"></script>
+  <script src="data/written_cn.js?v=20261229c"></script>
+  <script src="js/app.js?v=20261229c"></script>
 </body>
 </html>

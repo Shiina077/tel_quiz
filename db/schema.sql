@@ -20,6 +20,15 @@ CREATE TABLE IF NOT EXISTS chapters (
   UNIQUE(subject_id, chapter_num)
 );
 
+CREATE TABLE IF NOT EXISTS exam_sets (
+  id TEXT PRIMARY KEY,
+  subject_id TEXT NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+  sort_order INTEGER NOT NULL,
+  title_en TEXT NOT NULL,
+  title_vi TEXT NOT NULL,
+  duration_min INTEGER NOT NULL DEFAULT 45
+);
+
 CREATE TABLE IF NOT EXISTS questions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   subject_id TEXT NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
@@ -36,6 +45,8 @@ CREATE TABLE IF NOT EXISTS questions (
   exp_note_en TEXT,
   exp_note_vi TEXT,
   image_path TEXT,
+  exam_set_id TEXT REFERENCES exam_sets(id) ON DELETE SET NULL,
+  exam_order INTEGER,
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE(subject_id, chapter_num, question_num),
   FOREIGN KEY(subject_id, chapter_num) REFERENCES chapters(subject_id, chapter_num) ON DELETE CASCADE
@@ -66,3 +77,4 @@ CREATE INDEX IF NOT EXISTS idx_chapters_subject ON chapters(subject_id, chapter_
 CREATE INDEX IF NOT EXISTS idx_questions_subject_chapter ON questions(subject_id, chapter_num, question_num);
 CREATE INDEX IF NOT EXISTS idx_options_question ON options(question_id, opt_index);
 CREATE INDEX IF NOT EXISTS idx_attempts_subject_chapter ON attempts(subject_id, chapter_num);
+CREATE INDEX IF NOT EXISTS idx_questions_exam_set ON questions(exam_set_id, exam_order);

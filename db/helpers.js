@@ -31,6 +31,27 @@ function initAiSchema(db) {
   db.exec(schema);
 }
 
+function ensureExamSetsSchema(db) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS exam_sets (
+      id TEXT PRIMARY KEY,
+      subject_id TEXT NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+      sort_order INTEGER NOT NULL,
+      title_en TEXT NOT NULL,
+      title_vi TEXT NOT NULL,
+      duration_min INTEGER NOT NULL DEFAULT 45
+    );
+  `);
+  const cols = db.prepare("PRAGMA table_info(questions)").all();
+  if (!cols.some(c => c.name === "exam_set_id")) {
+    db.exec("ALTER TABLE questions ADD COLUMN exam_set_id TEXT REFERENCES exam_sets(id) ON DELETE SET NULL;");
+  }
+  if (!cols.some(c => c.name === "exam_order")) {
+    db.exec("ALTER TABLE questions ADD COLUMN exam_order INTEGER;");
+  }
+  db.exec("CREATE INDEX IF NOT EXISTS idx_questions_exam_set ON questions(exam_set_id, exam_order);");
+}
+
 function formatQuestionRow(qRow, optRows, origin = "exam") {
   const opts = optRows.map(o => ({ en: o.text_en, vi: o.text_vi }));
   const ans = optRows.filter(o => o.is_correct === 1).map(o => o.opt_index);
@@ -42,6 +63,8 @@ function formatQuestionRow(qRow, optRows, origin = "exam") {
     origin,
     flag: qRow.flag || null,
     slideRef: qRow.slide_ref || null,
+    examSetId: qRow.exam_set_id || null,
+    examOrder: qRow.exam_order ?? null,
     q: { en: qRow.q_en, vi: qRow.q_vi },
     opts,
     ans,
@@ -55,6 +78,9 @@ function formatQuestionRow(qRow, optRows, origin = "exam") {
 }
 
 function getSubjectsWithChapters(db) {
+  const hasExamSetsTable = Boolean(
+    db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='exam_sets'").get()
+  );
   const subjectRows = db
     .prepare("SELECT * FROM subjects ORDER BY sort_order ASC, id ASC")
     .all();
@@ -73,6 +99,21 @@ function getSubjectsWithChapters(db) {
     ORDER BY c.chapter_num ASC
   `);
 
+  const esStmt = hasExamSetsTable ? db.prepare(`
+    SELECT
+      e.id,
+      e.title_en,
+      e.title_vi,
+      e.duration_min,
+      COUNT(q.id) AS count
+    FROM exam_sets e
+    LEFT JOIN questions q
+      ON q.exam_set_id = e.id AND q.subject_id = e.subject_id
+    WHERE e.subject_id = ?
+    GROUP BY e.id
+    ORDER BY e.sort_order ASC, e.id ASC
+  `) : null;
+
   const flagStmt = db.prepare(`
     SELECT COUNT(*) AS flaggedCount
     FROM questions
@@ -86,6 +127,12 @@ function getSubjectsWithChapters(db) {
       title: { en: c.title_en, vi: c.title_vi },
       count: c.count
     }));
+    const examSets = esStmt ? esStmt.all(s.id).map(e => ({
+      id: e.id,
+      title: { en: e.title_en, vi: e.title_vi },
+      durationMin: e.duration_min,
+      count: e.count
+    })) : [];
     const questionCount = chapters.reduce((acc, c) => acc + c.count, 0);
     const { flaggedCount } = flagStmt.get(s.id);
     return {
@@ -95,7 +142,8 @@ function getSubjectsWithChapters(db) {
       unit: { en: s.unit_en, vi: s.unit_vi },
       questionCount,
       flaggedCount,
-      chapters
+      chapters,
+      examSets
     };
   });
 }
@@ -134,6 +182,7 @@ function buildExportPayload(db) {
     meta: s.meta,
     unit: s.unit,
     chapters: s.chapters,
+    examSets: s.examSets || [],
     questions: getQuestionsForSubject(db, s.id)
   }));
 
@@ -306,6 +355,7 @@ module.exports = {
   openAiDatabase,
   initSchema,
   initAiSchema,
+  ensureExamSetsSchema,
   formatQuestionRow,
   getSubjectsWithChapters,
   getQuestionsForSubject,

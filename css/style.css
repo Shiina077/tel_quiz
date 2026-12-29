@@ -295,6 +295,51 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; color: #ffffff; }
 .mock-origin-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
 .mock-origin-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 
+/* Mock Exam Mode Switcher (Mixed Chapters vs Past Exam Papers) */
+.mock-mode-tabs {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px;
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+  margin-bottom: 12px;
+}
+.mock-mode-tab {
+  border: none; background: transparent; color: var(--muted);
+  padding: 6px 13px; border-radius: 7px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.14s ease;
+}
+.mock-mode-tab:hover:not(.active) { color: var(--text); }
+.mock-mode-tab.active {
+  background: var(--accent); color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 120, 212, 0.25);
+}
+[data-theme="dark"] .mock-mode-tab.active { color: #0f172a; }
+
+.mock-exam-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px; margin-bottom: 10px;
+}
+.mock-exam-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--panel-2); color: var(--text); border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 9px 12px; cursor: pointer; text-align: left;
+  transition: all 0.14s ease;
+}
+.mock-exam-card:hover { border-color: var(--accent); background: var(--opt-hover); }
+.mock-exam-card.active {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.mock-exam-card-title { font-size: 0.85rem; font-weight: 600; }
+.mock-exam-card-meta { font-size: 0.75rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.mock-exam-card.active .mock-exam-card-meta { color: var(--accent); }
+.mock-exam-timer-row {
+  display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 600; color: var(--muted);
+  margin-bottom: 6px;
+}
+.mock-exam-timer-row input {
+  width: 68px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-weight: 600;
+}
+.w-prompt-diagram { margin: 12px 0 4px; }
+
 /* Mock Exam Status Bar & Setup Panel */
 .mock-bar {
   margin-top: 14px;

@@ -163,30 +163,65 @@ function main() {
         }
       }
     }
+
+    // Validate examSets membership & ordering
+    const esList = Array.isArray(subj.examSets) ? subj.examSets : [];
+    const esById = new Map(esList.map(e => [e.id, e]));
+    const esCounts = new Map();
+    const esOrders = new Set();
+    for (const q of subj.questions) {
+      if (q.examSetId != null) {
+        if (!esById.has(q.examSetId)) {
+          errors.push(`UNKNOWN_EXAM_SET ${subj.id} Ch${q.ch} Q${q.n}: ${q.examSetId}`);
+        }
+        esCounts.set(q.examSetId, (esCounts.get(q.examSetId) || 0) + 1);
+        if (!Number.isInteger(q.examOrder) || q.examOrder < 1) {
+          errors.push(`INVALID_EXAM_ORDER ${subj.id} Ch${q.ch} Q${q.n}: ${q.examOrder}`);
+        } else {
+          const okKey = `${q.examSetId}:${q.examOrder}`;
+          if (esOrders.has(okKey)) errors.push(`DUP_EXAM_ORDER ${okKey}`);
+          esOrders.add(okKey);
+        }
+      }
+    }
+    for (const e of esList) {
+      const actual = esCounts.get(e.id) || 0;
+      if (actual !== e.count) {
+        errors.push(`EXAM_SET_COUNT_MISMATCH ${subj.id}:${e.id} expected=${e.count} actual=${actual}`);
+      }
+    }
   }
 
-  // 2b. Validate SE Written Diagrams data (data/written_se.js)
-  const writtenPath = path.join(ROOT_DIR, "data", "written_se.js");
-  let writtenCount = 0;
-  let writtenSvgs = 0;
-  if (fs.existsSync(writtenPath)) {
+  // 2b. Validate Written Lab data files (data/written_se.js & data/written_cn.js)
+  const writtenSpecs = [
+    { file: "written_se.js", varName: "WRITTEN_SE_DATA", label: "SE", checkMath: false },
+    { file: "written_cn.js", varName: "WRITTEN_CN_DATA", label: "CN", checkMath: true }
+  ];
+  for (const ws of writtenSpecs) {
+    const writtenPath = path.join(ROOT_DIR, "data", ws.file);
+    if (!fs.existsSync(writtenPath)) continue;
+    let writtenCount = 0;
+    let writtenSvgs = 0;
     const wCode = fs.readFileSync(writtenPath, "utf8");
     const wSandbox = { window: {} };
     vm.runInNewContext(wCode, wSandbox);
-    const wData = wSandbox.window.WRITTEN_SE_DATA;
+    const wData = wSandbox.window[ws.varName];
     if (!wData || !Array.isArray(wData.caseStudies) || wData.caseStudies.length === 0) {
-      errors.push("WRITTEN_SE_INVALID_STRUCTURE");
+      errors.push(`WRITTEN_${ws.label}_INVALID_STRUCTURE`);
     } else {
       const seenRubricIds = new Set();
       for (const cs of wData.caseStudies) {
         writtenCount++;
-        const cbase = `WRITTEN:${cs.id}`;
+        const cbase = `WRITTEN_${ws.label}:${cs.id}`;
         if (cs.sourceStatus !== "verified_lecturer" && cs.sourceStatus !== "unverified_model") {
           errors.push(`INVALID_PROVENANCE ${cbase}: ${cs.sourceStatus}`);
         }
         for (const f of ["title", "sourceNote", "prompt"]) {
           if (!cs[f] || typeof cs[f].en !== "string" || !cs[f].en.trim() || typeof cs[f].vi !== "string" || !cs[f].vi.trim()) {
             errors.push(`MISSING_BILINGUAL ${cbase}.${f}`);
+          } else if (ws.checkMath) {
+            mathSpans += checkTextField(`${cbase}.${f}.en`, cs[f].en, errors, 8);
+            mathSpans += checkTextField(`${cbase}.${f}.vi`, cs[f].vi, errors, 8);
           }
         }
         if (!Array.isArray(cs.parts) || cs.parts.length === 0) {
@@ -200,12 +235,21 @@ function main() {
           for (const f of ["label", "prompt", "modelAnswer"]) {
             if (!p[f] || typeof p[f].en !== "string" || !p[f].en.trim() || typeof p[f].vi !== "string" || !p[f].vi.trim()) {
               errors.push(`MISSING_BILINGUAL ${pbase}.${f}`);
+            } else if (ws.checkMath) {
+              mathSpans += checkTextField(`${pbase}.${f}.en`, p[f].en, errors, 8);
+              mathSpans += checkTextField(`${pbase}.${f}.vi`, p[f].vi, errors, 8);
             }
           }
-          if (p.diagram != null) {
-            writtenSvgs++;
-            const abs = path.join(ROOT_DIR, p.diagram);
-            if (!fs.existsSync(abs)) errors.push(`MISSING_WRITTEN_SVG ${pbase}: ${p.diagram}`);
+          if (ws.checkMath && p.commonMistakes) {
+            mathSpans += checkTextField(`${pbase}.commonMistakes.en`, p.commonMistakes.en, errors, 8);
+            mathSpans += checkTextField(`${pbase}.commonMistakes.vi`, p.commonMistakes.vi, errors, 8);
+          }
+          for (const dField of ["promptDiagram", "diagram"]) {
+            if (p[dField] != null) {
+              writtenSvgs++;
+              const abs = path.join(ROOT_DIR, p[dField]);
+              if (!fs.existsSync(abs)) errors.push(`MISSING_WRITTEN_SVG ${pbase}.${dField}: ${p[dField]}`);
+            }
           }
           if (!Array.isArray(p.rubric) || p.rubric.length === 0) {
             errors.push(`NO_RUBRIC ${pbase}`);
@@ -229,7 +273,7 @@ function main() {
         }
       }
     }
-    console.log(`Written SE case studies: ${writtenCount} (${writtenSvgs} SVGs verified)`);
+    console.log(`Written ${ws.label} case studies: ${writtenCount} (${writtenSvgs} SVGs verified)`);
   }
 
   // 2b. Validate cheat sheet formulas and ensure no raw LaTeX outside $...$

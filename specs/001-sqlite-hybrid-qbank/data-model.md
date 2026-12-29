@@ -20,6 +20,15 @@
 | `title_en` / `title_vi` | `TEXT` | `NOT NULL` | Localized title |
 | — | — | `UNIQUE(subject_id, chapter_num)` | |
 
+### `exam_sets`
+| Column | Type | Constraints | Notes |
+|---|---|---|---|
+| `id` | `TEXT` | `PRIMARY KEY` | e.g. `cn_part1` .. `cn_part5` |
+| `subject_id` | `TEXT` | `NOT NULL REFERENCES subjects(id) ON DELETE CASCADE` | |
+| `sort_order` | `INTEGER` | `NOT NULL` | Display order |
+| `title_en` / `title_vi` | `TEXT` | `NOT NULL` | Original exam paper title |
+| `duration_min` | `INTEGER` | `NOT NULL DEFAULT 45` | Suggested timer in minutes |
+
 ### `questions`
 | Column | Type | Constraints | Notes |
 |---|---|---|---|
@@ -34,6 +43,8 @@
 | `exp_wrong_en` / `exp_wrong_vi` | `TEXT` | nullable | Why wrong options fail |
 | `exp_note_en` / `exp_note_vi` | `TEXT` | nullable | Exam / PDF / typo notes |
 | `image_path` | `TEXT` | nullable | Relative path to official exam UML/PERT diagram PNG (e.g. `images/se/se_20252_q2.png`) |
+| `exam_set_id` | `TEXT` | nullable FK → `exam_sets(id)` | Preserved past exam paper grouping (used by Timed Mock) |
+| `exam_order` | `INTEGER` | nullable | 1-based original question order inside `exam_set_id` |
 | `updated_at` | `TEXT` | `NOT NULL DEFAULT (datetime('now'))` | ISO-like UTC timestamp |
 | — | — | `UNIQUE(subject_id, chapter_num, question_num)` | Natural key |
 

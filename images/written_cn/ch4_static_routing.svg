@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+  <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Ch 4 Static Routing Topology (Slide p58 / #118)</text>
+
+  <!-- Links between routers -->
+  <line x1="150" y1="190" x2="350" y2="90" stroke="#334155" stroke-width="2.5"/>
+  <line x1="150" y1="190" x2="350" y2="190" stroke="#334155" stroke-width="2.5"/>
+  <line x1="350" y1="90" x2="350" y2="190" stroke="#334155" stroke-width="2.5"/>
+  <line x1="350" y1="190" x2="500" y2="145" stroke="#334155" stroke-width="2.5"/>
+  <line x1="500" y1="145" x2="585" y2="145" stroke="#0284c7" stroke-width="2.5"/>
+
+  <!-- Subnet buses -->
+  <line x1="70" y1="242" x2="230" y2="242" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="150" y1="214" x2="150" y2="242" stroke="#0284c7" stroke-width="2.5"/>
+  <line x1="100" y1="242" x2="100" y2="262" stroke="#64748b" stroke-width="2"/>
+  <line x1="200" y1="242" x2="200" y2="262" stroke="#64748b" stroke-width="2"/>
+  <text x="150" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">155.0.0.0/8</text>
+
+  <line x1="270" y1="44" x2="430" y2="44" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+  <line x1="350" y1="66" x2="350" y2="44" stroke="#059669" stroke-width="2.5"/>
+  <text x="442" y="49" font-size="12.5" font-weight="700" fill="#047857">133.133.0.0/16</text>
+
+  <line x1="275" y1="242" x2="425" y2="242" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+  <line x1="350" y1="214" x2="350" y2="242" stroke="#7c3aed" stroke-width="2.5"/>
+  <line x1="305" y1="242" x2="305" y2="262" stroke="#64748b" stroke-width="2"/>
+  <line x1="395" y1="242" x2="395" y2="262" stroke="#64748b" stroke-width="2"/>
+  <text x="350" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">203.203.203.0/24</text>
+
+  <!-- Internet cloud -->
+  <ellipse cx="600" cy="145" rx="52" ry="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="600" y="149" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">Internet</text>
+
+  <!-- Routers -->
+  <g transform="translate(150,190)">
+    <circle r="24" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.8"/>
+    <text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">B</text>
+  </g>
+  <g transform="translate(350,90)">
+    <circle r="24" fill="#047857" stroke="#0f172a" stroke-width="1.8"/>
+    <text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">C</text>
+  </g>
+  <g transform="translate(350,190)">
+    <circle r="24" fill="#6d28d9" stroke="#0f172a" stroke-width="1.8"/>
+    <text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">D</text>
+  </g>
+  <g transform="translate(500,145)">
+    <circle r="22" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
+    <text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">X</text>
+  </g>
+</svg>
