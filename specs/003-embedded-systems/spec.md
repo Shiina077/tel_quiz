@@ -5,7 +5,7 @@ Add the 4th subject **Embedded Systems (`es`, `sort_order = 4`)** to `tel_quiz`,
 
 This feature is split into two phases:
 - **Phase 1 (Implemented now):** Import all **30 real 2025 Final Exam LMS MCQs** with full EN/VI bilingual translations, slide-verified ground-truth answer keys, structured `rule` + `wrong` explanations using shuffle-safe `{{OPT:i}}` tokens, and a reproducible self-contained importer (`scripts/import-es.js`).
-- **Phase 2 (Proposed — awaiting user discussion):** Expand the bank with template-matched **AI-generated MCQs** across all 7 syllabus chapters (including Chapter 6: Power Saving Modes), marked with an explicit provenance field and subtle UI badge.
+- **Phase 2 (Implemented):** Expanded the bank with **95 slide-verified AI-generated MCQs** across Chapters 3–7 in a physically separate SQLite database (`db/ai_qbank.sqlite` + `data/ai_qbank.bundle.js`), subtle `✦ AI Generated` badge, Practice & Timed Mock origin filters, and Option B searchable dropdown subject picker. See [AI_generated_question_idea/embedded_systems.md](../AI_generated_question_idea/embedded_systems.md) for the full chapter-by-chapter theory summary and question-generation rationale.
 
 ---
 
