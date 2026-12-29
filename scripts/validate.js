@@ -192,10 +192,11 @@ function main() {
     }
   }
 
-  // 2b. Validate Written Lab data files (data/written_se.js & data/written_cn.js)
+  // 2b. Validate Written Lab data files (written_se.js, written_cn.js, written_ice.js)
   const writtenSpecs = [
     { file: "written_se.js", varName: "WRITTEN_SE_DATA", label: "SE", checkMath: false },
-    { file: "written_cn.js", varName: "WRITTEN_CN_DATA", label: "CN", checkMath: true }
+    { file: "written_cn.js", varName: "WRITTEN_CN_DATA", label: "CN", checkMath: true },
+    { file: "written_ice.js", varName: "WRITTEN_ICE_DATA", label: "ICE", checkMath: true }
   ];
   for (const ws of writtenSpecs) {
     const writtenPath = path.join(ROOT_DIR, "data", ws.file);
@@ -244,6 +245,24 @@ function main() {
             mathSpans += checkTextField(`${pbase}.commonMistakes.en`, p.commonMistakes.en, errors, 8);
             mathSpans += checkTextField(`${pbase}.commonMistakes.vi`, p.commonMistakes.vi, errors, 8);
           }
+          if (ws.label === "ICE") {
+            const checkNoRaw = (loc, val) => {
+              if (typeof val !== "string") return;
+              if (val.includes("`")) errors.push(`RAW_BACKTICK ${loc}`);
+              const stripped = val.replace(/\$\$[\s\S]*?\$\$/g, "").replace(/\$[^$]*?\$/g, "");
+              if (/[_^{}\\]/.test(stripped)) {
+                errors.push(`RAW_MATH_IN_PROSE ${loc}: ${stripped.slice(0, 100)}`);
+              }
+            };
+            for (const f of ["label", "prompt", "modelAnswer"]) {
+              for (const lang of ["en", "vi"]) {
+                checkNoRaw(`${pbase}.${f}.${lang}`, p[f]?.[lang]);
+              }
+            }
+            for (const lang of ["en", "vi"]) {
+              checkNoRaw(`${pbase}.commonMistakes.${lang}`, p.commonMistakes?.[lang]);
+            }
+          }
           for (const dField of ["promptDiagram", "diagram"]) {
             if (p[dField] != null) {
               writtenSvgs++;
@@ -261,6 +280,19 @@ function main() {
               rubSum += Number(r.pts) || 0;
               if (!r.text || typeof r.text.en !== "string" || !r.text.en.trim() || typeof r.text.vi !== "string" || !r.text.vi.trim()) {
                 errors.push(`MISSING_BILINGUAL ${pbase}.rubric.${r.id}`);
+              } else if (ws.checkMath) {
+                mathSpans += checkTextField(`${pbase}.rubric.${r.id}.en`, r.text.en, errors, 8);
+                mathSpans += checkTextField(`${pbase}.rubric.${r.id}.vi`, r.text.vi, errors, 8);
+                if (ws.label === "ICE") {
+                  for (const lang of ["en", "vi"]) {
+                    const val = r.text[lang];
+                    if (val.includes("`")) errors.push(`RAW_BACKTICK ${pbase}.rubric.${r.id}.${lang}`);
+                    const stripped = val.replace(/\$\$[\s\S]*?\$\$/g, "").replace(/\$[^$]*?\$/g, "");
+                    if (/[_^{}\\]/.test(stripped)) {
+                      errors.push(`RAW_MATH_IN_PROSE ${pbase}.rubric.${r.id}.${lang}: ${stripped.slice(0, 100)}`);
+                    }
+                  }
+                }
               }
             }
             if (Math.abs(rubSum - p.points) > 0.011) {

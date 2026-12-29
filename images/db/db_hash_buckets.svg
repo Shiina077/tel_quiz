@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 330" width="670" height="330">
+
+  <style>
+    .bg { fill: #ffffff; }
+    .ent { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; }
+    .rel { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+    .attr { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; }
+    .attr-multi { fill: #fefce8; stroke: #b45309; stroke-width: 1.6; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; }
+    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-b { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+    .lbl-pk { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; text-decoration: underline; }
+    .card { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+    .bucket { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .blk { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 4; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="670" height="330"/>
+<rect class="blk" x="20" y="100" width="60" height="140"/>
+<text class="lbl-b" x="50" y="84">Input (x)</text>
+<text class="lbl" x="50" y="122">12</text>
+<text class="lbl" x="50" y="152">10</text>
+<text class="lbl" x="50" y="182">17</text>
+<text class="lbl" x="50" y="212">18</text>
+<line class="line" x1="80" y1="170" x2="120" y2="170"/>
+<polygon points="120,170 112,165 112,175" fill="#334155"/>
+<rect class="rel" x="122" y="150" width="68" height="40" rx="6"/>
+<text class="lbl-b" x="156" y="170" style="fill:#1e3a8a;">Store</text>
+<line class="line" x1="190" y1="170" x2="225" y2="170"/>
+<polygon points="225,170 217,165 217,175" fill="#334155"/>
+<rect class="rel" x="227" y="150" width="68" height="40" rx="6"/>
+<text class="lbl-b" x="261" y="170" style="fill:#1e3a8a;">hash</text>
+<line class="line" x1="295" y1="170" x2="340" y2="48"/>
+<rect class="bucket" x="340" y="30" width="44" height="36" rx="6"/>
+<text class="lbl-b" x="362" y="48" style="fill:#0369a1;">0</text>
+<line class="line" x1="384" y1="48" x2="418" y2="48"/>
+<polygon points="418,48 411,44 411,52" fill="#334155"/>
+<rect class="blk" x="418" y="31" width="46" height="34"/>
+<text class="lbl-b" x="441" y="48">10</text>
+<line class="line" x1="295" y1="170" x2="340" y2="108"/>
+<rect class="bucket" x="340" y="90" width="44" height="36" rx="6"/>
+<text class="lbl-b" x="362" y="108" style="fill:#0369a1;">1</text>
+<line class="line" x1="384" y1="108" x2="418" y2="108"/>
+<polygon points="418,108 411,104 411,112" fill="#334155"/>
+<rect class="blk" x="418" y="91" width="46" height="34"/>
+<text class="lbl-b" x="441" y="108">1</text>
+<line class="line" x1="295" y1="170" x2="340" y2="168"/>
+<rect class="bucket" x="340" y="150" width="44" height="36" rx="6"/>
+<text class="lbl-b" x="362" y="168" style="fill:#0369a1;">2</text>
+<line class="line" x1="384" y1="168" x2="418" y2="168"/>
+<polygon points="418,168 411,164 411,172" fill="#334155"/>
+<rect class="blk" x="418" y="151" width="46" height="34"/>
+<text class="lbl-b" x="441" y="168">2</text>
+<line class="line" x1="464" y1="168" x2="498" y2="168"/>
+<polygon points="498,168 491,164 491,172" fill="#334155"/>
+<rect class="blk" x="498" y="151" width="46" height="34"/>
+<text class="lbl-b" x="521" y="168">12</text>
+<line class="line" x1="544" y1="168" x2="578" y2="168"/>
+<polygon points="578,168 571,164 571,172" fill="#334155"/>
+<rect class="blk" x="578" y="151" width="46" height="34"/>
+<text class="lbl-b" x="601" y="168">17</text>
+<line class="line" x1="295" y1="170" x2="340" y2="228"/>
+<rect class="bucket" x="340" y="210" width="44" height="36" rx="6"/>
+<text class="lbl-b" x="362" y="228" style="fill:#0369a1;">3</text>
+<line class="line" x1="384" y1="228" x2="418" y2="228"/>
+<polygon points="418,228 411,224 411,232" fill="#334155"/>
+<rect class="blk" x="418" y="211" width="46" height="34"/>
+<text class="lbl-b" x="441" y="228">3</text>
+<line class="line" x1="464" y1="228" x2="498" y2="228"/>
+<polygon points="498,228 491,224 491,232" fill="#334155"/>
+<rect class="blk" x="498" y="211" width="46" height="34"/>
+<text class="lbl-b" x="521" y="228">18</text>
+<line class="line" x1="295" y1="170" x2="340" y2="288"/>
+<rect class="bucket" x="340" y="270" width="44" height="36" rx="6"/>
+<text class="lbl-b" x="362" y="288" style="fill:#0369a1;">4</text>
+<line class="line" x1="384" y1="288" x2="418" y2="288"/>
+<polygon points="418,288 411,284 411,292" fill="#334155"/>
+<rect class="blk" x="418" y="271" width="46" height="34"/>
+<text class="lbl-b" x="441" y="288">4</text>
+<text class="lbl-sm" x="362" y="18" font-weight="700">Buckets (0..4)</text>
+</svg>

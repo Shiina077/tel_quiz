@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 255" width="640" height="255">
+
+  <style>
+    .bg { fill: #ffffff; }
+    .ent { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; }
+    .rel { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+    .attr { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; }
+    .attr-multi { fill: #fefce8; stroke: #b45309; stroke-width: 1.6; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; }
+    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-b { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+    .lbl-pk { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; text-decoration: underline; }
+    .card { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+    .bucket { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .blk { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 4; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="640" height="255"/>
+<line class="line" x1="125" y1="110" x2="125" y2="55"/>
+<line class="line" x1="125" y1="155" x2="125" y2="210"/>
+<line class="line" x1="180" y1="133" x2="268" y2="133"/>
+<line class="line" x1="362" y1="133" x2="455" y2="133"/>
+<line class="line" x1="315" y1="103" x2="315" y2="55"/>
+<line class="line" x1="510" y1="110" x2="510" y2="55"/>
+<line class="line" x1="510" y1="155" x2="510" y2="210"/>
+<rect class="ent" x="70" y="110" width="110" height="45" rx="3"/><text class="lbl-b" x="125.0" y="132.5">SinhVien</text>
+<rect class="ent" x="455" y="110" width="110" height="45" rx="3"/><text class="lbl-b" x="510.0" y="132.5">MonHoc</text>
+<polygon class="rel" points="315,103 362,133 315,163 268,133"/><text class="lbl-sm" x="315" y="133" font-weight="600">DangKy</text>
+<ellipse class="attr" cx="125" cy="50" rx="44" ry="21"/><text class="lbl-pk" x="125" y="50">MaSV</text>
+<ellipse class="attr" cx="125" cy="215" rx="44" ry="21"/><text class="lbl-sm" x="125" y="215">HoTen</text>
+<ellipse class="attr" cx="315" cy="50" rx="42" ry="21"/><text class="lbl-sm" x="315" y="50">Diem</text>
+<ellipse class="attr" cx="510" cy="50" rx="44" ry="21"/><text class="lbl-pk" x="510" y="50">MaMH</text>
+<ellipse class="attr" cx="510" cy="215" rx="44" ry="21"/><text class="lbl-sm" x="510" y="215">TenMH</text>
+<text class="card" x="200" y="119">N</text>
+<text class="card" x="435" y="119">M</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" width="640" height="265">
+
+  <style>
+    .bg { fill: #ffffff; }
+    .ent { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; }
+    .rel { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+    .attr { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; }
+    .attr-multi { fill: #fefce8; stroke: #b45309; stroke-width: 1.6; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; }
+    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-b { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+    .lbl-pk { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; text-decoration: underline; }
+    .card { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+    .bucket { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .blk { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 4; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="640" height="265"/>
+<line class="line" x1="120" y1="115" x2="75" y2="55"/>
+<line class="line" x1="150" y1="115" x2="185" y2="55"/>
+<line class="line" x1="135" y1="160" x2="135" y2="220"/>
+<line class="line" x1="195" y1="138" x2="280" y2="138"/>
+<line class="line" x1="360" y1="138" x2="445" y2="138"/>
+<line class="line" x1="485" y1="115" x2="445" y2="55"/>
+<line class="line" x1="515" y1="115" x2="555" y2="55"/>
+<line class="line" x1="500" y1="160" x2="500" y2="220"/>
+<rect class="ent" x="75" y="115" width="120" height="45" rx="3"/><text class="lbl-b" x="135.0" y="137.5">Khách hàng</text>
+<rect class="ent" x="445" y="115" width="115" height="45" rx="3"/><text class="lbl-b" x="502.5" y="137.5">Hóa đơn</text>
+<polygon class="rel" points="320,110 360,138 320,166 280,138"/><text class="lbl-sm" x="320" y="138" font-weight="600">Lập</text>
+<ellipse class="attr" cx="75" cy="50" rx="44" ry="21"/><text class="lbl-pk" x="75" y="50">MãKH</text>
+<ellipse class="attr" cx="185" cy="50" rx="46" ry="21"/><text class="lbl-sm" x="185" y="50">TênKH</text>
+<ellipse class="attr" cx="135" cy="224" rx="48" ry="21"/><text class="lbl-sm" x="135" y="224">Địa chỉ</text>
+<ellipse class="attr" cx="445" cy="50" rx="44" ry="21"/><text class="lbl-pk" x="445" y="50">MãHĐ</text>
+<ellipse class="attr" cx="555" cy="50" rx="48" ry="21"/><text class="lbl-sm" x="555" y="50">Ngày lập</text>
+<ellipse class="attr" cx="500" cy="224" rx="44" ry="21"/><text class="lbl-sm" x="500" y="224">MãKH</text>
+<text class="card" x="216" y="124">1</text>
+<text class="card" x="424" y="124">N</text>
+</svg>

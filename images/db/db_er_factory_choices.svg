@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 550" width="790" height="550">
+
+  <style>
+    .bg { fill: #ffffff; }
+    .ent { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; }
+    .rel { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+    .attr { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; }
+    .attr-multi { fill: #fefce8; stroke: #b45309; stroke-width: 1.6; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; }
+    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-b { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+    .lbl-pk { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; text-decoration: underline; }
+    .card { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+    .bucket { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .blk { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 4; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="790" height="550"/>
+<rect class="panel" x="10" y="10" width="380" height="260"/>
+<text class="title" x="24" y="32">ER Diagram 1</text>
+<line class="line" x1="110" y1="88" x2="110" y2="115"/>
+<line class="line" x1="155" y1="133" x2="195" y2="133"/>
+<line class="line" x1="265" y1="133" x2="300" y2="133"/>
+<line class="line" x1="340" y1="88" x2="340" y2="115"/>
+<line class="line" x1="340" y1="151" x2="340" y2="172"/>
+<line class="line" x1="340" y1="214" x2="340" y2="228"/>
+<line class="line" x1="110" y1="151" x2="160" y2="205"/>
+<line class="line" x1="225" y1="220" x2="300" y2="242"/>
+<line class="line" x1="300" y1="250" x2="240" y2="250"/>
+<ellipse class="attr" cx="110" cy="72" rx="52" ry="18"/><text class="lbl-pk" x="110" y="72">FactoryCity</text>
+<ellipse class="attr" cx="340" cy="72" rx="42" ry="18"/><text class="lbl-pk" x="340" y="72">Model#</text>
+<ellipse class="attr" cx="205" cy="250" rx="38" ry="17"/><text class="lbl-pk" x="205" y="250">Part#</text>
+<rect class="ent" x="65" y="115" width="90" height="36" rx="3"/><text class="lbl-b" x="110.0" y="133.0">FACTORY</text>
+<rect class="ent" x="300" y="115" width="80" height="36" rx="3"/><text class="lbl-b" x="340.0" y="133.0">MODEL</text>
+<rect class="ent" x="300" y="228" width="80" height="34" rx="3"/><text class="lbl-b" x="340.0" y="245.0">PARTS</text>
+<polygon class="rel" points="230,111 265,133 230,155 195,133"/><text class="lbl-sm" x="230" y="133" font-weight="600">makes</text>
+<polygon class="rel" points="332,171 378,193 332,215 286,193"/><text class="lbl-sm" x="332" y="193" font-weight="600">Is-made-of</text>
+<polygon class="rel" points="188,189 230,210 188,231 146,210"/><text class="lbl-sm" x="188" y="210" font-weight="600">produces</text>
+<text class="card" x="168" y="122">1</text>
+<text class="card" x="286" y="122">m</text>
+<text class="card" x="354" y="162">m</text>
+<text class="card" x="354" y="221">m</text>
+<text class="card" x="132" y="158">1</text>
+<text class="card" x="278" y="228">m</text>
+<rect class="panel" x="400" y="10" width="380" height="260"/>
+<text class="title" x="414" y="32">ER Diagram 2</text>
+<line class="line" x1="500" y1="88" x2="500" y2="115"/>
+<line class="line" x1="545" y1="133" x2="585" y2="133"/>
+<line class="line" x1="655" y1="133" x2="690" y2="133"/>
+<line class="line" x1="730" y1="88" x2="730" y2="115"/>
+<line class="line" x1="730" y1="151" x2="730" y2="172"/>
+<line class="line" x1="730" y1="214" x2="730" y2="228"/>
+<line class="line" x1="690" y1="245" x2="630" y2="245"/>
+<ellipse class="attr" cx="500" cy="72" rx="52" ry="18"/><text class="lbl-pk" x="500" y="72">FactoryCity</text>
+<ellipse class="attr" cx="730" cy="72" rx="42" ry="18"/><text class="lbl-pk" x="730" y="72">Model#</text>
+<ellipse class="attr" cx="595" cy="245" rx="38" ry="17"/><text class="lbl-pk" x="595" y="245">Part#</text>
+<rect class="ent" x="455" y="115" width="90" height="36" rx="3"/><text class="lbl-b" x="500.0" y="133.0">FACTORY</text>
+<rect class="ent" x="690" y="115" width="80" height="36" rx="3"/><text class="lbl-b" x="730.0" y="133.0">MODEL</text>
+<rect class="ent" x="690" y="228" width="80" height="34" rx="3"/><text class="lbl-b" x="730.0" y="245.0">PARTS</text>
+<polygon class="rel" points="620,111 655,133 620,155 585,133"/><text class="lbl-sm" x="620" y="133" font-weight="600">makes</text>
+<polygon class="rel" points="722,171 768,193 722,215 676,193"/><text class="lbl-sm" x="722" y="193" font-weight="600">Is-made-of</text>
+<text class="card" x="558" y="122">1</text>
+<text class="card" x="676" y="122">m</text>
+<text class="card" x="744" y="162">m</text>
+<text class="card" x="744" y="221">m</text>
+<text class="lbl-sm" x="530" y="192" style="fill:#64748b;">(no FACTORY–PARTS link)</text>
+<rect class="panel" x="10" y="280" width="380" height="260"/>
+<text class="title" x="24" y="302">ER Diagram 3</text>
+<line class="line" x1="110" y1="358" x2="110" y2="398"/>
+<line class="line" x1="155" y1="416" x2="182" y2="440"/>
+<line class="line" x1="290" y1="416" x2="258" y2="440"/>
+<line class="line" x1="220" y1="472" x2="220" y2="494"/>
+<line class="line" x1="330" y1="358" x2="330" y2="398"/>
+<line class="line" x1="260" y1="512" x2="305" y2="512"/>
+<ellipse class="attr" cx="110" cy="342" rx="52" ry="18"/><text class="lbl-pk" x="110" y="342">FactoryCity</text>
+<ellipse class="attr" cx="330" cy="342" rx="42" ry="18"/><text class="lbl-pk" x="330" y="342">Model#</text>
+<ellipse class="attr" cx="335" cy="512" rx="38" ry="17"/><text class="lbl-pk" x="335" y="512">Part#</text>
+<rect class="ent" x="65" y="398" width="90" height="36" rx="3"/><text class="lbl-b" x="110.0" y="416.0">FACTORY</text>
+<rect class="ent" x="290" y="398" width="80" height="36" rx="3"/><text class="lbl-b" x="330.0" y="416.0">MODEL</text>
+<rect class="ent" x="180" y="494" width="80" height="34" rx="3"/><text class="lbl-b" x="220.0" y="511.0">PARTS</text>
+<polygon class="rel" points="220,424 268,448 220,472 172,448"/><text class="lbl-sm" x="220" y="448" font-weight="600">Is-made-of</text>
+<text class="card" x="170" y="418">1</text>
+<text class="card" x="272" y="418">m</text>
+<text class="card" x="235" y="484">m</text>
+<text class="lbl-sm" x="106" y="478" style="fill:#64748b;">(single ternary link)</text>
+<rect class="panel" x="400" y="280" width="380" height="260"/>
+<text class="title" x="414" y="302">ER Diagram 4</text>
+<line class="line" x1="495" y1="348" x2="495" y2="368"/>
+<line class="line" x1="565" y1="386" x2="595" y2="386"/>
+<line class="line" x1="660" y1="386" x2="690" y2="386"/>
+<line class="line" x1="730" y1="348" x2="730" y2="368"/>
+<line class="line" x1="730" y1="404" x2="730" y2="424"/>
+<line class="line" x1="730" y1="464" x2="730" y2="488"/>
+<line class="line" x1="525" y1="506" x2="575" y2="506"/>
+<line class="line" x1="645" y1="506" x2="690" y2="506"/>
+<line class="line" x1="480" y1="462" x2="480" y2="488"/>
+<line class="line" x1="730" y1="518" x2="730" y2="526"/>
+<ellipse class="attr" cx="495" cy="332" rx="58" ry="17"/><text class="lbl-pk" x="495" y="332">Manufacturer#</text>
+<ellipse class="attr" cx="730" cy="332" rx="42" ry="17"/><text class="lbl-pk" x="730" y="332">Model#</text>
+<ellipse class="attr" cx="480" cy="442" rx="52" ry="17"/><text class="lbl-pk" x="480" y="442">FactoryCity</text>
+<rect class="ent" x="415" y="368" width="156" height="36" rx="3"/><text class="lbl-b" x="493" y="386.0" style="font-size:12px;">CAR MANUFACTURER</text>
+<rect class="ent" x="690" y="368" width="80" height="36" rx="3"/><text class="lbl-b" x="730.0" y="386.0">MODEL</text>
+<rect class="ent" x="435" y="484" width="90" height="36" rx="3"/><text class="lbl-b" x="480.0" y="502.0">FACTORY</text>
+<rect class="ent" x="690" y="484" width="80" height="34" rx="3"/><text class="lbl-b" x="730.0" y="501.0">PARTS</text>
+<polygon class="rel" points="627,365 660,386 627,407 594,386"/><text class="lbl-sm" x="627" y="386" font-weight="600">makes</text>
+<polygon class="rel" points="722,424 768,444 722,464 676,444"/><text class="lbl-sm" x="722" y="444" font-weight="600">Is-made-of</text>
+<polygon class="rel" points="610,481 645,502 610,523 575,502"/><text class="lbl-sm" x="610" y="502" font-weight="600">makes</text>
+<text class="card" x="580" y="375">1</text>
+<text class="card" x="676" y="375">m</text>
+<text class="card" x="744" y="415">m</text>
+<text class="card" x="744" y="476">m</text>
+<text class="card" x="542" y="490">1</text>
+<text class="card" x="674" y="490">m</text>
+<text class="lbl-sm" x="730" y="532">Part# (PK)</text>
+</svg>

@@ -76,6 +76,7 @@ const I18N = {
     seMcqTab: n => `📝 MCQ Quiz (${n})`,
     seWrittenTab: n => `📐 Written Diagrams Lab (${n})`,
     cnWrittenTab: n => `📐 Written Problems Lab (${n})`,
+    iceWrittenTab: n => `📐 Written Exam Lab (${n})`,
     mockTabMixed: "🎲 Mixed from Chapters",
     mockTabExams: n => `📋 Past Exam Papers (${n})`,
     mockExamSetMin: "Duration (min)",
@@ -96,6 +97,8 @@ const I18N = {
     writtenPromptTitle: "Case Study Description",
     writtenScratchLabel: "Your Scratchpad / Outline (saved locally)",
     writtenScratchPlaceholder: "Draft actors, use cases, 3-layer components, classes & relationships here before revealing the model diagram...",
+    writtenScratchPlaceholderCn: "Draft delay formulas, waveforms, CRC division, subnetting, or protocol steps here before revealing the solution...",
+    writtenScratchPlaceholderIce: "Draft basis vectors, Voronoi bisectors, matched filter convolution, or BER derivations here before revealing the solution...",
     writtenRevealBtn: "👁 Reveal Model Diagram & Answer",
     writtenHideBtn: "🙈 Hide Model Diagram & Answer",
     writtenLockedNote: "🔒 Model diagram & grading rubric stay locked until you submit the Full Exam.",
@@ -182,6 +185,7 @@ const I18N = {
     seMcqTab: n => `📝 Trắc nghiệm (${n})`,
     seWrittenTab: n => `📐 Phòng lab Sơ đồ tự luận (${n})`,
     cnWrittenTab: n => `📐 Phòng lab Bài tập tự luận (${n})`,
+    iceWrittenTab: n => `📐 Phòng lab Tự luận (${n})`,
     mockTabMixed: "🎲 Trộn từ các chương",
     mockTabExams: n => `📋 Đề thi cũ gốc (${n})`,
     mockExamSetMin: "Thời gian (phút)",
@@ -202,6 +206,8 @@ const I18N = {
     writtenPromptTitle: "Mô tả bài toán (Case Study)",
     writtenScratchLabel: "Nháp / Dàn ý của bạn (tự lưu trên máy)",
     writtenScratchPlaceholder: "Phác thảo actor, use case, component 3 lớp, class & quan hệ trước khi xem đáp án mẫu...",
+    writtenScratchPlaceholderCn: "Phác thảo công thức độ trễ, dạng sóng, chia CRC, chia subnet hoặc các bước giao thức trước khi xem đáp án...",
+    writtenScratchPlaceholderIce: "Phác thảo véc-tơ cơ sở, đường trung trực Voronoi, tích chập lọc phối hợp hoặc biến đổi BER trước khi xem đáp án...",
     writtenRevealBtn: "👁 Hiện sơ đồ & đáp án mẫu",
     writtenHideBtn: "🙈 Ẩn sơ đồ & đáp án mẫu",
     writtenLockedNote: "🔒 Sơ đồ & barem chấm điểm được khóa cho đến khi bạn nộp bài thi.",
@@ -596,7 +602,7 @@ function applyStaticI18n() {
   }
   if (elSeW) {
     const wc = writtenCases(state.subject).length;
-    elSeW.textContent = state.subject === "cn" ? tr.cnWrittenTab(wc) : tr.seWrittenTab(wc);
+    elSeW.textContent = writtenTabLabel(state.subject, wc);
   }
   elNav.title = tr.navTitle;
   document.getElementById("footerText").innerHTML = tr.footer;
@@ -605,6 +611,20 @@ function applyStaticI18n() {
   });
   updateMockPoolInfo();
   updateSeChrome();
+}
+
+function writtenTabLabel(subjId, count) {
+  const tr = t();
+  if (subjId === "cn") return tr.cnWrittenTab(count);
+  if (subjId === "ice") return tr.iceWrittenTab(count);
+  return tr.seWrittenTab(count);
+}
+
+function writtenScratchPlaceholder(subjId) {
+  const tr = t();
+  if (subjId === "cn") return tr.writtenScratchPlaceholderCn;
+  if (subjId === "ice") return tr.writtenScratchPlaceholderIce;
+  return tr.writtenScratchPlaceholder;
 }
 
 function writtenCases(subjId = state.subject) {
@@ -616,6 +636,11 @@ function writtenCases(subjId = state.subject) {
   if (subjId === "cn") {
     return (window.WRITTEN_CN_DATA && Array.isArray(window.WRITTEN_CN_DATA.caseStudies))
       ? window.WRITTEN_CN_DATA.caseStudies
+      : [];
+  }
+  if (subjId === "ice") {
+    return (window.WRITTEN_ICE_DATA && Array.isArray(window.WRITTEN_ICE_DATA.caseStudies))
+      ? window.WRITTEN_ICE_DATA.caseStudies
       : [];
   }
   return [];
@@ -686,7 +711,7 @@ function updateSeChrome() {
     btnM.classList.toggle("active", state.seView === "mcq");
   }
   if (btnW) {
-    btnW.textContent = state.subject === "cn" ? tr.cnWrittenTab(cases.length) : tr.seWrittenTab(cases.length);
+    btnW.textContent = writtenTabLabel(state.subject, cases.length);
     btnW.classList.toggle("active", state.seView === "written");
   }
 }
@@ -1920,7 +1945,7 @@ function renderWrittenLab() {
       <div class="q-text" style="font-size:0.99rem; white-space:pre-line;">${escapeHtml(locText(part.prompt))}</div>
       ${promptDiagHtml}
       <label class="w-scratch-label" for="wScratch">${escapeHtml(tr.writtenScratchLabel)}</label>
-      <textarea id="wScratch" class="w-scratchpad" placeholder="${escapeHtml(tr.writtenScratchPlaceholder)}">${escapeHtml(scratchVal)}</textarea>
+      <textarea id="wScratch" class="w-scratchpad" placeholder="${escapeHtml(writtenScratchPlaceholder(state.subject))}">${escapeHtml(scratchVal)}</textarea>
       ${lockedByMock ? "" : `
         <div class="w-reveal-bar">
           ${inFullMock ? "" : `<button type="button" class="btn ${isRevealed ? "" : "btn-primary"}" id="btnToggleReveal">${escapeHtml(isRevealed ? tr.writtenHideBtn : tr.writtenRevealBtn)}</button>`}

@@ -12,6 +12,7 @@
     "start": "node server/index.js",
     "export": "node scripts/export-static.js",
     "validate": "node scripts/validate.js",
-    "import:qbank": "node scripts/import-qbank.js"
+    "import:qbank": "node scripts/import-qbank.js",
+    "import:db": "node scripts/import-db.js"
   }
 }

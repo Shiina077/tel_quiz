@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 412" width="780" height="412">
+
+  <style>
+    .bg { fill: #ffffff; }
+    .ent { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; }
+    .rel { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+    .attr { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; }
+    .attr-multi { fill: #fefce8; stroke: #b45309; stroke-width: 1.6; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; }
+    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-b { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .lbl-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+    .lbl-pk { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; text-decoration: underline; }
+    .card { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+    .bucket { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+    .blk { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 4; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="780" height="412"/>
+<line class="line" x1="250" y1="115" x2="170" y2="55"/>
+<line class="line" x1="275" y1="115" x2="275" y2="50"/>
+<line class="line" x1="300" y1="115" x2="395" y2="55"/>
+<line class="line" x1="220" y1="130" x2="115" y2="150"/>
+<line class="line" x1="220" y1="150" x2="115" y2="190"/>
+<line class="line" x1="330" y1="135" x2="455" y2="135"/>
+<line class="line" x1="500" y1="167" x2="525" y2="235"/>
+<line class="line" x1="545" y1="135" x2="645" y2="85"/>
+<line class="line" x1="275" y1="160" x2="275" y2="260"/>
+<line class="line" x1="325" y1="260" x2="470" y2="260"/>
+<line class="line" x1="275" y1="295" x2="275" y2="345"/>
+<line class="line" x1="590" y1="250" x2="685" y2="210"/>
+<line class="line" x1="590" y1="270" x2="685" y2="305"/>
+<rect class="ent" x="220" y="115" width="110" height="45" rx="3"/><text class="lbl-b" x="275.0" y="137.5">TaiKhoan</text>
+<rect class="ent" x="470" y="235" width="120" height="45" rx="3"/><text class="lbl-b" x="530.0" y="257.5">Doituong</text>
+<polygon class="rel" points="85,145 127,175 85,205 43,175"/><text class="lbl-sm" x="85" y="175" font-weight="600">Tạo</text>
+<polygon class="rel" points="500,103 545,135 500,167 455,135"/><text class="lbl-sm" x="500" y="135" font-weight="600">Sở hữu</text>
+<polygon class="rel" points="275,225 325,260 275,295 225,260"/><text class="lbl-sm" x="275" y="260" font-weight="600">Có quyền</text>
+<ellipse class="attr" cx="170" cy="52" rx="46" ry="22"/><text class="lbl-pk" x="170" y="52">TKID</text>
+<ellipse class="attr" cx="275" cy="46" rx="52" ry="22"/><text class="lbl-sm" x="275" y="46">MatKhau</text>
+<ellipse class="attr-multi" cx="400" cy="52" rx="50" ry="23"/><ellipse fill="none" stroke="#b45309" stroke-width="1.3" cx="400" cy="52" rx="46" ry="19"/><text class="lbl-sm" x="400" y="52">Email</text>
+<ellipse class="attr" cx="665" cy="80" rx="58" ry="22"/><text class="lbl-sm" x="665" y="80">ThoiGianTao</text>
+<ellipse class="attr" cx="275" cy="350" rx="48" ry="21"/><text class="lbl-sm" x="275" y="350">ThoiHan</text>
+<ellipse class="attr" cx="695" cy="205" rx="45" ry="21"/><text class="lbl-sm" x="695" y="205">Ten</text>
+<ellipse class="attr" cx="695" cy="308" rx="52" ry="22"/><text class="lbl-pk" x="695" y="308">DTuongID</text>
+<text class="card" x="205" y="122">m</text>
+<text class="lbl-sm" x="155" y="126">&lt;tk được tạo&gt;</text>
+<text class="card" x="205" y="168">1</text>
+<text class="lbl-sm" x="158" y="193">&lt;tk tạo&gt;</text>
+<text class="card" x="346" y="123">1</text>
+<text class="card" x="534" y="218">n</text>
+<text class="card" x="288" y="178">n</text>
+<text class="card" x="454" y="248">m</text>
+<text class="lbl-sm" x="390" y="394" style="fill:#b45309;">Note: Email is drawn as a double oval (multivalued attribute)</text>
+</svg>
