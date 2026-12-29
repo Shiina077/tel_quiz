@@ -1,4 +1,13 @@
-const { DB_PATH, openDatabase } = require("../db/helpers");
+const { DB_PATH, openDatabase, ensureExamSetsSchema } = require("../db/helpers");
+
+const ES_FINAL_ORDER = [
+  "c5ece6", "52b812", "06c394", "1873e2", "5bfcb3",
+  "dd5e82", "0c9d1a", "69ffb2", "732f8c", "7d3eab",
+  "1341f2", "5cd4f8", "23b1c8", "08b884", "eecec8",
+  "1c6409", "85fe1b", "111dc9", "827510", "b95ea3",
+  "b5f1cb", "17699a", "246ff6", "0ce70c", "ec042b",
+  "2b7448", "35951f", "14a72e", "490c01", "58a98"
+];
 
 const ES_SUBJECT = {
   id: "es",
@@ -820,8 +829,18 @@ const ES_QUESTIONS = [
 
 function main() {
   const db = openDatabase(DB_PATH);
+  ensureExamSetsSchema(db);
   db.exec("BEGIN");
   try {
+    db.prepare(`
+      INSERT INTO exam_sets (id, subject_id, sort_order, title_en, title_vi, duration_min)
+      VALUES ('es_final_2025', 'es', 1, 'Final Exam 2025 (IT4210/IT4210E)', 'Đề thi cuối kỳ 2025 (IT4210/IT4210E)', 35)
+      ON CONFLICT(id) DO UPDATE SET
+        sort_order = excluded.sort_order,
+        title_en = excluded.title_en,
+        title_vi = excluded.title_vi,
+        duration_min = excluded.duration_min
+    `).run();
     db.prepare(`
       INSERT INTO subjects (id, sort_order, name_en, name_vi, meta_en, meta_vi, unit_en, unit_vi)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -861,8 +880,8 @@ function main() {
         exp_rule_en, exp_rule_vi,
         exp_wrong_en, exp_wrong_vi,
         exp_note_en, exp_note_vi,
-        image_path
-      ) VALUES ('es', ?, ?, 'single', NULL, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL)
+        image_path, exam_set_id, exam_order
+      ) VALUES ('es', ?, ?, 'single', NULL, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL, 'es_final_2025', ?)
     `);
     const insOpt = db.prepare(`
       INSERT INTO options (question_id, opt_index, text_en, text_vi, is_correct)
@@ -872,11 +891,13 @@ function main() {
     const byCh = {};
     for (const q of ES_QUESTIONS) {
       byCh[q.ch] = (byCh[q.ch] || 0) + 1;
+      const examOrd = ES_FINAL_ORDER.indexOf(q.lmsId);
       const res = insQ.run(
         q.ch, q.n,
         q.q.en, q.q.vi,
         q.exp.rule.en, q.exp.rule.vi,
-        q.exp.wrong.en, q.exp.wrong.vi
+        q.exp.wrong.en, q.exp.wrong.vi,
+        examOrd >= 0 ? examOrd + 1 : null
       );
       const qid = res.lastInsertRowid;
       const ansSet = new Set(q.ans);

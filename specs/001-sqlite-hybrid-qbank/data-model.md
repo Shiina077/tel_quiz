@@ -23,7 +23,7 @@
 ### `exam_sets`
 | Column | Type | Constraints | Notes |
 |---|---|---|---|
-| `id` | `TEXT` | `PRIMARY KEY` | e.g. `cn_part1` .. `cn_part5` |
+| `id` | `TEXT` | `PRIMARY KEY` | e.g. `ice_google_form`, `cn_part1`..`cn_part5`, `se_20252_sample`, `se_gk242`, `se_otn`, `es_final_2025` |
 | `subject_id` | `TEXT` | `NOT NULL REFERENCES subjects(id) ON DELETE CASCADE` | |
 | `sort_order` | `INTEGER` | `NOT NULL` | Display order |
 | `title_en` / `title_vi` | `TEXT` | `NOT NULL` | Original exam paper title |
