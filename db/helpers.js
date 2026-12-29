@@ -6,6 +6,9 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const DB_PATH = path.join(ROOT_DIR, "db", "tel_quiz.sqlite");
 const SCHEMA_PATH = path.join(ROOT_DIR, "db", "schema.sql");
 const BUNDLE_PATH = path.join(ROOT_DIR, "data", "qbank.bundle.js");
+const AI_DB_PATH = path.join(ROOT_DIR, "db", "ai_qbank.sqlite");
+const AI_SCHEMA_PATH = path.join(ROOT_DIR, "db", "ai_schema.sql");
+const AI_BUNDLE_PATH = path.join(ROOT_DIR, "data", "ai_qbank.bundle.js");
 
 function openDatabase(dbPath = DB_PATH) {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
@@ -14,12 +17,21 @@ function openDatabase(dbPath = DB_PATH) {
   return db;
 }
 
+function openAiDatabase(dbPath = AI_DB_PATH) {
+  return openDatabase(dbPath);
+}
+
 function initSchema(db) {
   const schema = fs.readFileSync(SCHEMA_PATH, "utf8");
   db.exec(schema);
 }
 
-function formatQuestionRow(qRow, optRows) {
+function initAiSchema(db) {
+  const schema = fs.readFileSync(AI_SCHEMA_PATH, "utf8");
+  db.exec(schema);
+}
+
+function formatQuestionRow(qRow, optRows, origin = "exam") {
   const opts = optRows.map(o => ({ en: o.text_en, vi: o.text_vi }));
   const ans = optRows.filter(o => o.is_correct === 1).map(o => o.opt_index);
   return {
@@ -27,7 +39,9 @@ function formatQuestionRow(qRow, optRows) {
     ch: qRow.chapter_num,
     n: qRow.question_num,
     type: qRow.type,
+    origin,
     flag: qRow.flag || null,
+    slideRef: qRow.slide_ref || null,
     q: { en: qRow.q_en, vi: qRow.q_vi },
     opts,
     ans,
@@ -129,6 +143,122 @@ function buildExportPayload(db) {
   };
 }
 
+function getAiChaptersAndQuestions(aiDb, subjectId, filters = {}) {
+  if (!aiDb) return { chapters: [], questions: [] };
+  const chRows = aiDb.prepare(`
+    SELECT
+      c.chapter_num AS id,
+      c.title_en,
+      c.title_vi,
+      COUNT(q.id) AS count
+    FROM chapters c
+    LEFT JOIN questions q
+      ON q.subject_id = c.subject_id AND q.chapter_num = c.chapter_num
+    WHERE c.subject_id = ?
+    GROUP BY c.id
+    ORDER BY c.chapter_num ASC
+  `).all(subjectId);
+
+  const chapters = chRows.map(c => ({
+    id: c.id,
+    title: { en: c.title_en, vi: c.title_vi },
+    count: c.count
+  }));
+
+  const clauses = ["subject_id = ?"];
+  const params = [subjectId];
+  if (filters.chapter != null && Number.isInteger(filters.chapter)) {
+    clauses.push("chapter_num = ?");
+    params.push(filters.chapter);
+  }
+  const qRows = aiDb
+    .prepare(`SELECT * FROM questions WHERE ${clauses.join(" AND ")} ORDER BY chapter_num ASC, question_num ASC`)
+    .all(...params);
+  const optStmt = aiDb.prepare("SELECT * FROM options WHERE question_id = ? ORDER BY opt_index ASC");
+  const questions = qRows.map(qRow => formatQuestionRow(qRow, optStmt.all(qRow.id), "ai"));
+
+  return { chapters, questions };
+}
+
+function buildAiExportPayload(aiDb) {
+  const subjects = {};
+  if (aiDb) {
+    const subjRows = aiDb.prepare("SELECT DISTINCT subject_id FROM chapters ORDER BY subject_id ASC").all();
+    for (const row of subjRows) {
+      subjects[row.subject_id] = getAiChaptersAndQuestions(aiDb, row.subject_id);
+    }
+  }
+  return {
+    generatedAt: new Date().toISOString(),
+    subjects
+  };
+}
+
+function sortMergedQuestions(qs) {
+  return [...qs].sort((a, b) => {
+    if (a.ch !== b.ch) return a.ch - b.ch;
+    const oa = a.origin === "ai" ? 1 : 0;
+    const ob = b.origin === "ai" ? 1 : 0;
+    if (oa !== ob) return oa - ob;
+    return a.n - b.n;
+  });
+}
+
+function mergeSubjectWithAi(subject, aiEntry) {
+  const aiChapters = aiEntry && Array.isArray(aiEntry.chapters) ? aiEntry.chapters : [];
+  const aiQuestions = aiEntry && Array.isArray(aiEntry.questions) ? aiEntry.questions : [];
+  const examQuestions = Array.isArray(subject.questions) ? subject.questions : null;
+
+  const chMap = new Map();
+  for (const c of subject.chapters || []) {
+    chMap.set(c.id, {
+      id: c.id,
+      title: c.title,
+      count: c.count || 0,
+      examCount: c.count || 0,
+      aiCount: 0
+    });
+  }
+  for (const c of aiChapters) {
+    if (chMap.has(c.id)) {
+      const existing = chMap.get(c.id);
+      existing.aiCount += c.count || 0;
+      existing.count = existing.examCount + existing.aiCount;
+    } else {
+      chMap.set(c.id, {
+        id: c.id,
+        title: c.title,
+        count: c.count || 0,
+        examCount: 0,
+        aiCount: c.count || 0
+      });
+    }
+  }
+
+  const chapters = Array.from(chMap.values()).sort((a, b) => a.id - b.id);
+  const examCount = subject.questionCount != null
+    ? subject.questionCount
+    : (examQuestions ? examQuestions.length : chapters.reduce((acc, c) => acc + c.examCount, 0));
+  const aiCount = aiQuestions.length > 0
+    ? aiQuestions.length
+    : aiChapters.reduce((acc, c) => acc + (c.count || 0), 0);
+
+  const merged = {
+    ...subject,
+    examCount,
+    aiCount,
+    questionCount: examCount + aiCount,
+    chapters
+  };
+  if (examQuestions !== null) {
+    merged.questions = sortMergedQuestions([
+      ...examQuestions.map(q => ({ ...q, origin: q.origin || "exam" })),
+      ...aiQuestions.map(q => ({ ...q, origin: "ai" }))
+    ]);
+  }
+  return merged;
+}
+
 function validateQuestionPayload(body) {
   if (!body || typeof body !== "object") return "Request body must be a JSON object.";
   if (!Number.isInteger(body.ch) || body.ch < 1) return "`ch` must be a positive integer.";
@@ -169,12 +299,21 @@ module.exports = {
   DB_PATH,
   SCHEMA_PATH,
   BUNDLE_PATH,
+  AI_DB_PATH,
+  AI_SCHEMA_PATH,
+  AI_BUNDLE_PATH,
   openDatabase,
+  openAiDatabase,
   initSchema,
+  initAiSchema,
   formatQuestionRow,
   getSubjectsWithChapters,
   getQuestionsForSubject,
   getQuestionById,
   buildExportPayload,
+  getAiChaptersAndQuestions,
+  buildAiExportPayload,
+  sortMergedQuestions,
+  mergeSubjectWithAi,
   validateQuestionPayload
 };

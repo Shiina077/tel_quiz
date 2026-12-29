@@ -92,6 +92,7 @@ window.QUIZ_DATA = {
           ch: 1,
           n: 1,
           type: "single",
+          origin: "exam",
           flag: null,
           q: { en: "...", vi: "..." },
           opts: [{ en: "...", vi: "..." }],
@@ -105,5 +106,23 @@ window.QUIZ_DATA = {
       ]
     }
   ]
+};
+```
+
+## 4. Separate AI-Generated Question Bank (`db/ai_qbank.sqlite` / `db/ai_schema.sql`)
+AI-generated practice MCQs are stored **physically separate** from real exam questions (`db/tel_quiz.sqlite`):
+- **`chapters`**: `(id, subject_id, chapter_num, title_en, title_vi)` with `UNIQUE(subject_id, chapter_num)`.
+- **`questions`**: `(id, subject_id, chapter_num, question_num, type, q_en, q_vi, exp_rule_en, exp_rule_vi, exp_wrong_en, exp_wrong_vi, slide_ref, image_path, updated_at)` with `UNIQUE(subject_id, chapter_num, question_num)` — must not collide with `(subject_id, chapter_num, question_num)` in `tel_quiz.sqlite`.
+- **`options`**: `(id, question_id, opt_index, text_en, text_vi, is_correct)`.
+- **Static Bundle (`data/ai_qbank.bundle.js`)**:
+```js
+window.AI_QUIZ_DATA = {
+  generatedAt: "2026-12-29T02:30:00.000Z",
+  subjects: {
+    es: {
+      chapters: [{ id: 6, title: { en: "Ch 6: Power Saving Modes", vi: "Chương 6: Chế độ tiết kiệm năng lượng" }, count: 16 }],
+      questions: [{ id: 1, ch: 3, n: 11, type: "single", origin: "ai", slideRef: "Ch 3 EN p2 / VN p2", q: {...}, opts: [...], ans: [...], exp: {...}, image: null }]
+    }
+  }
 };
 ```

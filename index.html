@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="css/style.css?v=20261229a" />
+  <link rel="stylesheet" href="css/style.css?v=20261229b" />
 </head>
 <body>
   <header>
@@ -94,6 +94,14 @@
             <strong id="lblMockSetupTitle">Timed Mock Exam (Non-Repeating)</strong>
             <span class="mock-pool-info" id="mockPoolInfo">Unseen pool: 0 / 0 remaining</span>
           </div>
+          <div class="mock-origin-row hidden" id="mockOriginRow" role="group" aria-label="Question source filter">
+            <span class="mock-origin-label" id="lblMockOrigin">Source:</span>
+            <div class="mock-origin-pills" id="mockOriginPills">
+              <button type="button" class="pill active" data-origin="all" id="btnMockOriginAll">All</button>
+              <button type="button" class="pill" data-origin="exam" id="btnMockOriginExam">Real Exam Only</button>
+              <button type="button" class="pill pill-ai" data-origin="ai" id="btnMockOriginAi">✦ AI Only</button>
+            </div>
+          </div>
           <div class="mock-presets" id="mockPresets">
             <button type="button" class="pill" data-q="20" data-m="20">20 Qs · 20 min</button>
             <button type="button" class="pill active" data-q="30" data-m="35">30 Qs · 35 min</button>
@@ -137,8 +145,9 @@
     Keyboard shortcuts: <b>← / →</b> Prev / Next &middot; <b>Enter</b> Check answer &middot; Semester 2026.1.
   </footer>
 
-  <script src="data/qbank.bundle.js?v=20261229a"></script>
-  <script src="data/written_se.js?v=20261229a"></script>
-  <script src="js/app.js?v=20261229a"></script>
+  <script src="data/qbank.bundle.js?v=20261229b"></script>
+  <script src="data/ai_qbank.bundle.js?v=20261229b"></script>
+  <script src="data/written_se.js?v=20261229b"></script>
+  <script src="js/app.js?v=20261229b"></script>
 </body>
 </html>

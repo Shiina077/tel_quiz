@@ -5,6 +5,18 @@ const I18N = {
     pageTitle: "Final Review Semester 2026.1",
     headerTitle: "Final Review Semester 2026.1",
     subtitle: (name, total) => `${name} — ${total} unique verified questions`,
+    subtitleMixed: (name, exam, ai) => `${name} — ${exam} exam + ${ai} AI-generated questions`,
+    switchSubject: "Subject",
+    searchSubjectPlaceholder: "Search subjects (e.g. Embedded, Networks, SE)...",
+    noSubjectFound: "No subjects match your search.",
+    aiBadge: "✦ AI Generated",
+    aiShort: n => `✦ ${n} AI`,
+    filterExamOnly: n => `Real Exam (${n})`,
+    filterAiOnly: n => `✦ AI Generated (${n})`,
+    mockOriginLabel: "Source:",
+    mockOriginAll: n => `All (${n})`,
+    mockOriginExam: n => `Real Exam Only (${n})`,
+    mockOriginAi: n => `✦ AI Only (${n})`,
     subjectAria: "Subject switcher",
     langAria: "Language switcher",
     qCount: n => `${n} Qs`,
@@ -94,6 +106,18 @@ const I18N = {
     pageTitle: "Ôn tập cuối kỳ Học kỳ 2026.1",
     headerTitle: "Ôn tập cuối kỳ Học kỳ 2026.1",
     subtitle: (name, total) => `${name} — ${total} câu hỏi đã xác minh`,
+    subtitleMixed: (name, exam, ai) => `${name} — ${exam} câu đề gốc + ${ai} câu AI tạo`,
+    switchSubject: "Môn học",
+    searchSubjectPlaceholder: "Tìm môn học (VD: Nhúng, Mạng, CNPM)...",
+    noSubjectFound: "Không tìm thấy môn học phù hợp.",
+    aiBadge: "✦ AI tạo",
+    aiShort: n => `✦ ${n} AI`,
+    filterExamOnly: n => `Đề gốc (${n})`,
+    filterAiOnly: n => `✦ AI tạo (${n})`,
+    mockOriginLabel: "Nguồn câu hỏi:",
+    mockOriginAll: n => `Tất cả (${n})`,
+    mockOriginExam: n => `Chỉ đề gốc (${n})`,
+    mockOriginAi: n => `✦ Chỉ câu AI (${n})`,
     subjectAria: "Chọn môn học",
     langAria: "Chuyển đổi ngôn ngữ",
     qCount: n => `${n} câu`,
@@ -260,7 +284,7 @@ function loadSavedProgress() {
     const lastFilter = {};
     if (parsed.lastFilter && typeof parsed.lastFilter === "object") {
       for (const [k, v] of Object.entries(parsed.lastFilter)) {
-        if (v === "all" || v === "bookmarked" || (typeof v === "number" && Number.isInteger(v))) {
+        if (v === "all" || v === "bookmarked" || v === "origin:exam" || v === "origin:ai" || (typeof v === "number" && Number.isInteger(v))) {
           lastFilter[k] = v;
         }
       }
@@ -309,8 +333,11 @@ const state = {
   theme: loadSavedTheme(),
   dataSource: "static",
   subject: "ice",
+  subjectPickerOpen: false,
+  subjectSearch: "",
   seView: "mcq",        // "mcq" | "written"
-  filter: "all",        // "all" | "bookmarked" | ch id
+  filter: "all",        // "all" | "bookmarked" | "origin:exam" | "origin:ai" | ch id
+  mockOrigin: "all",    // "all" | "exam" | "ai"
   mode: "practice",     // "practice" | "exam"
   shuffleQ: false,
   shuffleOpt: false,
@@ -421,13 +448,17 @@ function activeChapters() {
   return s ? s.chapters : [];
 }
 
+function qKeyForSubj(subjId, q) {
+  return `${subjId}-${q.origin === "ai" ? "ai-" : ""}${q.ch}-${q.n}`;
+}
+
 function keyOf(item) {
   const q = activeQuestions()[item.qIdx];
-  return `${state.subject}-${q.ch}-${q.n}`;
+  return qKeyForSubj(state.subject, q);
 }
 
 function qKey(q) {
-  return `${state.subject}-${q.ch}-${q.n}`;
+  return qKeyForSubj(state.subject, q);
 }
 
 function viewKey() {
@@ -522,6 +553,7 @@ function applyStaticI18n() {
   document.getElementById("lblStatBad").textContent = tr.statBad;
   document.getElementById("lblStatAcc").textContent = tr.statAcc;
   document.getElementById("lblMockSetupTitle").textContent = tr.mockSetupTitle;
+  document.getElementById("lblMockOrigin").textContent = tr.mockOriginLabel;
   document.getElementById("lblMockCustomQ").textContent = tr.mockCustomQ;
   document.getElementById("lblMockCustomM").textContent = tr.mockCustomM;
   document.getElementById("btnResetMockPool").textContent = tr.mockResetPool;
@@ -645,55 +677,182 @@ function shuffle(arr) {
   return a;
 }
 
-function buildSubjectBar() {
+function isValidFilterForSubject(subj, f) {
+  if (!subj) return false;
+  if (f === "all" || f === "bookmarked") return true;
+  if (f === "origin:exam" || f === "origin:ai") return (subj.aiCount || 0) > 0;
+  return subj.chapters.some(c => c.id === f);
+}
+
+function updateHeaderSubtitle(cur) {
   const tr = t();
-  elSubjectBar.innerHTML = "";
-  SUBJECTS.forEach(subj => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = `subject-btn ${state.subject === subj.id ? "active" : ""}`;
-    b.disabled = state.mock.active;
-    b.innerHTML = `
-      <div>
-        <div>${escapeHtml(locText(subj.name))}</div>
-        <div class="subject-meta">${escapeHtml(locText(subj.meta))}</div>
-      </div>
-      <span class="subject-count">${escapeHtml(tr.qCount(subj.questions.length))}</span>
-    `;
-    b.onclick = () => {
-      if (state.mock.active || state.subject === subj.id) return;
-      if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
-      state.subject = subj.id;
-      if (subj.id !== "se") state.seView = "mcq";
-      const saved = state.lastFilter[subj.id];
-      const validFilter = saved === "all" || saved === "bookmarked" || subj.chapters.some(c => c.id === saved);
-      state.filter = validFilter ? saved : "all";
-      buildSubjectBar();
-      buildPills();
-      buildDeck(null, { preserveCur: true });
-      updateMockPoolInfo();
-      updateSeChrome();
-      saveProgress();
-      render();
-    };
-    elSubjectBar.appendChild(b);
-  });
-  const cur = activeSubject();
-  if (cur) {
+  if (!cur) return;
+  if ((cur.aiCount || 0) > 0) {
+    elSubtitle.textContent = tr.subtitleMixed(locText(cur.name), cur.examCount, cur.aiCount);
+  } else {
     elSubtitle.textContent = tr.subtitle(locText(cur.name), cur.questions.length);
   }
 }
 
+function selectSubject(subjId) {
+  if (state.mock.active || state.subject === subjId) {
+    state.subjectPickerOpen = false;
+    buildSubjectBar();
+    return;
+  }
+  if (!state.isCustomDeck) state.positions[viewKey()] = state.cur;
+  state.subject = subjId;
+  state.subjectPickerOpen = false;
+  state.subjectSearch = "";
+  if (subjId !== "se") state.seView = "mcq";
+  const subj = activeSubject();
+  const saved = state.lastFilter[subjId];
+  state.filter = isValidFilterForSubject(subj, saved) ? saved : "all";
+  if (!subj || (subj.aiCount || 0) === 0) state.mockOrigin = "all";
+  buildSubjectBar();
+  buildPills();
+  buildDeck(null, { preserveCur: true });
+  updateMockPoolInfo();
+  updateSeChrome();
+  saveProgress();
+  render();
+}
+
+function renderSubjectList(listEl) {
+  const tr = t();
+  const query = state.subjectSearch.trim().toLowerCase();
+  const filtered = SUBJECTS.filter(s => {
+    if (!query) return true;
+    const hay = [
+      s.id,
+      s.name?.en || "",
+      s.name?.vi || "",
+      s.meta?.en || "",
+      s.meta?.vi || ""
+    ].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+
+  listEl.innerHTML = "";
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="subject-empty">${escapeHtml(tr.noSubjectFound)}</div>`;
+    return;
+  }
+  filtered.forEach(subj => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `subject-option ${state.subject === subj.id ? "active" : ""}`;
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", state.subject === subj.id ? "true" : "false");
+    const aiPill = (subj.aiCount || 0) > 0
+      ? `<span class="subject-option-ai">${escapeHtml(tr.aiShort(subj.aiCount))}</span>`
+      : "";
+    btn.innerHTML = `
+      <div class="subject-option-main">
+        <div class="subject-option-name">${escapeHtml(locText(subj.name))}</div>
+        <div class="subject-meta">${escapeHtml(locText(subj.meta))}</div>
+      </div>
+      <div class="subject-option-badges">
+        ${aiPill}
+        <span class="subject-count">${escapeHtml(tr.qCount(subj.questions.length))}</span>
+      </div>
+    `;
+    btn.onclick = () => selectSubject(subj.id);
+    listEl.appendChild(btn);
+  });
+}
+
+function buildSubjectBar() {
+  const tr = t();
+  const cur = activeSubject();
+  elSubjectBar.innerHTML = "";
+  if (!cur) return;
+
+  const picker = document.createElement("div");
+  picker.className = "subject-picker";
+  picker.id = "subjectPicker";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "subject-trigger";
+  trigger.id = "subjectTrigger";
+  trigger.disabled = state.mock.active;
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", state.subjectPickerOpen ? "true" : "false");
+  const curAiPill = (cur.aiCount || 0) > 0
+    ? `<span class="subject-option-ai">${escapeHtml(tr.aiShort(cur.aiCount))}</span>`
+    : "";
+  trigger.innerHTML = `
+    <div class="subject-trigger-info">
+      <div class="subject-trigger-label">${escapeHtml(tr.switchSubject)} (${SUBJECTS.length})</div>
+      <div class="subject-trigger-name">${escapeHtml(locText(cur.name))}</div>
+      <div class="subject-meta">${escapeHtml(locText(cur.meta))}</div>
+    </div>
+    <div class="subject-trigger-right">
+      ${curAiPill}
+      <span class="subject-count">${escapeHtml(tr.qCount(cur.questions.length))}</span>
+      <span class="subject-caret" aria-hidden="true">▾</span>
+    </div>
+  `;
+  trigger.onclick = e => {
+    e.stopPropagation();
+    if (state.mock.active) return;
+    state.subjectPickerOpen = !state.subjectPickerOpen;
+    buildSubjectBar();
+    if (state.subjectPickerOpen) {
+      const inp = document.getElementById("subjectSearchInput");
+      if (inp) inp.focus();
+    }
+  };
+  picker.appendChild(trigger);
+
+  if (state.subjectPickerOpen && !state.mock.active) {
+    const dropdown = document.createElement("div");
+    dropdown.className = "subject-dropdown";
+    dropdown.id = "subjectDropdown";
+    dropdown.onclick = e => e.stopPropagation();
+
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "subject-search";
+    search.id = "subjectSearchInput";
+    search.placeholder = tr.searchSubjectPlaceholder;
+    search.value = state.subjectSearch;
+
+    const listEl = document.createElement("div");
+    listEl.className = "subject-list";
+    listEl.setAttribute("role", "listbox");
+    renderSubjectList(listEl);
+
+    search.oninput = e => {
+      state.subjectSearch = e.target.value;
+      renderSubjectList(listEl);
+    };
+
+    dropdown.appendChild(search);
+    dropdown.appendChild(listEl);
+    picker.appendChild(dropdown);
+  }
+
+  elSubjectBar.appendChild(picker);
+  updateHeaderSubtitle(cur);
+}
+
 function buildPills() {
   const tr = t();
+  const subj = activeSubject();
   const qs = activeQuestions();
   const chs = activeChapters();
   const bmCount = qs.filter(q => state.bookmarks.has(qKey(q))).length;
   const items = [
     { id: "all", label: tr.all(qs.length) },
-    { id: "bookmarked", label: tr.bookmarked(bmCount), cls: "bm-pill" },
-    ...chs.map(c => ({ id: c.id, label: `${locText(c.title)} (${c.count})` }))
+    { id: "bookmarked", label: tr.bookmarked(bmCount), cls: "bm-pill" }
   ];
+  if (subj && (subj.aiCount || 0) > 0) {
+    items.push({ id: "origin:exam", label: tr.filterExamOnly(subj.examCount) });
+    items.push({ id: "origin:ai", label: tr.filterAiOnly(subj.aiCount), cls: "pill-ai" });
+  }
+  chs.forEach(c => items.push({ id: c.id, label: `${locText(c.title)} (${c.count})` }));
   elPills.innerHTML = "";
   items.forEach(it => {
     const b = document.createElement("button");
@@ -746,6 +905,8 @@ function buildDeck(customIndices = null, { resetProgress = false, preserveCur = 
       .filter(({ q }) => {
         if (state.filter === "all") return true;
         if (state.filter === "bookmarked") return state.bookmarks.has(qKey(q));
+        if (state.filter === "origin:exam") return (q.origin || "exam") === "exam";
+        if (state.filter === "origin:ai") return q.origin === "ai";
         return q.ch === state.filter;
       })
       .map(({ i }) => i);
@@ -796,22 +957,49 @@ function recordAttempt(q, selectedSet, isCorrect, mode) {
 }
 
 // ================= MOCK EXAM (NON-REPEATING POOL) =================
-function getUnseenIndices(subjId) {
+function filterByMockOrigin(subj, originFilter) {
+  if (!subj) return [];
+  if (!originFilter || originFilter === "all" || (subj.aiCount || 0) === 0) {
+    return subj.questions.map((q, idx) => ({ q, idx }));
+  }
+  return subj.questions
+    .map((q, idx) => ({ q, idx }))
+    .filter(({ q }) => (q.origin || "exam") === originFilter);
+}
+
+function getUnseenIndices(subjId, originFilter = state.mockOrigin) {
   const subj = SUBJECTS.find(s => s.id === subjId);
   if (!subj) return { unseen: [], total: 0 };
   const usedSet = new Set(state.mockPool.used[subjId] || []);
+  const eligible = filterByMockOrigin(subj, originFilter);
   const unseen = [];
-  subj.questions.forEach((q, idx) => {
-    const k = `${subjId}-${q.ch}-${q.n}`;
-    if (!usedSet.has(k)) unseen.push(idx);
+  eligible.forEach(({ q, idx }) => {
+    if (!usedSet.has(qKeyForSubj(subjId, q))) unseen.push(idx);
   });
-  return { unseen, total: subj.questions.length };
+  return { unseen, total: eligible.length };
 }
 
 function updateMockPoolInfo() {
+  const subj = activeSubject();
+  const hasAi = Boolean(subj && (subj.aiCount || 0) > 0);
+  const originRow = document.getElementById("mockOriginRow");
+  if (originRow) {
+    originRow.classList.toggle("hidden", !hasAi);
+    if (hasAi) {
+      const tr = t();
+      document.getElementById("btnMockOriginAll").textContent = tr.mockOriginAll(subj.questions.length);
+      document.getElementById("btnMockOriginExam").textContent = tr.mockOriginExam(subj.examCount);
+      document.getElementById("btnMockOriginAi").textContent = tr.mockOriginAi(subj.aiCount);
+      document.querySelectorAll("#mockOriginPills .pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.origin === state.mockOrigin);
+      });
+    } else {
+      state.mockOrigin = "all";
+    }
+  }
   const el = document.getElementById("mockPoolInfo");
   if (!el) return;
-  const { unseen, total } = getUnseenIndices(state.subject);
+  const { unseen, total } = getUnseenIndices(state.subject, state.mockOrigin);
   el.textContent = t().mockPoolInfo(unseen.length, total);
 }
 
@@ -896,9 +1084,15 @@ function updateMockBar() {
 }
 
 function startMockExam(qCount, minutes, { isFullExam = false } = {}) {
+  const subj = activeSubject();
   const qs = activeQuestions();
-  if (!qs.length) return;
-  const targetN = isFullExam ? Math.min(30, qs.length) : Math.min(Math.max(1, Number(qCount) || 30), qs.length);
+  if (!qs.length || !subj) return;
+  const effectiveOrigin = isFullExam ? "all" : state.mockOrigin;
+  const eligiblePairs = filterByMockOrigin(subj, effectiveOrigin);
+  if (!eligiblePairs.length) return;
+  const targetN = isFullExam
+    ? Math.min(30, eligiblePairs.length)
+    : Math.min(Math.max(1, Number(qCount) || 30), eligiblePairs.length);
   const durSec = isFullExam ? 75 * 60 : Math.max(60, Math.round((Number(minutes) || 35) * 60));
   const subjId = state.subject;
 
@@ -921,15 +1115,15 @@ function startMockExam(qCount, minutes, { isFullExam = false } = {}) {
   const usedSet = new Set(state.mockPool.used[subjId] || []);
   const lastSet = new Set(state.mockPool.last[subjId] || []);
   const unseenIdxs = [];
-  qs.forEach((q, i) => {
-    if (!usedSet.has(`${subjId}-${q.ch}-${q.n}`)) unseenIdxs.push(i);
+  eligiblePairs.forEach(({ q, idx }) => {
+    if (!usedSet.has(qKeyForSubj(subjId, q))) unseenIdxs.push(idx);
   });
 
   let selectedIdxs = [];
   let rolledOver = false;
   if (unseenIdxs.length >= targetN) {
     selectedIdxs = stratifiedPick(unseenIdxs, targetN, qs);
-    const chosenKeys = selectedIdxs.map(i => `${subjId}-${qs[i].ch}-${qs[i].n}`);
+    const chosenKeys = selectedIdxs.map(i => qKeyForSubj(subjId, qs[i]));
     state.mockPool.used[subjId] = [...usedSet, ...chosenKeys];
     state.mockPool.last[subjId] = chosenKeys;
   } else {
@@ -937,15 +1131,16 @@ function startMockExam(qCount, minutes, { isFullExam = false } = {}) {
     selectedIdxs = [...unseenIdxs];
     const pickedSet = new Set(selectedIdxs);
     const eligible = [];
-    qs.forEach((q, i) => {
-      const k = `${subjId}-${q.ch}-${q.n}`;
-      if (!pickedSet.has(i) && !lastSet.has(k)) eligible.push(i);
+    eligiblePairs.forEach(({ q, idx }) => {
+      const k = qKeyForSubj(subjId, q);
+      if (!pickedSet.has(idx) && !lastSet.has(k)) eligible.push(idx);
     });
     const need = targetN - selectedIdxs.length;
     const topUp = stratifiedPick(eligible, Math.min(need, eligible.length), qs);
     selectedIdxs = shuffle([...selectedIdxs, ...topUp]);
-    const chosenKeys = selectedIdxs.map(i => `${subjId}-${qs[i].ch}-${qs[i].n}`);
-    state.mockPool.used[subjId] = chosenKeys;
+    const chosenKeys = selectedIdxs.map(i => qKeyForSubj(subjId, qs[i]));
+    const keepOtherOrigin = [...usedSet].filter(k => !eligiblePairs.some(({ q }) => qKeyForSubj(subjId, q) === k));
+    state.mockPool.used[subjId] = [...keepOtherOrigin, ...chosenKeys];
     state.mockPool.last[subjId] = chosenKeys;
   }
   saveMockPool();
@@ -1218,6 +1413,7 @@ function renderQuestion() {
         <span class="q-num">${escapeHtml(tr.qOf(state.cur + 1, state.deck.length))}</span>
         <span class="badge badge-info">${escapeHtml(unit)} ${q.ch} · Q${q.n}</span>
         <span class="badge ${isSingle ? "badge-info" : "badge-multi"}">${escapeHtml(isSingle ? tr.single : tr.multi)}</span>
+        ${q.origin === "ai" ? `<span class="badge badge-ai">${escapeHtml(tr.aiBadge)}</span>` : ""}
       </div>
       <div class="q-meta-right">
         <button type="button" class="btn btn-icon ${isMarked ? (state.mock.active ? "active" : "bookmarked") : ""}" id="btnMark" title="R">⚑ ${escapeHtml(markLabel)}</button>
@@ -1618,6 +1814,41 @@ function render() {
   }
 }
 
+function mergeStaticSubjectWithAi(subject, aiEntry) {
+  const aiChapters = aiEntry && Array.isArray(aiEntry.chapters) ? aiEntry.chapters : [];
+  const aiQuestions = aiEntry && Array.isArray(aiEntry.questions) ? aiEntry.questions : [];
+  const examQuestions = (subject.questions || []).map(q => ({ ...q, origin: q.origin || "exam" }));
+
+  const chMap = new Map();
+  (subject.chapters || []).forEach(c => {
+    chMap.set(c.id, { id: c.id, title: c.title, count: c.count || 0, examCount: c.count || 0, aiCount: 0 });
+  });
+  aiChapters.forEach(c => {
+    if (chMap.has(c.id)) {
+      const ex = chMap.get(c.id);
+      ex.aiCount += c.count || 0;
+      ex.count = ex.examCount + ex.aiCount;
+    } else {
+      chMap.set(c.id, { id: c.id, title: c.title, count: c.count || 0, examCount: 0, aiCount: c.count || 0 });
+    }
+  });
+  const mergedQs = [...examQuestions, ...aiQuestions.map(q => ({ ...q, origin: "ai" }))].sort((a, b) => {
+    if (a.ch !== b.ch) return a.ch - b.ch;
+    const oa = a.origin === "ai" ? 1 : 0;
+    const ob = b.origin === "ai" ? 1 : 0;
+    if (oa !== ob) return oa - ob;
+    return a.n - b.n;
+  });
+  return {
+    ...subject,
+    examCount: examQuestions.length,
+    aiCount: aiQuestions.length,
+    questionCount: mergedQs.length,
+    chapters: Array.from(chMap.values()).sort((a, b) => a.id - b.id),
+    questions: mergedQs
+  };
+}
+
 async function initData() {
   if (location.protocol === "http:" || location.protocol === "https:") {
     try {
@@ -1646,7 +1877,8 @@ async function initData() {
     }
   }
   if (window.QUIZ_DATA && Array.isArray(window.QUIZ_DATA.subjects)) {
-    SUBJECTS = window.QUIZ_DATA.subjects;
+    const aiMap = (window.AI_QUIZ_DATA && window.AI_QUIZ_DATA.subjects) || {};
+    SUBJECTS = window.QUIZ_DATA.subjects.map(s => mergeStaticSubjectWithAi(s, aiMap[s.id]));
     state.dataSource = "static";
   } else {
     throw new Error("No quiz data available (neither SQLite API nor data/qbank.bundle.js).");
@@ -1692,6 +1924,18 @@ function bindControls() {
     elMockSetup.classList.toggle("hidden");
   };
   document.getElementById("btnMockCancel").onclick = () => elMockSetup.classList.add("hidden");
+  document.querySelectorAll("#mockOriginPills .pill").forEach(btn => {
+    btn.onclick = () => {
+      state.mockOrigin = btn.dataset.origin || "all";
+      updateMockPoolInfo();
+    };
+  });
+  document.addEventListener("click", e => {
+    if (state.subjectPickerOpen && !elSubjectBar.contains(e.target)) {
+      state.subjectPickerOpen = false;
+      buildSubjectBar();
+    }
+  });
   document.querySelectorAll("#mockPresets .pill").forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll("#mockPresets .pill").forEach(x => x.classList.remove("active"));
@@ -1742,6 +1986,12 @@ function bindControls() {
       (e.target && e.target.isContentEditable);
 
     if (e.key === "Escape") {
+      if (state.subjectPickerOpen) {
+        e.preventDefault();
+        state.subjectPickerOpen = false;
+        buildSubjectBar();
+        return;
+      }
       if (inTextField) { e.target.blur(); return; }
     }
     if (inTextField || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1803,8 +2053,7 @@ function bindControls() {
   const initSubj = activeSubject();
   if (initSubj) {
     const saved = state.lastFilter[initSubj.id];
-    const validFilter = saved === "all" || saved === "bookmarked" || initSubj.chapters.some(c => c.id === saved);
-    if (validFilter) state.filter = saved;
+    if (isValidFilterForSubject(initSubj, saved)) state.filter = saved;
   }
   applyStaticI18n();
   buildSubjectBar();

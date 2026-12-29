@@ -4,10 +4,15 @@ const path = require("node:path");
 const {
   ROOT_DIR,
   DB_PATH,
+  AI_DB_PATH,
   openDatabase,
+  openAiDatabase,
   getSubjectsWithChapters,
   getQuestionsForSubject,
   getQuestionById,
+  getAiChaptersAndQuestions,
+  sortMergedQuestions,
+  mergeSubjectWithAi,
   validateQuestionPayload
 } = require("../db/helpers");
 
@@ -26,6 +31,7 @@ const MIME = {
 };
 
 const db = openDatabase(DB_PATH);
+const aiDb = fs.existsSync(AI_DB_PATH) ? openAiDatabase(AI_DB_PATH) : null;
 
 function sendJson(res, status, data) {
   const payload = JSON.stringify(data);
@@ -106,13 +112,20 @@ async function handleApi(req, res, url) {
     const sqliteVersion = db.prepare("SELECT sqlite_version() AS v").get().v;
     const subjects = db.prepare("SELECT COUNT(*) AS c FROM subjects").get().c;
     const questions = db.prepare("SELECT COUNT(*) AS c FROM questions").get().c;
-    return sendJson(res, 200, { ok: true, mode: "sqlite-api", sqliteVersion, subjects, questions });
+    const aiQuestions = aiDb ? aiDb.prepare("SELECT COUNT(*) AS c FROM questions").get().c : 0;
+    return sendJson(res, 200, { ok: true, mode: "sqlite-api", sqliteVersion, subjects, questions, aiQuestions });
   }
 
   // GET /api/subjects
   if (pathname === "/api/subjects") {
     if (method !== "GET") return sendJson(res, 405, { error: "Method not allowed" });
-    return sendJson(res, 200, { subjects: getSubjectsWithChapters(db) });
+    const baseSubjects = getSubjectsWithChapters(db);
+    const merged = baseSubjects.map(s => {
+      if (!aiDb) return { ...s, examCount: s.questionCount, aiCount: 0 };
+      const aiEntry = getAiChaptersAndQuestions(aiDb, s.id);
+      return mergeSubjectWithAi(s, aiEntry);
+    });
+    return sendJson(res, 200, { subjects: merged });
   }
 
   // /api/subjects/:subjectId/questions
@@ -130,7 +143,18 @@ async function handleApi(req, res, url) {
       }
       const flaggedParam = searchParams.get("flagged");
       const flagged = flaggedParam === "1" || flaggedParam === "true";
-      const questions = getQuestionsForSubject(db, subjectId, { chapter, flagged });
+      const originParam = searchParams.get("origin");
+      if (originParam !== null && originParam !== "exam" && originParam !== "ai") {
+        return sendJson(res, 400, { error: "`origin` query parameter must be 'exam' or 'ai'." });
+      }
+
+      const examQs = originParam === "ai"
+        ? []
+        : getQuestionsForSubject(db, subjectId, { chapter, flagged });
+      const aiQs = (!aiDb || flagged || originParam === "exam")
+        ? []
+        : getAiChaptersAndQuestions(aiDb, subjectId, { chapter }).questions;
+      const questions = sortMergedQuestions([...examQs, ...aiQs]);
       return sendJson(res, 200, { subjectId, questions });
     }
 
@@ -359,6 +383,7 @@ server.listen(PORT, HOST, () => {
 function shutdown() {
   server.close(() => {
     db.close();
+    if (aiDb) aiDb.close();
     process.exit(0);
   });
 }

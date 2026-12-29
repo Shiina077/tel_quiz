@@ -1,7 +1,17 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { ROOT_DIR, DB_PATH, BUNDLE_PATH, openDatabase, buildExportPayload } = require("../db/helpers");
+const {
+  ROOT_DIR,
+  DB_PATH,
+  BUNDLE_PATH,
+  AI_DB_PATH,
+  AI_BUNDLE_PATH,
+  openDatabase,
+  openAiDatabase,
+  buildExportPayload,
+  buildAiExportPayload
+} = require("../db/helpers");
 
 const ctrlRe = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
 
@@ -264,6 +274,93 @@ function main() {
     } else if (JSON.stringify(bundled.subjects) !== JSON.stringify(payload.subjects)) {
       errors.push("BUNDLE_MISMATCH_WITH_SQLITE: run `npm run export`");
     }
+  }
+
+  // 4. Validate separate AI-generated question bank DB & bundle (if present)
+  const aiSummary = {};
+  if (fs.existsSync(AI_DB_PATH)) {
+    const aiDb = openAiDatabase(AI_DB_PATH);
+    const aiIntegrity = aiDb.prepare("PRAGMA integrity_check").get();
+    if (!aiIntegrity || aiIntegrity.integrity_check !== "ok") {
+      errors.push(`AI_SQLITE_INTEGRITY: ${JSON.stringify(aiIntegrity)}`);
+    }
+    const aiFkErrors = aiDb.prepare("PRAGMA foreign_key_check").all();
+    if (aiFkErrors.length > 0) {
+      errors.push(`AI_SQLITE_FK: ${JSON.stringify(aiFkErrors)}`);
+    }
+    const aiPayload = buildAiExportPayload(aiDb);
+    aiDb.close();
+
+    // Collect real exam natural keys to guarantee zero cross-DB collisions
+    const examKeys = new Set();
+    for (const subj of payload.subjects) {
+      for (const q of subj.questions) {
+        examKeys.add(`${subj.id}:${q.ch}:${q.n}`);
+      }
+    }
+
+    for (const [sid, entry] of Object.entries(aiPayload.subjects)) {
+      aiSummary[sid] = {
+        total: entry.questions.length,
+        chapters: Object.fromEntries(entry.chapters.map(c => [c.id, c.count]))
+      };
+      for (const q of entry.questions) {
+        const base = `AI:${sid} Ch${q.ch} Q${q.n}`;
+        if (q.origin !== "ai") errors.push(`AI_INVALID_ORIGIN ${base}: ${q.origin}`);
+        if (examKeys.has(`${sid}:${q.ch}:${q.n}`)) {
+          errors.push(`CROSS_DB_KEY_COLLISION ${base}`);
+        }
+        if (q.type !== "single" && q.type !== "multi") {
+          errors.push(`AI_INVALID_TYPE ${base}: ${q.type}`);
+        }
+        if (!q.slideRef || typeof q.slideRef !== "string" || !q.slideRef.trim()) {
+          errors.push(`AI_MISSING_SLIDE_REF ${base}`);
+        }
+        if (!Array.isArray(q.ans) || q.ans.length === 0) {
+          errors.push(`AI_EMPTY_ANS ${base}`);
+        } else if (q.type === "single" && q.ans.length !== 1) {
+          errors.push(`AI_SINGLE_MULTI_ANS ${base}: ${JSON.stringify(q.ans)}`);
+        }
+        if (!Array.isArray(q.opts) || q.opts.length < 2) {
+          errors.push(`AI_FEW_OPTS ${base}`);
+        }
+        for (const field of [q.q.en, q.q.vi, ...q.opts.flatMap(o => [o.en, o.vi]), q.exp.rule.en, q.exp.rule.vi, q.exp.wrong.en, q.exp.wrong.vi]) {
+          if (typeof field === "string" && field.includes("`")) {
+            errors.push(`AI_LITERAL_BACKTICK ${base}: ${field.slice(0, 80)}`);
+          }
+        }
+        mathSpans += checkTextField(`${base}.q.en`, q.q.en, errors, q.opts.length);
+        mathSpans += checkTextField(`${base}.q.vi`, q.q.vi, errors, q.opts.length);
+        q.opts.forEach((o, i) => {
+          mathSpans += checkTextField(`${base}.opts[${i}].en`, o.en, errors, q.opts.length);
+          mathSpans += checkTextField(`${base}.opts[${i}].vi`, o.vi, errors, q.opts.length);
+        });
+        if (!q.exp.rule.en || !q.exp.rule.vi) errors.push(`AI_NO_RULE_EXP ${base}`);
+        if (!q.exp.wrong.en || !q.exp.wrong.vi) errors.push(`AI_NO_WRONG_EXP ${base}`);
+        for (const sec of ["rule", "wrong"]) {
+          if (q.exp[sec].en != null) mathSpans += checkTextField(`${base}.exp.${sec}.en`, q.exp[sec].en, errors, q.opts.length);
+          if (q.exp[sec].vi != null) mathSpans += checkTextField(`${base}.exp.${sec}.vi`, q.exp[sec].vi, errors, q.opts.length);
+        }
+        if (q.image != null && !fs.existsSync(path.join(ROOT_DIR, q.image))) {
+          errors.push(`AI_MISSING_IMAGE ${base}: ${q.image}`);
+        }
+      }
+    }
+
+    if (!fs.existsSync(AI_BUNDLE_PATH)) {
+      errors.push(`MISSING_AI_BUNDLE: ${AI_BUNDLE_PATH}`);
+    } else {
+      const aiCode = fs.readFileSync(AI_BUNDLE_PATH, "utf8");
+      const aiSandbox = { window: {} };
+      vm.runInNewContext(aiCode, aiSandbox);
+      const aiBundled = aiSandbox.window.AI_QUIZ_DATA;
+      if (!aiBundled || typeof aiBundled.subjects !== "object") {
+        errors.push("AI_BUNDLE_INVALID_STRUCTURE");
+      } else if (JSON.stringify(aiBundled.subjects) !== JSON.stringify(aiPayload.subjects)) {
+        errors.push("AI_BUNDLE_MISMATCH_WITH_SQLITE: run `npm run export`");
+      }
+    }
+    console.log("AI Summary:", JSON.stringify(aiSummary));
   }
 
   console.log("Summary:", JSON.stringify(summary));

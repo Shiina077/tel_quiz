@@ -52,27 +52,40 @@ Only chapters containing questions are registered in SQLite for Phase 1 so no em
 
 ---
 
-## Phase 2: Proposed AI-Generated MCQ Expansion (Design for Discussion — Not Yet Implemented)
+## Phase 2: Separate AI-Generated Question Bank & UI Enhancements (Implemented)
 
-Because Phase 1 contains only 30 real exam questions (with Ch 1 = 1 Q, Ch 2 = 1 Q, Ch 6 = 0 Qs), Phase 2 will generate additional MCQs modeled strictly on the **style and scope of the 30 real LMS questions** and grounded solely in the `2026.1` EN + `2024.2` VN slides.
+### Architectural Principle: Physical Separation
+Real exam / official LMS questions and AI-generated practice questions are stored in **physically separate SQLite databases and static bundles**:
+| Layer | Real Exam / Official LMS | AI-Generated Practice |
+|---|---|---|
+| Schema | `db/schema.sql` | `db/ai_schema.sql` |
+| SQLite DB | `db/tel_quiz.sqlite` | `db/ai_qbank.sqlite` |
+| Static Bundle | `data/qbank.bundle.js` (`window.QUIZ_DATA`) | `data/ai_qbank.bundle.js` (`window.AI_QUIZ_DATA`) |
+| Runtime `origin` | `"exam"` | `"ai"` |
+| Extra metadata | `flag` (`corrected` / `typo`) | `slide_ref` (exact lecture slide/lab citation) |
 
-### Proposed Schema Change (`db/schema.sql`)
-Add an explicit provenance column to `questions`:
-```sql
-origin TEXT NOT NULL DEFAULT 'exam' CHECK(origin IN ('exam', 'ai'))
-```
-- Existing questions across all subjects (`ice`, `cn`, `se`, and the 30 real `es` questions) default to `'exam'`.
-- Newly generated template-matched questions use `'ai'`.
-- Exported in `data/qbank.bundle.js` as `q.origin` (`"exam"` | `"ai"`).
+### Runtime Merging & Parity
+- **Live API mode (`server/index.js`):** opens `db/ai_qbank.sqlite` alongside `db/tel_quiz.sqlite`, exposes `aiQuestions` in `GET /api/health`, merges chapter/question counts in `GET /api/subjects`, and supports optional `?origin=exam|ai` on `GET /api/subjects/:id/questions`.
+- **Static / GitHub Pages mode (`js/app.js`):** merges `window.AI_QUIZ_DATA` into `window.QUIZ_DATA` via `mergeStaticSubjectWithAi()` with identical sorting (`ch`, real exam first, then AI) and non-colliding `localStorage` keys (`${subj}-ai-${ch}-${n}`).
+- **Validation (`scripts/validate.js`):** checks integrity, FKs, bilingual completeness, `{{OPT:i}}` tokens, KaTeX balance, non-empty `slide_ref`, zero literal backticks, **zero cross-DB `(subject_id, chapter_num, question_num)` collisions**, and exact SQLite ↔ bundle parity for **both** databases.
 
-### Proposed UI Behavior (Minimal, Respecting `Shiina077`'s Clean Layout)
-- **Real exam questions (`origin === 'exam'`):** Rendered cleanly with **no** extra badge.
-- **AI-generated questions (`origin === 'ai'`):** Display a compact, unobtrusive badge in the question metadata header: `✦ AI Generated` (EN) / `✦ AI tạo` (VI).
-- **Optional Filter Pills / Mock Exam Control:**
-  - Filter toggle or pills: `All` / `Real Exam (30)` / `AI Generated (N)`
-  - Checkbox inside Timed Mock setup panel: `Include AI-generated questions` (default configurable).
+### Phase 2 Scope — Embedded Systems (`es`, Chapters 3–7 Only)
+User-approved exclusions: **Chapters 1–2 skipped**, **I2S skipped**, **Arduino/ESP32 skipped**.
+| Chapter (`2026.1` numbering) | Real Exam Qs | AI-Generated Qs | Total |
+|---|---:|---:|---:|
+| Ch 1: Intro to Embedded Systems | 1 | 0 | 1 |
+| Ch 2: Embedded Hardware | 1 | 0 | 1 |
+| Ch 3: ARM Cortex-M4 & STM32F4 | 10 | 22 | 32 |
+| Ch 4: Serial Communication *(no I2S)* | 5 | 20 | 25 |
+| Ch 5: Real-World Interfacing | 8 | 17 | 25 |
+| Ch 6: Power Saving Modes *(brand-new `2026.1` + Lab 3)* | 0 | 16 | 16 |
+| Ch 7: Embedded OS & Graphics *(incl. TouchGFX; no Arduino)* | 5 | 20 | 25 |
+| **Total (`es`)** | **30** | **95** | **125** |
 
-### Proposed Content & Verification Guardrails
-- **Template Match:** Concise single-choice stems with 4 plausible distractors matching HUST LMS style (definitions, STM32F429 specs, register/HAL function names, serial protocol signals/addresses, ADC/Timer/NEC math, FreeRTOS/TouchGFX behavior, and Sleep/Stop/Standby low-power modes).
-- **Strict Grounding:** Every AI question must be verifiable against an exact slide/topic in `2026.1` EN or `2024.2` VN slides (no invented specs or unrelated trivia).
-- **Balanced Coverage:** Target volume (e.g., +90–120 Qs) balancing all 7 `2026.1` chapters, with dedicated coverage for Ch 6 (Power Saving Modes).
+Reproducible seed & importer: `scripts/data/es_ai_questions.json` + `scripts/import-es-ai.js`.
+
+### Phase 2 UI Requirements
+- **FR7 — Subtle AI Badge:** Cards with `origin === "ai"` display a subtle `✦ AI Generated` (EN) / `✦ AI tạo` (VI) pill in `.q-meta-left`. Real exam cards display no extra badge.
+- **FR8 — Practice Origin Filter Pills:** On subjects with `aiCount > 0`, show `Real Exam (N)` and `✦ AI Generated (M)` pills alongside chapter pills (subjects without AI questions stay untouched).
+- **FR9 — Timed Mock Source Filter:** Inside `#mockSetupPanel`, on subjects with `aiCount > 0`, display a 3-way pill selector (`All` / `Real Exam Only` / `✦ AI Only`) that live-updates `Unseen pool: X / Y remaining` and filters the non-repeating mock exam pool.
+- **FR10 — Option B Searchable Dropdown Subject Picker:** Replace wrapping multi-row subject cards with a compact, accessible searchable dropdown picker (`#subjectPicker`) supporting instant search across EN/VI subject names & descriptions, Light/Dark mode, Escape/outside-click close, and lock during active mock exams — scaling cleanly to 20+ subjects.
